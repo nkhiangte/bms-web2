@@ -9,16 +9,40 @@ interface NewsDetailPageProps {
     user: User | null;
 }
 
+function sanitizeNewsHtml(rawHtml: string): string {
+    if (!rawHtml) return '';
+    return rawHtml
+        // Replace pasted non-breaking spaces (&nbsp; / \u00A0) with normal wrappable spaces
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/\u00A0/g, ' ')
+        // Strip inline nowrap/pre/fixed-width declarations pasted from external editors
+        .replace(/style\s*=\s*"([^"]*)"/gi, (_m, styleContent: string) => {
+            const cleaned = styleContent
+                .replace(/white-space\s*:\s*[^;]+;?/gi, '')
+                .replace(/(^|;)\s*(min-)?width\s*:\s*[^;]+;?/gi, '$1')
+                .trim();
+            return cleaned ? `style="${cleaned}"` : '';
+        })
+        .replace(/style\s*=\s*'([^']*)'/gi, (_m, styleContent: string) => {
+            const cleaned = styleContent
+                .replace(/white-space\s*:\s*[^;]+;?/gi, '')
+                .replace(/(^|;)\s*(min-)?width\s*:\s*[^;]+;?/gi, '$1')
+                .trim();
+            return cleaned ? `style='${cleaned}'` : '';
+        });
+}
+
 const NewsDetailPage: React.FC<NewsDetailPageProps> = ({ news }) => {
     const { newsId } = useParams<{ newsId: string }>();
     const item = news.find(n => n.id === newsId);
 
     useEffect(() => {
         window.scrollTo(0, 0);
-    }, []);
+    }, [newsId]);
 
     const renderRichContent = (text: string) => {
-        const parts = text.split(/(!\[.*?\]\(.*?\))/g);
+        const normalized = text.replace(/&nbsp;/gi, ' ').replace(/\u00A0/g, ' ');
+        const parts = normalized.split(/(!\[.*?\]\(.*?\))/g);
 
         return parts.map((part, index) => {
             const imgMatch = part.match(/^!\[(.*?)\]\((.*?)\)$/);
@@ -52,7 +76,7 @@ const NewsDetailPage: React.FC<NewsDetailPageProps> = ({ news }) => {
                         href={match[2]}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#8E6D1B] hover:text-[#0B1F3A] underline font-semibold break-all"
+                        className="text-[#8C6D3B] hover:text-[#142B49] underline font-semibold break-all"
                     >
                         {match[1]}
                     </a>
@@ -76,14 +100,14 @@ const NewsDetailPage: React.FC<NewsDetailPageProps> = ({ news }) => {
         if (isHtml) {
             return (
                 <div
-                    className="mt-6 text-[#0B1F3A]/85 prose max-w-none prose-p:leading-relaxed prose-headings:text-[#0B1F3A] prose-a:text-[#8E6D1B] prose-img:rounded-xl"
-                    dangerouslySetInnerHTML={{ __html: content }}
+                    className="bms-news-content mt-6 text-[#252A32]/90 prose max-w-none w-full min-w-0 break-words prose-p:leading-relaxed prose-headings:text-[#142B49] prose-a:text-[#8C6D3B] prose-img:rounded-xl prose-img:max-w-full"
+                    dangerouslySetInnerHTML={{ __html: sanitizeNewsHtml(content) }}
                 />
             );
         }
 
         return (
-            <div className="mt-6 text-[#0B1F3A]/85 whitespace-pre-wrap leading-relaxed">
+            <div className="bms-news-content mt-6 text-[#252A32]/90 whitespace-pre-wrap break-words leading-relaxed w-full min-w-0">
                 {renderRichContent(content)}
             </div>
         );
@@ -91,10 +115,10 @@ const NewsDetailPage: React.FC<NewsDetailPageProps> = ({ news }) => {
 
     if (!item) {
         return (
-            <div className="bg-[#F4F7FB] min-h-screen py-16 flex items-center justify-center">
-                <div className="text-center">
-                    <h2 className="text-2xl font-extrabold text-[#0B1F3A]">News item not found</h2>
-                    <Link to="/news" className="mt-4 inline-flex items-center text-[#8E6D1B] hover:text-[#0B1F3A] font-bold">
+            <div className="bg-[#F8F6F0] min-h-screen py-16 flex items-center justify-center">
+                <div className="text-center px-4">
+                    <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49]">News item not found</h2>
+                    <Link to="/news" className="mt-4 inline-flex items-center text-[#8C6D3B] hover:text-[#142B49] font-bold">
                         <ArrowLeft className="w-4 h-4 mr-2" />
                         Back to News
                     </Link>
@@ -104,17 +128,17 @@ const NewsDetailPage: React.FC<NewsDetailPageProps> = ({ news }) => {
     }
 
     return (
-        <div className="bg-[#F4F7FB] min-h-screen py-12 sm:py-16">
+        <div className="bg-[#F8F6F0] min-h-screen py-10 sm:py-14">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="max-w-3xl mx-auto">
-                    <Link to="/news" className="mb-6 inline-flex items-center min-h-[44px] text-[#0B1F3A] hover:text-[#8E6D1B] font-bold transition-colors">
+                    <Link to="/news" className="mb-6 inline-flex items-center min-h-[44px] text-[#142B49] hover:text-[#8C6D3B] font-bold transition-colors">
                         <ArrowLeft className="w-4 h-4 mr-2" />
                         Back to All News
                     </Link>
 
-                    <article className="bg-white rounded-2xl shadow-md border-t-4 border-[#C9A84C] overflow-hidden">
+                    <article className="bg-white rounded-xl shadow-md border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] min-w-0 w-full">
                         {item.imageUrls && item.imageUrls.length > 0 && (
-                            <div className="aspect-video w-full overflow-hidden bg-[#0B1F3A]">
+                            <div className="aspect-video w-full overflow-hidden rounded-t-lg bg-[#142B49]">
                                 <img
                                     src={item.imageUrls[0]}
                                     alt={item.title}
@@ -126,17 +150,17 @@ const NewsDetailPage: React.FC<NewsDetailPageProps> = ({ news }) => {
                             </div>
                         )}
 
-                        <div className="p-6 sm:p-10">
+                        <div className="p-5 sm:p-10 min-w-0 w-full">
                             <div className="flex flex-wrap items-center gap-3 mb-4">
-                                <span className="px-3 py-1 bg-[#FBF6E8] border border-[#C9A84C] text-[#8E6D1B] text-xs font-bold uppercase tracking-wider rounded-full">
+                                <span className="px-3 py-1 bg-[#F8F6F0] border border-[#C5A46D] text-[#8C6D3B] text-xs font-bold uppercase tracking-wider rounded-full">
                                     Announcement
                                 </span>
-                                <span className="text-[#0B1F3A]/65 text-sm font-medium">
+                                <span className="font-tabular text-[#142B49]/65 text-sm font-medium">
                                     {formatDateForNews(item.date)}
                                 </span>
                             </div>
 
-                            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0B1F3A] leading-tight">
+                            <h1 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#142B49] leading-tight break-words">
                                 {item.title}
                             </h1>
 
@@ -150,14 +174,14 @@ const NewsDetailPage: React.FC<NewsDetailPageProps> = ({ news }) => {
                                             loading="lazy"
                                             decoding="async"
                                             onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-                                            className="w-full h-48 object-cover rounded-xl shadow-sm"
+                                            className="w-full h-48 object-cover rounded-lg shadow-sm"
                                             referrerPolicy="no-referrer"
                                         />
                                     ))}
                                 </div>
                             )}
 
-                            <div className="mt-8 border-t border-[#0B1F3A]/10 pt-8">
+                            <div className="mt-8 border-t border-[#142B49]/12 pt-6 sm:pt-8 min-w-0 w-full">
                                 {renderContent(item.content)}
                             </div>
                         </div>

@@ -15,8 +15,7 @@ import { db } from '@/firebaseConfig';
 import { WhatsappIcon, UserIcon } from '@/components/Icons';
 import { NewsItem, User, Staff, Grade, GradeDefinition } from '@/types';
 import HomeResultPopup from '@/components/HomeResultPopup';
-import { isPublishedNewsItem } from '@/components/LatestNewsBannerSection';
-import { formatDateForNews } from '@/utils';
+import LatestNewsBannerSection from '@/components/LatestNewsBannerSection';
 
 const { Link } = ReactRouterDOM as any;
 
@@ -187,16 +186,6 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
     const [lightboxPhoto, setLightboxPhoto] = useState<PhotoTile | null>(null);
     const [principalImgError, setPrincipalImgError] = useState(false);
     const [prospectusUrl, setProspectusUrl] = useState<string | null>(null);
-
-    const latestPublishedNotice = useMemo(() => {
-        const published = (news || []).filter(isPublishedNewsItem);
-        if (published.length === 0) return null;
-        return [...published].sort((a, b) => {
-            const da = Date.parse(String(a.date || '')) || 0;
-            const dbTime = Date.parse(String(b.date || '')) || 0;
-            return dbTime - da;
-        })[0];
-    }, [news]);
 
     const principalMember = useMemo(() => {
         return (staff || []).find(
@@ -453,37 +442,8 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                 </div>
             )}
 
-            {/* Slim Announcement Ribbon (only renders when live published news exists, preserving Hero above the fold) */}
-            {latestPublishedNotice && (
-                <div className="bg-[#142B49] text-[#F8F6F0] border-b border-[#C5A46D]/35">
-                    <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-2 flex items-center justify-between gap-3 text-xs">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="font-bold uppercase tracking-[0.14em] text-[#C5A46D] flex-shrink-0">
-                                Notice
-                            </span>
-                            <span className="text-white/30 flex-shrink-0">|</span>
-                            <Link
-                                to={`/news/${latestPublishedNotice.id}`}
-                                className="truncate font-medium text-[#F8F6F0] hover:text-[#C5A46D] transition-colors"
-                            >
-                                {latestPublishedNotice.date && (
-                                    <span className="font-tabular text-[#C5A46D] mr-2">
-                                        {formatDateForNews(String(latestPublishedNotice.date))}
-                                    </span>
-                                )}
-                                {latestPublishedNotice.title}
-                            </Link>
-                        </div>
-                        <Link
-                            to="/news"
-                            className="inline-flex items-center gap-1 font-bold text-[#C5A46D] hover:text-white whitespace-nowrap flex-shrink-0 transition-colors"
-                        >
-                            <span>All Notices</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                    </div>
-                </div>
-            )}
+            {/* ── A. LATEST NEWS & ANNOUNCEMENTS (UP TO 3 ARTICLES) ── */}
+            <LatestNewsBannerSection news={news} />
 
             {/* ── B. HERO SECTION ── */}
             <section

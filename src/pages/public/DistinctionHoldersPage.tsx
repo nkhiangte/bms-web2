@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
-import { BackIcon, UserIcon } from '@/components/Icons';
+import { ArrowLeft } from 'lucide-react';
+import { UserIcon } from '@/components/Icons';
+import PublicPageShell from '@/components/PublicPageShell';
 import { storage, db } from '@/firebaseConfig';
 
 const { useParams, useNavigate } = ReactRouterDOM as any;
@@ -11,42 +13,44 @@ const parseNameFromFilename = (filename: string): string => {
     return withoutTimestamp.replace(/_/g, ' ');
 };
 
-interface HolderImage { 
-    name: string; 
-    imageUrl: string; 
-    caption?: string; 
+interface HolderImage {
+    name: string;
+    imageUrl: string;
+    caption?: string;
     percentage?: number;
 }
 
 const HolderCard: React.FC<{ holder: HolderImage }> = ({ holder }) => (
-    <div className="bg-white border border-[#0B1F3A]/15 border-t-4 border-t-[#C9A84C] rounded-2xl shadow-md overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl group">
-        <div className="w-full bg-[#F4F7FB] flex flex-col items-center justify-center overflow-hidden">
-            <img 
-                src={holder.imageUrl} 
-                alt={holder.name} 
+    <article className="bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md group">
+        <div className="w-full bg-[#F8F6F0] flex flex-col items-center justify-center overflow-hidden">
+            <img
+                src={holder.imageUrl}
+                alt={holder.name}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-auto block transition-transform duration-500 group-hover:scale-105" 
+                className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
                 referrerPolicy="no-referrer"
-                onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/bms-logo-color.png'; }} 
+                onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/bms-logo-color.png'; }}
             />
         </div>
-        <div className="p-4 border-t border-[#0B1F3A]/10 bg-white">
-            <div className="flex justify-between items-start gap-2 mb-1.5">
-                <h3 className="text-sm font-bold text-[#0B1F3A] uppercase tracking-wider line-clamp-1 flex-1">{holder.name}</h3>
+        <div className="p-5 border-t border-[#142B49]/10 bg-white">
+            <div className="flex justify-between items-start gap-3 mb-1.5">
+                <h2 className="font-serif-editorial text-base font-bold text-[#142B49] line-clamp-2 flex-1">
+                    {holder.name}
+                </h2>
                 {holder.percentage !== undefined && holder.percentage > 0 && (
-                    <span className="flex-shrink-0 bg-[#FBF6E8] text-[#8E6D1B] text-[11px] font-extrabold px-2 py-0.5 rounded border border-[#C9A84C] font-tabular">
+                    <span className="flex-shrink-0 bg-[#F8F6F0] text-[#8C6D3B] text-xs font-bold px-2.5 py-0.5 rounded-md border border-[#C5A46D]/60 font-tabular">
                         {holder.percentage}%
                     </span>
                 )}
             </div>
             {holder.caption && (
-                <p className="text-[11px] text-[#132D52]/80 line-clamp-2 leading-tight uppercase font-medium italic">
+                <p className="text-xs text-[#252A32]/75 leading-relaxed">
                     {holder.caption}
                 </p>
             )}
         </div>
-    </div>
+    </article>
 );
 
 const DistinctionHoldersPage: React.FC = () => {
@@ -56,7 +60,7 @@ const DistinctionHoldersPage: React.FC = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => { window.scrollTo(0, 0); }, []);
+    useEffect(() => { window.scrollTo(0, 0); }, [year]);
 
     useEffect(() => {
         if (!year) return;
@@ -98,21 +102,21 @@ const DistinctionHoldersPage: React.FC = () => {
                         .filter((item: any) => {
                             const itemYear = String(item.year || '').trim();
                             const targetYear = String(year).trim();
-                            return itemYear === targetYear; 
+                            return itemYear === targetYear;
                         })
                         .filter((item: any) => item.imageSrc && (item.type === 'image' || !item.type))
                         .map((item: any) => {
                             const title = item.title || '';
                             const caption = item.caption || '';
                             const combinedText = `${title} ${caption} ${item.year || ''}`;
-                            
+
                             const matches = combinedText.matchAll(/(\d+(?:\.\d+)?)\s*%/g);
                             let maxPercent = 0;
                             for (const match of matches) {
                                 const val = parseFloat(match[1]);
                                 if (val > maxPercent) maxPercent = val;
                             }
-                            
+
                             return {
                                 name: title || parseNameFromFilename(item.imageSrc.split('/').pop() || 'Student'),
                                 imageUrl: item.imageSrc,
@@ -129,7 +133,7 @@ const DistinctionHoldersPage: React.FC = () => {
                             if (Math.abs(pB - pA) > 0.01) return pB - pA;
                             return a.name.localeCompare(b.name);
                         });
-                        
+
                         setHolders(uniqueHolders);
                         setLoading(false);
                         return;
@@ -157,8 +161,8 @@ const DistinctionHoldersPage: React.FC = () => {
                             const caption = item.caption || '';
                             const percentMatch = caption.match(/(\d+(?:\.\d+)?)\s*%/);
                             const percentage = percentMatch ? parseFloat(percentMatch[1]) : 0;
-                            return { 
-                                name: item.title, 
+                            return {
+                                name: item.title,
                                 imageUrl: item.imageSrc,
                                 caption: caption,
                                 percentage: percentage
@@ -175,46 +179,57 @@ const DistinctionHoldersPage: React.FC = () => {
     }, [year]);
 
     return (
-        <div className="bg-[#F4F7FB] py-12 md:py-16 min-h-screen">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="max-w-5xl mx-auto">
-                    <div className="mb-6">
-                        <button onClick={() => navigate('/achievements/academic')} className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#8E6D1B] transition-colors">
-                            <BackIcon className="w-5 h-5" />Back to Academic Achievements
-                        </button>
-                    </div>
-                    <div className="text-center mb-10">
-                        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#8E6D1B] bg-[#FBF6E8] border border-[#C9A84C]/50 px-3 py-1 rounded-full mb-3">
-                            HSLC Roll of Honour
-                        </span>
-                        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0B1F3A] font-tabular">Distinction Holders ({year})</h1>
-                        <p className="mt-2 text-base sm:text-lg text-[#132D52]/80">Celebrating the academic excellence of our top students.</p>
-                    </div>
-                    {loading ? (
-                        <div className="flex flex-col items-center justify-center py-24 gap-4">
-                            <div className="w-12 h-12 border-4 border-[#C9A84C] border-t-transparent rounded-full animate-spin" />
-                            <p className="text-[#132D52] text-sm font-medium">Loading distinction holders...</p>
-                        </div>
-                    ) : error ? (
-                        <div className="bg-white border border-[#0B1F3A]/15 py-16 text-center rounded-2xl shadow-md">
-                            <UserIcon className="w-16 h-16 mx-auto text-[#0B1F3A]/40" />
-                            <h2 className="text-2xl font-bold text-[#0B1F3A] mt-4">Something went wrong</h2>
-                            <p className="text-[#132D52]/80 mt-2">{error}</p>
-                        </div>
-                    ) : holders.length > 0 ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                            {holders.map((holder, index) => <HolderCard key={index} holder={holder} />)}
-                        </div>
-                    ) : (
-                        <div className="bg-white border border-[#0B1F3A]/15 py-16 text-center rounded-2xl shadow-md">
-                            <UserIcon className="w-16 h-16 mx-auto text-[#0B1F3A]/40" />
-                            <h2 className="text-2xl font-bold text-[#0B1F3A] mt-4">Information Coming Soon</h2>
-                            <p className="text-[#132D52]/80 mt-2">Details for the distinction holders of <span className="font-tabular">{year}</span> are not yet available.</p>
-                        </div>
-                    )}
+        <PublicPageShell
+            eyebrow="HSLC Roll of Honour"
+            title={`Distinction Holders (${year})`}
+            subtitle="Celebrating the academic excellence of our top students."
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Achievements', to: '/achievements' },
+                { label: 'Academic', to: '/achievements/academic' },
+                { label: year },
+            ]}
+            heroTone="navy"
+        >
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-10 sm:py-14">
+                <div className="mb-8">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/achievements/academic')}
+                        className="inline-flex items-center gap-2 min-h-[40px] text-sm font-bold text-[#142B49] hover:text-[#8C6D3B] transition-colors"
+                    >
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                        <span>Back to Academic Achievements</span>
+                    </button>
                 </div>
+
+                {loading ? (
+                    <div className="flex flex-col items-center justify-center py-24 gap-4">
+                        <div className="w-10 h-10 border-4 border-[#142B49]/15 border-t-[#C5A46D] rounded-full animate-spin" />
+                        <p className="text-[#252A32]/75 text-sm font-medium">Loading distinction holders...</p>
+                    </div>
+                ) : error ? (
+                    <div className="bg-white border border-[#142B49]/15 border-t-4 border-t-[#C5A46D] py-16 px-6 text-center rounded-2xl shadow-sm">
+                        <UserIcon className="w-14 h-14 mx-auto text-[#142B49]/35" />
+                        <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49] mt-4">Something went wrong</h2>
+                        <p className="text-[#252A32]/75 mt-2">{error}</p>
+                    </div>
+                ) : holders.length > 0 ? (
+                    <div className={`grid gap-6 md:gap-8 ${holders.length === 1 ? 'grid-cols-1 max-w-3xl mx-auto' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
+                        {holders.map((holder, index) => <HolderCard key={`${holder.imageUrl}-${index}`} holder={holder} />)}
+                    </div>
+                ) : (
+                    <div className="bg-white border border-dashed border-[#C5A46D]/60 py-16 px-6 text-center rounded-2xl shadow-sm">
+                        <UserIcon className="w-14 h-14 mx-auto text-[#142B49]/35" />
+                        <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49] mt-4">Information Coming Soon</h2>
+                        <p className="text-[#252A32]/75 mt-2">
+                            Details for the distinction holders of <span className="font-tabular font-semibold">{year}</span> are not yet available.
+                        </p>
+                    </div>
+                )}
             </div>
-        </div>
+        </PublicPageShell>
     );
 };
+
 export default DistinctionHoldersPage;

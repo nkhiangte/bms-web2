@@ -1,62 +1,91 @@
 import React from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
-import { BackIcon } from '@/components/Icons';
+import { ArrowLeft } from 'lucide-react';
+import PublicPageShell from '@/components/PublicPageShell';
+
 const { Link } = ReactRouterDOM as any;
 
 const IncentiveAwardsPage: React.FC = () => {
+    const recipients = [
+        ['2008', 'Pauzamuana'],
+        ['2012', 'R. Lalengkima'],
+        ['2013', 'R. Zosiamliana'],
+        ['2017', 'Runrempuia'],
+        ['2018', 'Lalengkima & Isaac Lalthangliana'],
+    ];
+
+    const photos = [
+        ['https://i.ibb.co/r22r1VfT/Gemini-Generated-Image-f4ew1wf4ew1wf4ew.png', 'Award recipients with their certificates.'],
+        ['https://i.ibb.co/Y4YHDc2b/44574692-2098266203557738-1647032795949694976-n.jpg', 'Students being presented with awards.'],
+        ['https://i.ibb.co/dwW1x30s/44571551-2098266250224400-5501968928559071232-n.jpg', 'Another moment from the award presentation.'],
+    ];
+
     return (
-        <div className="bg-[#F4F7FB] py-12 md:py-16 min-h-screen">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-                <div className="mb-6">
-                    <Link to="/achievements/science" className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#8E6D1B] transition-colors">
-                        <BackIcon className="w-5 h-5" />Back to Science &amp; Maths Achievements
+        <PublicPageShell
+            eyebrow="Science & Mathematics"
+            title="Incentive Cash Awards"
+            subtitle="Initiated in 2007 for outstanding proficiency in Science and Mathematics in the MBSE HSLC Examination."
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Achievements', to: '/achievements' },
+                { label: 'Science & Maths', to: '/achievements/science' },
+                { label: 'Incentive Awards' },
+            ]}
+            heroTone="navy"
+        >
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl py-10 sm:py-14 space-y-12">
+                <div>
+                    <Link to="/achievements/science" className="inline-flex items-center gap-2 text-sm font-bold text-[#142B49] hover:text-[#8C6D3B] transition-colors">
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                        <span>Back to Science &amp; Maths Achievements</span>
                     </Link>
                 </div>
-                <div className="bg-white border border-[#0B1F3A]/15 border-t-4 border-t-[#C9A84C] p-6 sm:p-8 md:p-12 rounded-2xl shadow-lg">
-                    <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] mb-6">Incentive Cash Awards</h1>
-                    <div className="space-y-6 text-[#132D52] leading-relaxed">
-                        <p>To foster a spirit of excellence, the Science Club initiated an Incentive Cash Award in <span className="font-tabular">2007</span> for students who demonstrate outstanding proficiency in Science and Mathematics in the MBSE HSLC Examination. This award is funded through contributions from club members and patrons who believe in encouraging scientific talent.</p>
-                        <div className="mt-4 overflow-x-auto rounded-xl border border-[#0B1F3A]/15">
-                            <table className="min-w-full divide-y divide-[#0B1F3A]/10">
-                                <thead className="bg-[#0B1F3A]">
-                                    <tr>
-                                        <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#DFC06B]">Year</th>
-                                        <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-white">Student(s)</th>
+
+                <article className="bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 rounded-2xl shadow-sm space-y-8">
+                    <p className="text-[#252A32]/85 leading-relaxed text-base sm:text-lg">
+                        To foster a spirit of excellence, the Science Club initiated an Incentive Cash Award in <span className="font-tabular font-semibold">2007</span> for students who demonstrate outstanding proficiency in Science and Mathematics in the MBSE HSLC Examination. This award is funded through contributions from club members and patrons who believe in encouraging scientific talent.
+                    </p>
+
+                    <div className="overflow-x-auto rounded-xl border border-[#142B49]/15">
+                        <table className="min-w-full divide-y divide-[#142B49]/10 text-sm sm:text-base">
+                            <thead className="bg-[#142B49]">
+                                <tr>
+                                    <th scope="col" className="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-[#D3B683] w-32">Year</th>
+                                    <th scope="col" className="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-white">Student(s)</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#142B49]/10 bg-white">
+                                {recipients.map(([y, s], i) => (
+                                    <tr key={y} className={i % 2 === 0 ? 'bg-white hover:bg-[#F8F6F0]' : 'bg-[#F8F6F0]/60 hover:bg-[#F8F6F0]'}>
+                                        <td className="px-5 py-3.5 font-serif-editorial font-bold text-[#142B49] font-tabular">{y}</td>
+                                        <td className="px-5 py-3.5 text-[#252A32]/88 font-medium">{s}</td>
                                     </tr>
-                                </thead>
-                                <tbody className="divide-y divide-[#0B1F3A]/10 bg-white">
-                                    {[['2008','Pauzamuana'],['2012','R. Lalengkima'],['2013','R. Zosiamliana'],['2017','Runrempuia'],['2018','Lalengkima & Isaac Lalthangliana']].map(([y,s])=>(
-                                        <tr key={y} className="hover:bg-[#F4F7FB]">
-                                            <td className="px-4 py-3 font-bold text-[#0B1F3A] font-tabular">{y}</td>
-                                            <td className="px-4 py-3 text-[#132D52]">{s}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {[
-                                ['https://i.ibb.co/r22r1VfT/Gemini-Generated-Image-f4ew1wf4ew1wf4ew.png','Award recipients with their certificates.'],
-                                ['https://i.ibb.co/Y4YHDc2b/44574692-2098266203557738-1647032795949694976-n.jpg','Students being presented with awards.'],
-                                ['https://i.ibb.co/dwW1x30s/44571551-2098266250224400-5501968928559071232-n.jpg','Another moment from the award presentation.'],
-                            ].map(([src,cap])=>(
-                                <figure key={src}>
-                                    <img
-                                        src={src}
-                                        alt="Award ceremony"
-                                        loading="lazy"
-                                        decoding="async"
-                                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/campus.jpg'; }}
-                                        className="rounded-xl shadow-md w-full h-auto object-cover aspect-video border border-[#0B1F3A]/15"
-                                    />
-                                    <figcaption className="mt-2 text-center text-sm text-[#132D52]/75 italic">{cap}</figcaption>
-                                </figure>
-                            ))}
-                        </div>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
-                </div>
+                </article>
+
+                <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {photos.map(([src, cap]) => (
+                        <figure key={src} className="bg-white rounded-xl overflow-hidden border border-[#142B49]/12 shadow-sm">
+                            <div className="aspect-video overflow-hidden bg-[#142B49]">
+                                <img
+                                    src={src}
+                                    alt={cap}
+                                    loading="lazy"
+                                    decoding="async"
+                                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/campus.jpg'; }}
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                            <figcaption className="p-3.5 text-center text-xs sm:text-sm text-[#252A32]/75 italic">{cap}</figcaption>
+                        </figure>
+                    ))}
+                </section>
             </div>
-        </div>
+        </PublicPageShell>
     );
 };
+
 export default IncentiveAwardsPage;

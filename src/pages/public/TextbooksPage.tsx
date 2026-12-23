@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
-import { BackIcon } from '@/components/Icons';
+import { ArrowLeft, Folder, BookOpen, Link2, ExternalLink, ChevronDown } from 'lucide-react';
 import { db } from '@/firebaseConfig';
+import PublicPageShell from '@/components/PublicPageShell';
 
 const { Link, useNavigate } = ReactRouterDOM as any;
 
@@ -23,30 +24,6 @@ interface TextbookFolder {
     subjects?: TextbookSubject[];
 }
 
-const FolderIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-        <path d="M19.5 21a3 3 0 003-3v-4.5a3 3 0 00-3-3h-15a3 3 0 00-3 3V18a3 3 0 003 3h15zM1.5 10.146V6a3 3 0 013-3h5.379a2.25 2.25 0 011.59.659l2.122 2.121c.14.141.331.22.53.22H19.5a3 3 0 013 3v1.146A4.483 4.483 0 0019.5 9h-15a4.483 4.483 0 00-3 1.146z" />
-    </svg>
-);
-
-const BookIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-    </svg>
-);
-
-const LinkIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-    </svg>
-);
-
-const ExternalIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-3.5 h-3.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-    </svg>
-);
-
 const getItemCount = (folder: TextbookFolder): number => {
     if (folder.subjects?.length) return folder.subjects.length;
     return folder.links?.length || 0;
@@ -61,143 +38,148 @@ const TextbooksPage: React.FC = () => {
     useEffect(() => {
         const unsub = db.collection('textbooks')
             .orderBy('order', 'asc')
-            .onSnapshot(snap => {
-                setFolders(snap.docs.map(d => ({ id: d.id, ...d.data() } as TextbookFolder)));
-                setLoading(false);
-            }, () => setLoading(false));
+            .onSnapshot(
+                snap => {
+                    setFolders(snap.docs.map(d => ({ id: d.id, ...d.data() } as TextbookFolder)));
+                    setLoading(false);
+                },
+                () => setLoading(false)
+            );
         return () => unsub();
     }, []);
 
     const toggleFolder = (id: string) =>
-        setOpenFolder(prev => prev === id ? null : id);
+        setOpenFolder(prev => (prev === id ? null : id));
 
     return (
-        <div className="bg-[#0B1F3A] min-h-screen py-12 sm:py-14">
-            <div className="container mx-auto px-4 max-w-3xl">
-
-                <div className="mb-6 flex items-center justify-between">
-                    <button
-                        onClick={() => navigate(-1)}
-                        className="flex items-center gap-2 min-h-[44px] text-sm font-bold text-[#DFC06B] hover:text-white transition-colors"
-                    >
-                        <BackIcon className="w-5 h-5" /> Back
-                    </button>
-                    <Link to="/" className="text-sm font-semibold text-white/80 hover:text-white">
-                        Home
-                    </Link>
-                </div>
-
-                <div className="text-center mb-10">
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#DFC06B]">Nursery to Class X</p>
-                    <h1 className="mt-1 text-3xl sm:text-4xl font-extrabold text-white">
-                        Prescribed Textbooks
-                    </h1>
-                    <p className="mt-3 text-white/75 text-base max-w-md mx-auto">
-                        Select your class to view the list of prescribed textbooks and resources.
-                    </p>
-                </div>
-
-                {loading ? (
-                    <div className="flex justify-center py-20">
-                        <div className="w-8 h-8 border-4 border-[#C9A84C] border-t-transparent rounded-full animate-spin" />
+        <PublicPageShell
+            eyebrow="Nursery to Class X"
+            title="Prescribed Textbooks"
+            subtitle="Select your class to view the list of prescribed textbooks and resources."
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Academics', to: '/academics' },
+                { label: 'Textbooks' },
+            ]}
+            heroTone="navy"
+            heroAlign="left"
+            containerClassName="max-w-4xl"
+        >
+            <section className="py-12 sm:py-16 bg-[#F8F6F0]">
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+                    <div className="mb-6 flex items-center justify-between">
+                        <button
+                            type="button"
+                            onClick={() => navigate(-1)}
+                            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#142B49] hover:text-[#8C6D3B] transition-colors cursor-pointer"
+                        >
+                            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                            <span>Back</span>
+                        </button>
+                        <Link to="/" className="text-sm font-medium text-[#252A32]/75 hover:text-[#142B49] transition-colors">
+                            Home
+                        </Link>
                     </div>
-                ) : folders.length === 0 ? (
-                    <div className="text-center py-20 border-2 border-dashed border-[#C9A84C]/35 rounded-2xl bg-[#132D52]">
-                        <p className="text-white font-bold text-lg">No textbook lists available yet.</p>
-                        <p className="text-white/70 text-sm mt-1">Please check back later.</p>
-                    </div>
-                ) : (
-                    <div className="space-y-3">
-                        {folders.map(folder => {
-                            const isOpen = openFolder === folder.id;
-                            const itemCount = getItemCount(folder);
-                            const hasSubjects = (folder.subjects?.length || 0) > 0;
-                            const hasLinks = (folder.links?.length || 0) > 0;
 
-                            return (
-                                <div
-                                    key={folder.id}
-                                    className="bg-[#132D52] rounded-2xl border border-[#C9A84C]/35 overflow-hidden transition-all"
-                                >
-                                    <button
-                                        onClick={() => toggleFolder(folder.id)}
-                                        className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-[#07162B]/60 transition-colors group"
+                    {loading ? (
+                        <div className="flex justify-center py-20">
+                            <div className="w-8 h-8 border-2 border-[#142B49] border-t-[#C5A46D] rounded-full animate-spin" />
+                        </div>
+                    ) : folders.length === 0 ? (
+                        <div className="text-center py-16 px-6 border border-dashed border-[#C5A46D]/60 rounded-2xl bg-white">
+                            <BookOpen className="w-10 h-10 text-[#8C6D3B]/60 mx-auto mb-3" aria-hidden="true" />
+                            <p className="font-serif-editorial text-[#142B49] font-bold text-2xl">No textbook lists available yet.</p>
+                            <p className="text-[#252A32]/70 text-sm mt-1">Please check back later.</p>
+                        </div>
+                    ) : (
+                        <div className="space-y-3">
+                            {folders.map(folder => {
+                                const isOpen = openFolder === folder.id;
+                                const itemCount = getItemCount(folder);
+                                const hasSubjects = (folder.subjects?.length || 0) > 0;
+                                const hasLinks = (folder.links?.length || 0) > 0;
+
+                                return (
+                                    <div
+                                        key={folder.id}
+                                        className="bg-white rounded-xl border border-[#142B49]/12 overflow-hidden shadow-sm transition-colors hover:border-[#C5A46D]/70"
                                     >
-                                        <div className="flex items-center gap-3">
-                                            <span className="text-[#DFC06B]">
-                                                <FolderIcon />
-                                            </span>
-                                            <span className={`font-bold text-white text-base group-hover:text-[#DFC06B] transition-colors ${isOpen ? 'text-[#DFC06B]' : ''}`}>
-                                                {folder.label}
-                                            </span>
-                                            <span className="font-tabular text-xs text-white/65 font-medium">
-                                                {itemCount} item{itemCount !== 1 ? 's' : ''}
-                                            </span>
-                                        </div>
-                                        <svg
-                                            className={`w-5 h-5 text-white/60 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#DFC06B]' : ''}`}
-                                            fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                        <button
+                                            type="button"
+                                            onClick={() => toggleFolder(folder.id)}
+                                            aria-expanded={isOpen}
+                                            className="w-full flex items-center justify-between px-5 sm:px-6 py-4 min-h-[60px] hover:bg-[#F8F6F0]/70 transition-colors group cursor-pointer"
                                         >
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                        </svg>
-                                    </button>
+                                            <div className="flex items-center gap-3.5 min-w-0">
+                                                <Folder className="w-5 h-5 text-[#C5A46D] flex-shrink-0" aria-hidden="true" />
+                                                <span className="font-serif-editorial font-bold text-[#142B49] text-lg group-hover:text-[#8C6D3B] transition-colors truncate">
+                                                    {folder.label}
+                                                </span>
+                                                <span className="font-tabular text-xs text-[#252A32]/60 font-medium flex-shrink-0">
+                                                    {itemCount} item{itemCount !== 1 ? 's' : ''}
+                                                </span>
+                                            </div>
+                                            <ChevronDown
+                                                className={`w-5 h-5 text-[#142B49]/50 transition-transform duration-200 flex-shrink-0 ${
+                                                    isOpen ? 'rotate-180 text-[#8C6D3B]' : ''
+                                                }`}
+                                                aria-hidden="true"
+                                            />
+                                        </button>
 
-                                    {isOpen && (
-                                        <div className="border-t border-white/15 bg-[#07162B]/60">
-                                            {itemCount === 0 ? (
-                                                <p className="px-6 py-4 text-sm text-white/55 italic">No items in this folder.</p>
-                                            ) : hasSubjects ? (
-                                                <div className="divide-y divide-white/10">
-                                                    {folder.subjects!.map((item, i) => (
-                                                        <div key={i} className="flex items-center gap-4 px-6 py-3.5">
-                                                            <span className="text-[#DFC06B] shrink-0">
-                                                                <BookIcon />
-                                                            </span>
-                                                            <div className="flex-1 min-w-0">
-                                                                <span className="text-xs font-bold text-[#DFC06B] uppercase tracking-wide block">
-                                                                    {item.subject}
-                                                                </span>
-                                                                <span className="text-sm font-medium text-white">
-                                                                    {item.textbook}
-                                                                </span>
+                                        {isOpen && (
+                                            <div className="border-t border-[#142B49]/10 bg-[#F8F6F0]/60">
+                                                {itemCount === 0 ? (
+                                                    <p className="px-6 py-4 text-sm text-[#252A32]/60 italic">
+                                                        No items in this folder.
+                                                    </p>
+                                                ) : hasSubjects ? (
+                                                    <div className="divide-y divide-[#142B49]/10">
+                                                        {folder.subjects!.map((item, i) => (
+                                                            <div key={i} className="flex items-start gap-4 px-6 py-4">
+                                                                <BookOpen className="w-4 h-4 text-[#8C6D3B] shrink-0 mt-1" aria-hidden="true" />
+                                                                <div className="flex-1 min-w-0">
+                                                                    <span className="text-xs font-bold text-[#8C6D3B] uppercase tracking-[0.14em] block">
+                                                                        {item.subject}
+                                                                    </span>
+                                                                    <span className="text-sm font-medium text-[#142B49]">
+                                                                        {item.textbook}
+                                                                    </span>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            ) : hasLinks ? (
-                                                <div className="divide-y divide-white/10">
-                                                    {folder.links!.map((link, i) => (
-                                                        <a
-                                                            key={i}
-                                                            href={link.url}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className="flex items-center justify-between px-6 py-3.5 hover:bg-[#132D52] transition-colors group"
-                                                        >
-                                                            <div className="flex items-center gap-3">
-                                                                <span className="text-[#DFC06B]">
-                                                                    <LinkIcon />
-                                                                </span>
-                                                                <span className="text-sm font-medium text-white group-hover:text-[#DFC06B]">
-                                                                    {link.name}
-                                                                </span>
-                                                            </div>
-                                                            <span className="text-white/60 group-hover:text-[#DFC06B]">
-                                                                <ExternalIcon />
-                                                            </span>
-                                                        </a>
-                                                    ))}
-                                                </div>
-                                            ) : null}
-                                        </div>
-                                    )}
-                                </div>
-                            );
-                        })}
-                    </div>
-                )}
-            </div>
-        </div>
+                                                        ))}
+                                                    </div>
+                                                ) : hasLinks ? (
+                                                    <div className="divide-y divide-[#142B49]/10">
+                                                        {folder.links!.map((link, i) => (
+                                                            <a
+                                                                key={i}
+                                                                href={link.url}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="flex items-center justify-between px-6 py-4 hover:bg-white transition-colors group"
+                                                            >
+                                                                <div className="flex items-center gap-3 min-w-0">
+                                                                    <Link2 className="w-4 h-4 text-[#8C6D3B] flex-shrink-0" aria-hidden="true" />
+                                                                    <span className="text-sm font-medium text-[#142B49] group-hover:text-[#8C6D3B] truncate">
+                                                                        {link.name}
+                                                                    </span>
+                                                                </div>
+                                                                <ExternalLink className="w-4 h-4 text-[#142B49]/40 group-hover:text-[#8C6D3B] flex-shrink-0" aria-hidden="true" />
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                ) : null}
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
+                </div>
+            </section>
+        </PublicPageShell>
     );
 };
 

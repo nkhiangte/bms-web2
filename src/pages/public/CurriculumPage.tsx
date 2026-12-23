@@ -1,6 +1,11 @@
 import React from 'react';
+import * as ReactRouterDOM from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
 import { Grade, GradeDefinition } from '@/types';
 import { GRADES_LIST } from '@/constants';
+import PublicPageShell from '@/components/PublicPageShell';
+
+const { Link } = ReactRouterDOM as any;
 
 interface CurriculumPageProps {
     gradeDefinitions: Record<Grade, GradeDefinition>;
@@ -8,39 +13,67 @@ interface CurriculumPageProps {
 
 const CurriculumPage: React.FC<CurriculumPageProps> = ({ gradeDefinitions }) => {
     return (
-        <div className="relative py-12 sm:py-16 overflow-hidden bg-[#0B1F3A] min-h-screen">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-12">
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#DFC06B]">Nursery to Class X &middot; MBSE Syllabus</p>
-                    <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Our Curriculum</h1>
-                    <p className="mt-4 text-base sm:text-lg text-white/80 max-w-3xl mx-auto">
-                        A comprehensive list of subjects offered from Nursery to Class X, following the syllabus prescribed by the Mizoram Board of School Education (MBSE).
-                    </p>
+        <PublicPageShell
+            eyebrow="Nursery to Class X · MBSE Syllabus"
+            title="Our Curriculum"
+            subtitle="A comprehensive list of subjects offered from Nursery to Class X, following the syllabus prescribed by the Mizoram Board of School Education (MBSE)."
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Academics', to: '/academics' },
+                { label: 'Curriculum' },
+            ]}
+            heroTone="ivory"
+            heroAlign="left"
+        >
+            <section className="py-14 sm:py-20 bg-[#F8F6F0]">
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {GRADES_LIST.map(grade => {
+                            const gradeDef = gradeDefinitions[grade];
+                            return (
+                                <article
+                                    key={grade}
+                                    className="bg-white border border-[#142B49]/12 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#C5A46D] transition-colors"
+                                >
+                                    <div>
+                                        <div className="flex items-baseline justify-between pb-3 mb-4 border-b border-[#C5A46D]/45">
+                                            <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49]">
+                                                {grade}
+                                            </h2>
+                                            <span className="font-tabular text-xs font-semibold text-[#8C6D3B]">
+                                                {gradeDef?.subjects?.length || 0} subjects
+                                            </span>
+                                        </div>
+                                        {Array.isArray(gradeDef?.subjects) && gradeDef.subjects.length > 0 ? (
+                                            <ul className="space-y-2">
+                                                {gradeDef.subjects.map(subject => (
+                                                    <li key={subject.name} className="flex items-center text-[#252A32]/90 text-sm">
+                                                        <span className="w-1.5 h-1.5 bg-[#C5A46D] rounded-full mr-3 flex-shrink-0" />
+                                                        <span>{subject.name}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <p className="text-[#252A32]/55 italic text-sm">Curriculum details coming soon.</p>
+                                        )}
+                                    </div>
+                                    <div className="mt-6 pt-3.5 border-t border-[#142B49]/10">
+                                        <Link
+                                            to={`/syllabus/${encodeURIComponent(grade)}`}
+                                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#142B49] hover:text-[#8C6D3B] transition-colors"
+                                        >
+                                            <span>View {grade} Syllabus</span>
+                                            <ChevronRight className="w-3.5 h-3.5 text-[#C5A46D]" aria-hidden="true" />
+                                        </Link>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    {GRADES_LIST.map(grade => {
-                        const gradeDef = gradeDefinitions[grade];
-                        return (
-                            <div key={grade} className="bg-[#132D52] border border-[#C9A84C]/35 rounded-xl shadow-lg p-6 transition-all hover:-translate-y-1 hover:border-[#C9A84C]">
-                                <h3 className="text-2xl font-extrabold text-[#DFC06B] mb-4">{grade}</h3>
-                                {Array.isArray(gradeDef?.subjects) && gradeDef.subjects.length > 0 ? (
-                                    <ul className="space-y-2">
-                                        {gradeDef.subjects.map(subject => (
-                                            <li key={subject.name} className="flex items-center text-white/90 text-sm sm:text-base">
-                                                <span className="w-2 h-2 bg-[#C9A84C] rounded-full mr-3 flex-shrink-0" />
-                                                {subject.name}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <p className="text-white/55 italic text-sm">Curriculum details coming soon.</p>
-                                )}
-                            </div>
-                        );
-                    })}
-                </div>
-            </div>
-        </div>
+            </section>
+        </PublicPageShell>
     );
 };
+
 export default CurriculumPage;

@@ -18,6 +18,7 @@ import LatestNewsBannerSection, {
     getNormalizedDateString,
     getPublicationTimestamp,
     isPublishedNewsItem,
+    FALLBACK_NEWS,
 } from '@/components/LatestNewsBannerSection';
 import SocialMediaPlugins from '@/components/SocialMediaPlugins';
 import { formatDateForNews } from '@/utils';
@@ -203,8 +204,8 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
 
     const latestNewsItem = useMemo(() => {
         const published = (news || []).filter(isPublishedNewsItem);
-        if (published.length === 0) return null;
-        return [...published].sort((a, b) => {
+        const source = published.length > 0 ? published : FALLBACK_NEWS;
+        return [...source].sort((a, b) => {
             const diff = getPublicationTimestamp(b) - getPublicationTimestamp(a);
             if (diff !== 0) return diff;
             return getNormalizedDateString(b.date).localeCompare(getNormalizedDateString(a.date));
@@ -463,44 +464,31 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
             {/* ── A. HERO SECTION ── */}
             <section
                 aria-label="Bethel Mission School Hero"
-                className="relative sm:min-h-[420px] flex items-center bg-[#142B49] text-white overflow-hidden"
+                className="relative bg-[#142B49] text-white overflow-hidden py-8 sm:py-10 border-b border-[#C5A46D]/30"
             >
-                <img
-                    src={CAMPUS_PHOTO_LOCAL}
-                    alt="Bethel Mission School campus in Bethel Veng, Champhai, Mizoram"
-                    className="absolute inset-0 w-full h-full object-cover object-center"
-                    fetchPriority="high"
-                />
-                <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-r from-[#142B49]/95 via-[#142B49]/80 to-[#142B49]/50"
-                />
-                <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#142B49]/85 via-transparent to-[#142B49]/35"
-                />
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fade-in-up">
+                        <div className="lg:col-span-7">
+                            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#C5A46D]">
+                                Nursery to Class X &nbsp;|&nbsp; English Medium &nbsp;|&nbsp; Established 1996
+                            </p>
 
-                <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-9 sm:py-10">
-                    <div className="max-w-3xl animate-fade-in-up">
-                        <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#C5A46D]">
-                            Nursery to Class X &nbsp;|&nbsp; English Medium &nbsp;|&nbsp; Established 1996
-                        </p>
+                            <h1 className="font-serif-editorial mt-2.5 text-2xl sm:text-3xl lg:text-[40px] font-bold text-white leading-[1.12] tracking-tight">
+                                Building Knowledge. Shaping Character. Inspiring Futures.
+                            </h1>
 
-                        <h1 className="font-serif-editorial mt-3 text-2xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.12] tracking-tight">
-                            Building Knowledge. Shaping Character. Inspiring Futures.
-                        </h1>
+                            <div className="mt-3 h-[2px] w-14 bg-[#C5A46D]" />
 
-                        <div className="mt-4 h-[2px] w-16 bg-[#C5A46D]" />
+                            <p className="mt-3 text-xs sm:text-sm lg:text-base text-[#F8F6F0]/90 leading-relaxed max-w-2xl font-normal">
+                                Welcome to Bethel Mission School, Champhai &mdash; nurturing confident, disciplined and compassionate learners through quality English-medium education.
+                            </p>
+                        </div>
 
-                        <p className="mt-4 text-sm sm:text-base lg:text-[17px] text-[#F8F6F0]/90 leading-relaxed max-w-2xl font-normal">
-                            Welcome to Bethel Mission School, Champhai &mdash; nurturing confident, disciplined and compassionate learners through quality English-medium education.
-                        </p>
-
-                        <div className="mt-6 flex flex-wrap items-center gap-3">
+                        <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-center gap-3.5 lg:pl-6 border-t lg:border-t-0 lg:border-l border-[#C5A46D]/20 pt-6 lg:pt-0">
                             <button
                                 type="button"
                                 onClick={scrollToIntro}
-                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-bold text-sm rounded-md transition-colors shadow-lg cursor-pointer"
+                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-bold text-xs sm:text-sm rounded-md transition-colors shadow-lg cursor-pointer w-full sm:w-auto"
                             >
                                 <span>Explore Our School</span>
                                 <ArrowRight className="w-4 h-4" />
@@ -508,68 +496,21 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
 
                             <Link
                                 to="/admissions"
-                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-white/10 hover:bg-white text-white hover:text-[#142B49] font-bold text-sm rounded-md border border-[#F8F6F0]/60 transition-colors backdrop-blur-sm"
+                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-white/10 hover:bg-white text-white hover:text-[#142B49] font-bold text-xs sm:text-sm rounded-md border border-[#F8F6F0]/60 transition-colors w-full sm:w-auto text-center"
                             >
                                 <span>Admissions 2027</span>
                             </Link>
                         </div>
                     </div>
                 </div>
-
-                {/* Subtle Scroll Indicator (hidden on short screens) */}
-                <button
-                    type="button"
-                    onClick={scrollToIntro}
-                    aria-label="Scroll to School Introduction"
-                    className="hidden [@media(min-width:640px)_and_(min-height:820px)]:flex flex-col items-center gap-1 absolute bottom-3 left-1/2 -translate-x-1/2 z-10 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F8F6F0]/75 hover:text-[#C5A46D] transition-colors cursor-pointer"
-                >
-                    <span>Scroll</span>
-                    <ChevronDown className="w-4 h-4 text-[#C5A46D]" />
-                </button>
             </section>
 
-            {/* ── SLIM LATEST NEWS BAR ── */}
-            {latestNewsItem && (
-                <div
-                    aria-label="Latest news announcement"
-                    className="bg-[#142B49] text-[#F8F6F0] border-b-2 border-b-[#C5A46D]"
-                >
-                    <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl h-12 flex items-center justify-between gap-3 sm:gap-5">
-                        <Link
-                            to={`/news/${latestNewsItem.id}`}
-                            className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 group"
-                        >
-                            <span className="px-2 py-0.5 rounded bg-[#C5A46D] text-[#142B49] text-[10px] font-extrabold uppercase tracking-[0.14em] whitespace-nowrap shrink-0">
-                                NEW
-                            </span>
-                            {latestNewsDateFormatted && (
-                                <time
-                                    dateTime={latestNewsDateStr}
-                                    className="font-tabular text-[11px] sm:text-xs font-semibold text-[#C5A46D] whitespace-nowrap shrink-0"
-                                >
-                                    {latestNewsDateFormatted}
-                                </time>
-                            )}
-                            <span aria-hidden="true" className="hidden sm:inline text-[#F8F6F0]/35 shrink-0">
-                                &middot;
-                            </span>
-                            <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-[#C5A46D] transition-colors truncate min-w-0">
-                                {latestNewsItem.title}
-                            </span>
-                        </Link>
 
-                        <Link
-                            to="/news"
-                            className="inline-flex items-center gap-1 text-xs font-bold text-[#C5A46D] hover:text-white transition-colors whitespace-nowrap shrink-0"
-                        >
-                            <span>All News</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                    </div>
-                </div>
-            )}
 
-            {/* ── B. SCHOOL HIGHLIGHTS (VERIFIED INSTITUTIONAL FACTS ONLY) ── */}
+            {/* ── B. LATEST NEWS & ANNOUNCEMENTS (UP TO 3 ARTICLES) ── */}
+            <LatestNewsBannerSection news={news} />
+
+            {/* ── C. SCHOOL HIGHLIGHTS (VERIFIED INSTITUTIONAL FACTS ONLY) ── */}
             <section
                 aria-label="School Highlights"
                 className="bg-white border-y border-[#142B49]/12 py-12 sm:py-16"
@@ -594,9 +535,6 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                     </RevealSection>
                 </div>
             </section>
-
-            {/* ── C. LATEST NEWS & ANNOUNCEMENTS (UP TO 3 ARTICLES) ── */}
-            <LatestNewsBannerSection news={news} />
 
             {/* ── D. SCHOOL INTRODUCTION ── */}
             <section

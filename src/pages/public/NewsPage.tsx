@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { NewsItem, User } from '@/types';
 import { formatDateForNews, stripHtml } from '@/utils';
 import EditableContent from '@/components/EditableContent';
-import { isPublishedNewsItem } from '@/components/LatestNewsBannerSection';
+import { isPublishedNewsItem, FALLBACK_NEWS } from '@/components/LatestNewsBannerSection';
 
 interface NewsPageProps {
     news: NewsItem[];
@@ -12,9 +12,9 @@ interface NewsPageProps {
 
 const NewsPage: React.FC<NewsPageProps> = ({ news, user }) => {
     const sortedNews = useMemo(() => {
-        return [...news]
-            .filter(isPublishedNewsItem)
-            .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        const filtered = (news || []).filter(isPublishedNewsItem);
+        const source = filtered.length > 0 ? filtered : FALLBACK_NEWS;
+        return [...source].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     }, [news]);
 
     const renderContent = (content: string) => {
@@ -71,7 +71,7 @@ const NewsPage: React.FC<NewsPageProps> = ({ news, user }) => {
                                         {renderContent(item.content)}
                                         <div className="mt-4 inline-flex items-center text-[#142B49] font-bold text-sm group-hover:text-[#8C6D3B]">
                                             Read More
-                                            <svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                             </svg>
                                         </div>
@@ -80,9 +80,9 @@ const NewsPage: React.FC<NewsPageProps> = ({ news, user }) => {
                             </Link>
                         ))
                     ) : (
-                        <div className="text-center py-16 border-2 border-dashed border-[#0B1F3A]/20 rounded-xl bg-white">
-                            <p className="text-[#0B1F3A] text-lg font-bold">No news articles found.</p>
-                            <p className="text-[#0B1F3A]/70 mt-2">Please check back later for updates.</p>
+                        <div className="text-center py-16 border border-dashed border-[#C5A46D]/60 rounded-xl bg-white">
+                            <p className="font-serif-editorial text-[#142B49] text-xl font-bold">No news articles found.</p>
+                            <p className="text-[#252A32]/70 mt-2 text-sm">Please check back later for updates.</p>
                         </div>
                     )}
                 </div>

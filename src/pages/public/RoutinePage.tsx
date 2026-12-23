@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
-import { BackIcon, HomeIcon, EditIcon, PlusIcon, TrashIcon, SyncIcon, SpinnerIcon } from '@/components/Icons';
+import { ArrowLeft, Home, Edit, Plus, Trash2, RefreshCw, Loader2 } from 'lucide-react';
 import { ROUTINE_DAYS, PERIOD_LABELS, PERIOD_TIMES } from '@/constants';
 import { ExamRoutine, DailyRoutine, User, ClassRoutine } from '@/types';
 import ExamRoutineModal from '@/components/ExamRoutineModal';
 import ClassRoutineModal from '@/components/ClassRoutineModal';
+import PublicPageShell from '@/components/PublicPageShell';
 import { timetableData } from '@/timetableData';
 
 const { Link, useLocation } = ReactRouterDOM as any;
@@ -14,20 +15,20 @@ const periods = PERIOD_LABELS;
 const periodTimes = PERIOD_TIMES;
 
 const teacherColors: Record<string, string> = {
-    'Isaac': 'bg-[#07162B] text-white',
-    'Lynda': 'bg-[#132D52] text-[#DFC06B]',
-    'Lalremruati': 'bg-[#1C3D6E] text-white',
-    'Judith': 'bg-[#FBF6E8] text-[#0B1F3A]',
-    'Sharon': 'bg-[#0B1F3A] text-[#DFC06B]',
-    'Nelson': 'bg-[#C9A84C]/25 text-white',
-    'Lalhruaimawii': 'bg-white text-[#0B1F3A]',
-    'PS Lala': 'bg-[#132D52] text-white',
-    'Lala': 'bg-[#132D52] text-white',
-    'Lalrinliani': 'bg-[#07162B] text-[#DFC06B]',
-    'Lalchhuanawma': 'bg-[#1C3D6E] text-[#DFC06B]',
-    'Saichhingpuii': 'bg-[#F4F7FB] text-[#0B1F3A]',
-    'Malsawmi': 'bg-[#0B1F3A] text-white',
-    'default': 'bg-[#132D52] text-white',
+    'Isaac': 'bg-[#142B49] text-white',
+    'Lynda': 'bg-[#1C3B63] text-[#F8F6F0]',
+    'Lalremruati': 'bg-[#F8F6F0] text-[#142B49]',
+    'Judith': 'bg-[#EFE8D6] text-[#142B49]',
+    'Sharon': 'bg-[#0E2038] text-[#D3B683]',
+    'Nelson': 'bg-[#C5A46D]/25 text-[#142B49]',
+    'Lalhruaimawii': 'bg-white text-[#142B49]',
+    'PS Lala': 'bg-[#1C3B63] text-white',
+    'Lala': 'bg-[#1C3B63] text-white',
+    'Lalrinliani': 'bg-[#0E2038] text-[#F8F6F0]',
+    'Lalchhuanawma': 'bg-[#E8E2D2] text-[#142B49]',
+    'Saichhingpuii': 'bg-[#F8F6F0] text-[#252A32]',
+    'Malsawmi': 'bg-[#142B49] text-[#D3B683]',
+    'default': 'bg-[#F8F6F0] text-[#142B49]',
 };
 
 const getTeacherColor = (teacher: string | null) => {
@@ -58,7 +59,7 @@ const RoutinePage: React.FC<RoutinePageProps> = ({
     user,
     onSaveExamRoutine,
     onDeleteExamRoutine,
-    onUpdateClassRoutine
+    onUpdateClassRoutine,
 }) => {
     const location = useLocation();
     const parentGradeFilter = location.state?.grade;
@@ -70,7 +71,9 @@ const RoutinePage: React.FC<RoutinePageProps> = ({
     const [isClassModalOpen, setIsClassModalOpen] = useState(false);
     const [isInitializing, setIsInitializing] = useState(false);
 
-    useEffect(() => { if (parentGradeFilter) setActiveTab('class'); }, [parentGradeFilter]);
+    useEffect(() => {
+        if (parentGradeFilter) setActiveTab('class');
+    }, [parentGradeFilter]);
 
     useEffect(() => {
         const today = new Date().getDay();
@@ -79,9 +82,10 @@ const RoutinePage: React.FC<RoutinePageProps> = ({
     }, []);
 
     const routineForDay: DailyRoutine = useMemo(() => {
-        const dailySchedule = (classSchedules[activeDay] && classSchedules[activeDay].length > 0)
-            ? classSchedules[activeDay]
-            : (timetableData[activeDay] || []);
+        const dailySchedule =
+            classSchedules[activeDay] && classSchedules[activeDay].length > 0
+                ? classSchedules[activeDay]
+                : timetableData[activeDay] || [];
 
         const cleaned = dailySchedule.filter((cr: ClassRoutine) => cr.class !== 'Class III' && cr.class !== 'III');
 
@@ -96,7 +100,14 @@ const RoutinePage: React.FC<RoutinePageProps> = ({
     const allTeachers = useMemo(() => {
         const s = new Set<string>();
         Object.values(classSchedules).forEach((dr: any) => {
-            if (Array.isArray(dr)) dr.forEach((cr: ClassRoutine) => cr.periods.forEach(p => { const { teacher } = parseSubject(p.subject); if (teacher) s.add(teacher); }));
+            if (Array.isArray(dr)) {
+                dr.forEach((cr: ClassRoutine) =>
+                    cr.periods.forEach(p => {
+                        const { teacher } = parseSubject(p.subject);
+                        if (teacher) s.add(teacher);
+                    })
+                );
+            }
         });
         return Array.from(s).sort();
     }, [classSchedules]);
@@ -105,143 +116,250 @@ const RoutinePage: React.FC<RoutinePageProps> = ({
         if (!routineForDay || routineForDay.length === 0) return [];
         return Array.from({ length: periods.length }, (_, i) => {
             const busy = new Set<string>();
-            routineForDay.forEach(cr => { const { teacher } = parseSubject(cr.periods[i]?.subject); if (teacher) busy.add(teacher); });
+            routineForDay.forEach(cr => {
+                const { teacher } = parseSubject(cr.periods[i]?.subject);
+                if (teacher) busy.add(teacher);
+            });
             return allTeachers.filter(t => !busy.has(t));
         });
     }, [allTeachers, routineForDay]);
 
     const handleInitializeDefaults = async () => {
         if (!onUpdateClassRoutine) return;
-        if (!window.confirm("This will overwrite existing class routines with default data. Are you sure?")) return;
+        if (!window.confirm('This will overwrite existing class routines with default data. Are you sure?')) return;
         setIsInitializing(true);
         try {
             await Promise.all(Object.entries(timetableData).map(([day, routine]) => onUpdateClassRoutine(day, routine)));
-            alert("Class routines initialized successfully.");
+            alert('Class routines initialized successfully.');
         } catch (error) {
-            console.error("Initialization failed:", error);
-            alert("Failed to initialize routines.");
-        } finally { setIsInitializing(false); }
+            console.error('Initialization failed:', error);
+            alert('Failed to initialize routines.');
+        } finally {
+            setIsInitializing(false);
+        }
     };
 
     const ExamRoutineSection = () => (
-        <div className="space-y-8 sm:space-y-12">
+        <div className="space-y-10">
             {isAdmin && onSaveExamRoutine && (
                 <div className="flex justify-center">
-                    <button onClick={() => { setEditingExamRoutine(null); setIsExamModalOpen(true); }} className="btn btn-primary">
-                        <PlusIcon className="w-5 h-5" /> Add New Exam Routine
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setEditingExamRoutine(null);
+                            setIsExamModalOpen(true);
+                        }}
+                        className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#142B49] hover:bg-[#1C3B63] text-white text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                        <Plus className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
+                        <span>Add New Exam Routine</span>
                     </button>
                 </div>
             )}
             {examSchedules.length === 0 ? (
-                <p className="text-center text-white/60 italic py-8">No exam schedules available at the moment.</p>
-            ) : examSchedules.map(routine => (
-                <div key={routine.id} className="relative group">
-                    <div className="flex justify-center items-center gap-4 mb-4">
-                        <h2 className="text-xl sm:text-2xl font-bold text-white text-center">{routine.title}</h2>
-                        {isAdmin && (
-                            <div className="flex gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
-                                <button onClick={() => { setEditingExamRoutine(routine); setIsExamModalOpen(true); }} className="p-2 text-white/75 hover:bg-[#07162B] rounded-full"><EditIcon className="w-5 h-5" /></button>
-                                {onDeleteExamRoutine && <button onClick={() => onDeleteExamRoutine(routine)} className="p-2 text-[#DFC06B] hover:bg-[#07162B] rounded-full"><TrashIcon className="w-5 h-5" /></button>}
-                            </div>
-                        )}
-                    </div>
-                    <div className="overflow-x-auto border border-[#C9A84C]/35 rounded-xl shadow-md -mx-4 sm:mx-0">
-                        <table className="min-w-full divide-y divide-white/15">
-                            <thead className="bg-[#07162B]">
-                                <tr>
-                                    {['Date', 'Day', 'Morning', 'Afternoon'].map(h => (
-                                        <th key={h} className="px-3 sm:px-4 py-3 text-left text-xs sm:text-sm font-bold text-[#DFC06B] uppercase tracking-wider">{h}</th>
-                                    ))}
-                                </tr>
-                            </thead>
-                            <tbody className="bg-[#0B1F3A] divide-y divide-white/10">
-                                {routine.exams.map((exam, i) => (
-                                    <tr key={i} className="hover:bg-[#132D52]">
-                                        <td className="px-3 sm:px-4 py-2.5 whitespace-nowrap text-xs sm:text-sm text-white/85 font-tabular">{exam.date}</td>
-                                        <td className="px-3 sm:px-4 py-2.5 whitespace-nowrap text-xs sm:text-sm text-white/85">{exam.day}</td>
-                                        <td className="px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white whitespace-normal break-words max-w-[150px] sm:max-w-none">{exam.morning || '—'}</td>
-                                        <td className="px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white whitespace-normal break-words max-w-[150px] sm:max-w-none">{exam.afternoon || '—'}</td>
+                <p className="text-center text-[#252A32]/60 italic py-10">No exam schedules available at the moment.</p>
+            ) : (
+                examSchedules.map(routine => (
+                    <div key={routine.id} className="relative group">
+                        <div className="flex justify-center items-center gap-3 mb-4">
+                            <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49] text-center">
+                                {routine.title}
+                            </h2>
+                            {isAdmin && (
+                                <div className="flex gap-1.5 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setEditingExamRoutine(routine);
+                                            setIsExamModalOpen(true);
+                                        }}
+                                        aria-label={`Edit ${routine.title}`}
+                                        className="p-2 text-[#142B49]/70 hover:bg-[#F8F6F0] rounded-full cursor-pointer"
+                                    >
+                                        <Edit className="w-4 h-4" />
+                                    </button>
+                                    {onDeleteExamRoutine && (
+                                        <button
+                                            type="button"
+                                            onClick={() => onDeleteExamRoutine(routine)}
+                                            aria-label={`Delete ${routine.title}`}
+                                            className="p-2 text-[#8C6D3B] hover:bg-[#F8F6F0] rounded-full cursor-pointer"
+                                        >
+                                            <Trash2 className="w-4 h-4" />
+                                        </button>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                        <div className="overflow-x-auto border border-[#142B49]/15 rounded-xl shadow-sm">
+                            <table className="min-w-full divide-y divide-[#142B49]/10">
+                                <thead className="bg-[#142B49]">
+                                    <tr>
+                                        {['Date', 'Day', 'Morning', 'Afternoon'].map(h => (
+                                            <th
+                                                key={h}
+                                                className="px-4 py-3 text-left text-xs font-semibold text-[#D3B683] uppercase tracking-wider whitespace-nowrap"
+                                            >
+                                                {h}
+                                            </th>
+                                        ))}
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody className="bg-white divide-y divide-[#142B49]/10">
+                                    {routine.exams.map((exam, i) => (
+                                        <tr key={i} className="hover:bg-[#F8F6F0]/70 transition-colors">
+                                            <td className="px-4 py-3 whitespace-nowrap text-xs sm:text-sm text-[#252A32]/85 font-tabular">
+                                                {exam.date}
+                                            </td>
+                                            <td className="px-4 py-3 whitespace-nowrap text-xs sm:text-sm text-[#252A32]/85">
+                                                {exam.day}
+                                            </td>
+                                            <td className="px-4 py-3 text-xs sm:text-sm font-semibold text-[#142B49] whitespace-normal break-words max-w-[160px] sm:max-w-none">
+                                                {exam.morning || '—'}
+                                            </td>
+                                            <td className="px-4 py-3 text-xs sm:text-sm font-semibold text-[#142B49] whitespace-normal break-words max-w-[160px] sm:max-w-none">
+                                                {exam.afternoon || '—'}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-                </div>
-            ))}
+                ))
+            )}
         </div>
     );
 
     const ClassRoutineSection = () => (
         <>
-            <div className="mb-4 sm:mb-8 flex flex-col sm:flex-row flex-wrap justify-center gap-2 sm:gap-4 items-center">
+            <div className="mb-6 flex flex-col sm:flex-row flex-wrap justify-center gap-3 items-center">
                 <div className="flex flex-wrap justify-center gap-2">
                     {days.map(day => (
                         <button
                             key={day}
+                            type="button"
                             onClick={() => setActiveDay(day)}
-                            className={`px-3 sm:px-4 min-h-[40px] py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm transition-colors ${activeDay === day ? 'bg-[#C9A84C] text-[#0B1F3A] shadow-md' : 'bg-[#07162B] text-white/80 border border-white/15 hover:border-[#C9A84C]'}`}
+                            className={`px-4 min-h-[40px] py-1.5 rounded-lg font-semibold text-xs sm:text-sm transition-colors cursor-pointer ${
+                                activeDay === day
+                                    ? 'bg-[#142B49] text-[#D3B683] border border-[#142B49]'
+                                    : 'bg-[#F8F6F0] text-[#142B49] border border-[#142B49]/15 hover:border-[#C5A46D]'
+                            }`}
                         >
                             {day.charAt(0).toUpperCase() + day.slice(1).toLowerCase()}
                         </button>
                     ))}
                 </div>
                 {isAdmin && onUpdateClassRoutine && (
-                    <div className="mt-2 sm:mt-0 ml-0 sm:ml-4 flex flex-wrap justify-center gap-2">
-                        <button onClick={() => setIsClassModalOpen(true)} className="btn btn-secondary text-xs p-2">
-                            <EditIcon className="w-4 h-4" /> Edit {activeDay}
+                    <div className="flex flex-wrap justify-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setIsClassModalOpen(true)}
+                            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#142B49]/25 text-xs font-semibold text-[#142B49] hover:bg-[#F8F6F0] transition-colors cursor-pointer"
+                        >
+                            <Edit className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Edit {activeDay}</span>
                         </button>
-                        <button onClick={handleInitializeDefaults} disabled={isInitializing} className="btn btn-secondary text-xs bg-[#07162B] text-[#DFC06B] border-[#C9A84C]/50 hover:bg-[#132D52] p-2">
-                            {isInitializing ? <SpinnerIcon className="w-4 h-4" /> : <SyncIcon className="w-4 h-4" />} Reset to 2026-27 Schedule
+                        <button
+                            type="button"
+                            onClick={handleInitializeDefaults}
+                            disabled={isInitializing}
+                            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#C5A46D] bg-[#F8F6F0] text-[#8C6D3B] hover:bg-[#142B49] hover:text-[#D3B683] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                        >
+                            {isInitializing ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                            ) : (
+                                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                            )}
+                            <span>Reset to 2026-27 Schedule</span>
                         </button>
                     </div>
                 )}
             </div>
-            <div className="overflow-x-auto border border-[#C9A84C]/35 rounded-xl shadow-md mt-4 sm:mt-8 relative">
-                <table className="min-w-full divide-y divide-white/15">
-                    <thead className="bg-[#07162B]">
+
+            <div className="overflow-x-auto border border-[#142B49]/15 rounded-xl shadow-sm relative">
+                <table className="min-w-full divide-y divide-[#142B49]/12">
+                    <thead className="bg-[#142B49]">
                         <tr>
-                            <th className="sticky left-0 top-0 bg-[#07162B] z-20 px-4 py-3 text-left text-xs font-bold text-[#DFC06B] uppercase tracking-wider align-middle border-r border-white/15 min-w-[80px]">Class</th>
+                            <th className="sticky left-0 top-0 bg-[#0E2038] z-20 px-4 py-3 text-left text-xs font-semibold text-[#D3B683] uppercase tracking-wider align-middle border-r border-white/15 min-w-[84px]">
+                                Class
+                            </th>
                             {periodTimes.slice(0, 4).map((time, i) => (
-                                <th key={`h${i}`} className="px-3 py-3 text-center text-xs font-bold text-white uppercase tracking-wider align-middle min-w-[100px]">
-                                    <div className="font-extrabold text-sm">{periods[i]}</div>
+                                <th key={`h${i}`} className="px-3 py-3 text-center text-xs font-semibold text-white uppercase tracking-wider align-middle min-w-[106px]">
+                                    <div className="font-bold text-sm">{periods[i]}</div>
                                     <div className="font-medium text-white/65 font-tabular">{time.label}</div>
                                 </th>
                             ))}
-                            <th className="px-1 py-3 text-center text-xs font-bold text-[#DFC06B] uppercase tracking-wider bg-[#132D52] align-middle">LUNCH</th>
+                            <th className="px-1 py-3 text-center text-xs font-semibold text-[#D3B683] uppercase tracking-wider bg-[#0E2038] align-middle">
+                                LUNCH
+                            </th>
                             {periodTimes.slice(4, 7).map((time, i) => (
-                                <th key={`h${i + 4}`} className="px-3 py-3 text-center text-xs font-bold text-white uppercase tracking-wider align-middle min-w-[100px]">
-                                    <div className="font-extrabold text-sm">{periods[i + 4]}</div>
+                                <th key={`h${i + 4}`} className="px-3 py-3 text-center text-xs font-semibold text-white uppercase tracking-wider align-middle min-w-[106px]">
+                                    <div className="font-bold text-sm">{periods[i + 4]}</div>
                                     <div className="font-medium text-white/65 font-tabular">{time.label}</div>
                                 </th>
                             ))}
                         </tr>
                     </thead>
-                    <tbody className="bg-[#0B1F3A] divide-y divide-white/10">
-                        {routineForDay.length > 0 ? routineForDay.map((cr, rowIndex) => (
-                            <tr key={cr.class} className="hover:bg-[#132D52]/50">
-                                <td className="sticky left-0 bg-[#07162B] px-4 py-2 font-bold text-[#DFC06B] text-center whitespace-nowrap border-r border-white/15">{cr.class}</td>
-                                {cr.periods.slice(0, 4).map((period, i) => {
-                                    const { subject, teacher } = parseSubject(period.subject);
-                                    return <td key={i} className={`p-2 text-center align-top border-l border-white/10 ${getTeacherColor(teacher)}`}><div className="font-bold text-sm">{subject || '-'}</div><div className="text-xs font-medium opacity-80">{teacher}</div></td>;
-                                })}
-                                {rowIndex === 0 && (
-                                    <td rowSpan={routineForDay.length + 1} className="px-1 text-center font-bold text-[#DFC06B] uppercase tracking-wider bg-[#132D52] align-middle border-l border-r border-white/15 w-8 p-0">
-                                        <div className="h-full flex items-center justify-center" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>LUNCH (12:00 - 01:00 PM)</div>
+                    <tbody className="bg-white divide-y divide-[#142B49]/10">
+                        {routineForDay.length > 0 ? (
+                            routineForDay.map((cr, rowIndex) => (
+                                <tr key={cr.class}>
+                                    <td className="sticky left-0 z-10 bg-[#0E2038] px-4 py-2.5 font-bold text-[#D3B683] text-center whitespace-nowrap border-r border-white/15 text-sm">
+                                        {cr.class}
                                     </td>
-                                )}
-                                {cr.periods.slice(4, 7).map((period, i) => {
-                                    const { subject, teacher } = parseSubject(period.subject);
-                                    return <td key={i + 4} className={`p-2 text-center align-top border-l border-white/10 ${getTeacherColor(teacher)}`}><div className="font-bold text-sm">{subject || '-'}</div><div className="text-xs font-medium opacity-80">{teacher}</div></td>;
-                                })}
+                                    {cr.periods.slice(0, 4).map((period, i) => {
+                                        const { subject, teacher } = parseSubject(period.subject);
+                                        return (
+                                            <td key={i} className={`p-2.5 text-center align-top border-l border-[#142B49]/10 ${getTeacherColor(teacher)}`}>
+                                                <div className="font-semibold text-sm">{subject || '-'}</div>
+                                                <div className="text-xs font-medium opacity-80">{teacher}</div>
+                                            </td>
+                                        );
+                                    })}
+                                    {rowIndex === 0 && (
+                                        <td
+                                            rowSpan={routineForDay.length + 1}
+                                            className="px-1 text-center font-semibold text-[#8C6D3B] uppercase tracking-wider bg-[#F8F6F0] align-middle border-l border-r border-[#142B49]/12 w-8 p-0 text-xs"
+                                        >
+                                            <div className="h-full flex items-center justify-center" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
+                                                LUNCH (12:00 - 01:00 PM)
+                                            </div>
+                                        </td>
+                                    )}
+                                    {cr.periods.slice(4, 7).map((period, i) => {
+                                        const { subject, teacher } = parseSubject(period.subject);
+                                        return (
+                                            <td key={i + 4} className={`p-2.5 text-center align-top border-l border-[#142B49]/10 ${getTeacherColor(teacher)}`}>
+                                                <div className="font-semibold text-sm">{subject || '-'}</div>
+                                                <div className="text-xs font-medium opacity-80">{teacher}</div>
+                                            </td>
+                                        );
+                                    })}
+                                </tr>
+                            ))
+                        ) : (
+                            <tr>
+                                <td colSpan={10} className="text-center py-8 text-[#252A32]/60">
+                                    {user ? 'No schedule available for this day.' : 'No schedule available.'}
+                                </td>
                             </tr>
-                        )) : (
-                            <tr><td colSpan={10} className="text-center py-8 text-white/60">{user ? "No schedule available for this day." : "No schedule available."}</td></tr>
                         )}
                         {user?.role !== 'parent' && (
-                            <tr className="bg-[#07162B]">
-                                <td className="sticky left-0 bg-[#132D52] px-4 py-2 font-bold text-[#DFC06B] text-center align-middle border-r border-white/15">Off Teachers</td>
-                                {offTeachersByPeriod.slice(0, 4).map((t, i) => <td key={`off${i}`} className="p-2 text-center align-middle border-l border-white/10 text-xs text-white/75">{t.length > 0 ? t.join(', ') : 'None'}</td>)}
-                                {offTeachersByPeriod.slice(4, 7).map((t, i) => <td key={`off${i + 4}`} className="p-2 text-center align-middle border-l border-white/10 text-xs text-white/75">{t.length > 0 ? t.join(', ') : 'None'}</td>)}
+                            <tr className="bg-[#F8F6F0]">
+                                <td className="sticky left-0 z-10 bg-[#142B49] px-4 py-2.5 font-semibold text-[#D3B683] text-center align-middle border-r border-white/15 text-xs">
+                                    Off Teachers
+                                </td>
+                                {offTeachersByPeriod.slice(0, 4).map((t, i) => (
+                                    <td key={`off${i}`} className="p-2.5 text-center align-middle border-l border-[#142B49]/10 text-xs text-[#252A32]/75">
+                                        {t.length > 0 ? t.join(', ') : 'None'}
+                                    </td>
+                                ))}
+                                {offTeachersByPeriod.slice(4, 7).map((t, i) => (
+                                    <td key={`off${i + 4}`} className="p-2.5 text-center align-middle border-l border-[#142B49]/10 text-xs text-[#252A32]/75">
+                                        {t.length > 0 ? t.join(', ') : 'None'}
+                                    </td>
+                                ))}
                             </tr>
                         )}
                     </tbody>
@@ -251,34 +369,91 @@ const RoutinePage: React.FC<RoutinePageProps> = ({
     );
 
     return (
-        <div className="bg-[#0B1F3A] py-8 sm:py-12 min-h-screen px-2 sm:px-4">
-            <div className="bg-[#132D52] border border-[#C9A84C]/35 rounded-xl shadow-lg p-4 sm:p-6 mx-auto w-full max-w-7xl overflow-hidden">
-                <div className="mb-4 sm:mb-6 flex justify-between items-center">
-                    <button onClick={() => window.history.back()} className="flex items-center gap-2 min-h-[44px] text-sm font-bold text-[#DFC06B] hover:text-white transition-colors">
-                        <BackIcon className="w-5 h-5" /> Back
-                    </button>
-                    <Link to="/" className="flex items-center gap-2 min-h-[44px] text-sm font-semibold text-white/80 hover:text-white transition-colors">
-                        <HomeIcon className="w-5 h-5" /><span>Home</span>
-                    </Link>
+        <PublicPageShell
+            eyebrow="Academic Timetable"
+            title="Schedules & Routines"
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Academics', to: '/academics' },
+                { label: 'Routine' },
+            ]}
+            heroTone="navy"
+            heroAlign="left"
+            containerClassName="max-w-7xl"
+        >
+            <section className="py-10 sm:py-14 bg-[#F8F6F0]">
+                <div className="container mx-auto px-3 sm:px-6 lg:px-8 max-w-7xl">
+                    <div className="bg-white border border-[#142B49]/12 rounded-2xl shadow-sm p-4 sm:p-7 overflow-hidden">
+                        <div className="mb-5 flex justify-between items-center">
+                            <button
+                                type="button"
+                                onClick={() => window.history.back()}
+                                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#142B49] hover:text-[#8C6D3B] transition-colors cursor-pointer"
+                            >
+                                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                                <span>Back</span>
+                            </button>
+                            <Link
+                                to="/"
+                                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[#252A32]/75 hover:text-[#142B49] transition-colors"
+                            >
+                                <Home className="w-4 h-4" aria-hidden="true" />
+                                <span>Home</span>
+                            </Link>
+                        </div>
+
+                        <div className="mb-7 flex flex-col sm:flex-row justify-center border-b border-[#142B49]/12">
+                            <button
+                                type="button"
+                                onClick={() => setActiveTab('class')}
+                                className={`px-6 py-3 font-serif-editorial font-bold text-lg transition-colors text-center cursor-pointer ${
+                                    activeTab === 'class'
+                                        ? 'border-b-2 border-[#C5A46D] text-[#142B49]'
+                                        : 'text-[#252A32]/55 hover:text-[#142B49]'
+                                }`}
+                            >
+                                Class Routine
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setActiveTab('exam')}
+                                className={`px-6 py-3 font-serif-editorial font-bold text-lg transition-colors text-center cursor-pointer ${
+                                    activeTab === 'exam'
+                                        ? 'border-b-2 border-[#C5A46D] text-[#142B49]'
+                                        : 'text-[#252A32]/55 hover:text-[#142B49]'
+                                }`}
+                            >
+                                Exam Routine
+                            </button>
+                        </div>
+
+                        {activeTab === 'class' ? <ClassRoutineSection /> : <ExamRoutineSection />}
+                    </div>
                 </div>
-                <div className="text-center mb-8">
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#DFC06B]">Academic Timetable</p>
-                    <h1 className="mt-1 text-3xl sm:text-4xl font-extrabold text-white">Schedules &amp; Routines</h1>
-                </div>
-                <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row justify-center border-b border-white/15">
-                    <button onClick={() => setActiveTab('class')} className={`px-4 sm:px-6 py-3 font-bold text-base sm:text-lg transition-colors text-center ${activeTab === 'class' ? 'border-b-2 border-[#C9A84C] text-[#DFC06B]' : 'text-white/60 hover:text-white'}`}>Class Routine</button>
-                    <button onClick={() => setActiveTab('exam')} className={`px-4 sm:px-6 py-3 font-bold text-base sm:text-lg transition-colors text-center ${activeTab === 'exam' ? 'border-b-2 border-[#C9A84C] text-[#DFC06B]' : 'text-white/60 hover:text-white'}`}>Exam Routine</button>
-                </div>
-                {activeTab === 'class' ? <ClassRoutineSection /> : <ExamRoutineSection />}
-            </div>
+            </section>
 
             {isAdmin && onSaveExamRoutine && (
-                <ExamRoutineModal isOpen={isExamModalOpen} onClose={() => setIsExamModalOpen(false)} onSave={onSaveExamRoutine} initialData={editingExamRoutine} />
+                <ExamRoutineModal
+                    isOpen={isExamModalOpen}
+                    onClose={() => setIsExamModalOpen(false)}
+                    onSave={onSaveExamRoutine}
+                    initialData={editingExamRoutine}
+                />
             )}
             {isAdmin && onUpdateClassRoutine && (
-                <ClassRoutineModal isOpen={isClassModalOpen} onClose={() => setIsClassModalOpen(false)} onSave={async (day, routine) => { await onUpdateClassRoutine(day, routine); setIsClassModalOpen(false); }} day={activeDay} currentRoutine={routineForDay} />
+                <ClassRoutineModal
+                    isOpen={isClassModalOpen}
+                    onClose={() => setIsClassModalOpen(false)}
+                    onSave={async (day, routine) => {
+                        await onUpdateClassRoutine(day, routine);
+                        setIsClassModalOpen(false);
+                    }}
+                    day={activeDay}
+                    currentRoutine={routineForDay}
+                />
             )}
-        </div>
+        </PublicPageShell>
     );
 };
+
 export default RoutinePage;

@@ -38,7 +38,32 @@ const NewsDetailPage: React.FC<NewsDetailPageProps> = ({ news }) => {
 
     useEffect(() => {
         window.scrollTo(0, 0);
-    }, [newsId]);
+        if (item) {
+            document.title = `${item.title} | Bethel Mission School, Champhai`;
+            const desc = (item.content || '').replace(/<[^>]*>?/gm, '').substring(0, 150) + '...';
+            const canonicalUrl = window.location.href;
+            const imageUrl = (item.imageUrls && item.imageUrls[0]) || 'https://www.bms04.com/assets/school/campus.jpg';
+
+            const upsertMeta = (selector: string, attrName: string, attrValue: string, content: string) => {
+                let el = document.head.querySelector(selector) as HTMLMetaElement | null;
+                if (!el) {
+                    el = document.createElement('meta');
+                    el.setAttribute(attrName, attrValue);
+                    document.head.appendChild(el);
+                }
+                el.setAttribute('content', content);
+            };
+
+            upsertMeta('meta[name="description"]', 'name', 'description', desc);
+            upsertMeta('meta[property="og:title"]', 'property', 'og:title', document.title);
+            upsertMeta('meta[property="og:description"]', 'property', 'og:description', desc);
+            upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+            upsertMeta('meta[property="og:image"]', 'property', 'og:image', imageUrl);
+            upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', document.title);
+            upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', desc);
+            upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', imageUrl);
+        }
+    }, [newsId, item]);
 
     const renderRichContent = (text: string) => {
         const normalized = text.replace(/&nbsp;/gi, ' ').replace(/\u00A0/g, ' ');

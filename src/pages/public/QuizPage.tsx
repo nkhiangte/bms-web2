@@ -1,71 +1,113 @@
 import React from 'react';
+import { Award, HelpCircle } from 'lucide-react';
+import PublicPageShell from '@/components/PublicPageShell';
 
 const QuizPage: React.FC = () => {
     return (
-        <div className="relative py-12 md:py-16 bg-[#0B1F3A]">
-            <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage:"url('/assets/school/campus.jpg')"}}></div>
-            <div className="absolute inset-0 bg-[#07162B]/85"></div>
-            <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="max-w-4xl mx-auto bg-white border-t-4 border-[#C9A84C] p-6 sm:p-8 md:p-12 rounded-2xl shadow-2xl">
-                    <div className="text-center mb-10">
-                        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#8E6D1B] bg-[#FBF6E8] border border-[#C9A84C]/50 px-3 py-1 rounded-full mb-3">
-                            Knowledge &amp; Inquiry
-                        </span>
-                        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0B1F3A]">Quiz Club</h1>
-                        <p className="mt-3 text-lg text-[#132D52]/80">Igniting Minds, Fostering Curiosity</p>
+        <PublicPageShell
+            eyebrow="Knowledge & Inquiry"
+            title="Quiz Club"
+            subtitle="Igniting Minds, Fostering Curiosity"
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Achievements', to: '/achievements' },
+                { label: 'Quiz' },
+            ]}
+            heroTone="navy"
+            heroImageSrc="/assets/school/campus.jpg"
+            heroImageAlt="Bethel Mission School campus"
+        >
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16 space-y-12">
+                <section className="max-w-3xl text-base sm:text-lg text-[#252A32]/85 leading-relaxed">
+                    <p>The Quiz Club at Bethel Mission School is a vibrant hub for students who have a thirst for knowledge and a competitive spirit. Our mission is to encourage students to look beyond their textbooks, explore the world of general knowledge, and develop critical thinking and quick recall skills.</p>
+                </section>
+
+                <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <article className="lg:col-span-7 bg-white border border-[#142B49]/12 border-l-4 border-l-[#C5A46D] rounded-r-xl p-7 sm:p-9 shadow-sm">
+                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-2">
+                            <HelpCircle className="w-4 h-4" aria-hidden="true" />
+                            <span>Program Structure</span>
+                        </div>
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49] mb-5">
+                            Our Activities
+                        </h2>
+                        <ul className="space-y-4 text-[#252A32]/85 leading-relaxed">
+                            <li className="pb-3.5 border-b border-[#142B49]/10">
+                                <strong className="text-[#142B49]">Weekly Quizzes:</strong> Regular informal quizzes on current affairs, science, history, and literature.
+                            </li>
+                            <li className="pb-3.5 border-b border-[#142B49]/10">
+                                <strong className="text-[#142B49]">Inter-House Competitions:</strong> Annual quiz competition where students represent their houses.
+                            </li>
+                            <li className="pb-3.5 border-b border-[#142B49]/10">
+                                <strong className="text-[#142B49]">Specialized Workshops:</strong> Sessions on effective quizzing techniques and memory skills.
+                            </li>
+                            <li>
+                                <strong className="text-[#142B49]">External Competitions:</strong> We actively train students for inter-school, district, and state-level quiz competitions.
+                            </li>
+                        </ul>
+                    </article>
+
+                    <aside className="lg:col-span-5 bg-[#142B49] text-white rounded-xl p-7 sm:p-8 border border-[#C5A46D]/45 shadow-md">
+                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#C5A46D] mb-2">
+                            <Award className="w-4 h-4" aria-hidden="true" />
+                            <span>Honours Roll</span>
+                        </div>
+                        <h2 className="font-serif-editorial text-2xl font-bold text-white mb-5">
+                            Achievements
+                        </h2>
+                        <ul className="space-y-4 text-sm sm:text-base text-[#F8F6F0]/88 leading-relaxed">
+                            <li className="border-l-2 border-[#C5A46D] pl-4">
+                                <strong className="text-white">Winners</strong> of the District Level Inter-School Quiz Competition (<span className="font-tabular text-[#D3B683] font-semibold">2023</span>).
+                            </li>
+                            <li className="border-l-2 border-[#C5A46D] pl-4">
+                                <strong className="text-white">Runners-up</strong> at the State Level General Knowledge Olympiad (<span className="font-tabular text-[#D3B683] font-semibold">2022</span>).
+                            </li>
+                            <li className="border-l-2 border-[#C5A46D] pl-4">
+                                Consistent participation in various regional quiz events.
+                            </li>
+                        </ul>
+                    </aside>
+                </section>
+
+                <section className="pt-8 border-t border-[#C5A46D]/40">
+                    <div className="mb-8">
+                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-1.5">Photographic Record</p>
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            Club Moments
+                        </h2>
                     </div>
-                    <div className="space-y-8 text-[#132D52] leading-relaxed">
-                        <section>
-                            <p>The Quiz Club at Bethel Mission School is a vibrant hub for students who have a thirst for knowledge and a competitive spirit. Our mission is to encourage students to look beyond their textbooks, explore the world of general knowledge, and develop critical thinking and quick recall skills.</p>
-                        </section>
-                        <section className="p-6 bg-[#F4F7FB] rounded-xl border-l-4 border-[#C9A84C]">
-                            <h2 className="text-2xl font-bold text-[#0B1F3A] mb-3">Our Activities</h2>
-                            <ul className="list-disc list-inside mt-3 space-y-2">
-                                <li><strong className="text-[#0B1F3A]">Weekly Quizzes:</strong> Regular informal quizzes on current affairs, science, history, and literature.</li>
-                                <li><strong className="text-[#0B1F3A]">Inter-House Competitions:</strong> Annual quiz competition where students represent their houses.</li>
-                                <li><strong className="text-[#0B1F3A]">Specialized Workshops:</strong> Sessions on effective quizzing techniques and memory skills.</li>
-                                <li><strong className="text-[#0B1F3A]">External Competitions:</strong> We actively train students for inter-school, district, and state-level quiz competitions.</li>
-                            </ul>
-                        </section>
-                        <section>
-                            <h2 className="text-2xl font-bold text-[#0B1F3A] mb-3">Achievements</h2>
-                            <ul className="list-disc list-inside mt-3 space-y-2">
-                                <li><strong className="text-[#0B1F3A]">Winners</strong> of the District Level Inter-School Quiz Competition (<span className="font-tabular">2023</span>).</li>
-                                <li><strong className="text-[#0B1F3A]">Runners-up</strong> at the State Level General Knowledge Olympiad (<span className="font-tabular">2022</span>).</li>
-                                <li>Consistent participation in various regional quiz events.</li>
-                            </ul>
-                        </section>
-                    </div>
-                    <div className="mt-12 pt-8 border-t border-[#C9A84C]/40">
-                        <h2 className="text-2xl font-bold text-center text-[#0B1F3A] mb-8">Club Moments</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <figure>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
+                        <figure>
+                            <div className="overflow-hidden rounded-xl shadow-sm border border-[#142B49]/15 bg-[#142B49]">
                                 <img
                                     src="https://i.ibb.co/3zd8xXQ/quiz-1.jpg"
                                     alt="A student concentrating during a quiz"
                                     loading="lazy"
                                     decoding="async"
                                     onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/campus.jpg'; }}
-                                    className="rounded-xl shadow-md w-full h-auto object-cover aspect-video border border-[#0B1F3A]/15"
+                                    className="w-full h-auto object-cover aspect-video"
                                 />
-                                <figcaption className="mt-2 text-center text-sm text-[#132D52]/75 italic">Deep in thought during a challenging round.</figcaption>
-                            </figure>
-                            <figure>
+                            </div>
+                            <figcaption className="mt-2.5 text-center text-sm text-[#252A32]/75 italic">Deep in thought during a challenging round.</figcaption>
+                        </figure>
+                        <figure>
+                            <div className="overflow-hidden rounded-xl shadow-sm border border-[#142B49]/15 bg-[#142B49]">
                                 <img
                                     src="https://i.ibb.co/N7B2S8M/quiz-2.jpg"
                                     alt="Students celebrating a quiz victory"
                                     loading="lazy"
                                     decoding="async"
                                     onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/campus.jpg'; }}
-                                    className="rounded-xl shadow-md w-full h-auto object-cover aspect-video border border-[#0B1F3A]/15"
+                                    className="w-full h-auto object-cover aspect-video"
                                 />
-                                <figcaption className="mt-2 text-center text-sm text-[#132D52]/75 italic">The thrill of victory after a successful answer.</figcaption>
-                            </figure>
-                        </div>
+                            </div>
+                            <figcaption className="mt-2.5 text-center text-sm text-[#252A32]/75 italic">The thrill of victory after a successful answer.</figcaption>
+                        </figure>
                     </div>
-                </div>
+                </section>
             </div>
-        </div>
+        </PublicPageShell>
     );
 };
+
 export default QuizPage;

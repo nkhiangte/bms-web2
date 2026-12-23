@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
+import { Award, ArrowRight } from 'lucide-react';
+import PublicPageShell from '@/components/PublicPageShell';
 import { db } from '@/firebaseConfig';
 import { HSLCResultSummary } from '@/types';
 
@@ -33,68 +35,67 @@ const topRankers = [
     { name: 'R. Lalrinmawii', rank: '10th Rank', year: 2019, imgSrc: '/assets/school/bms-logo-color.png' },
 ];
 
-const DarkCard: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-    <div className={`rounded-xl p-6 sm:p-8 mb-10 bg-[#132D52] border border-[#C9A84C]/30 ${className}`}>
-        {children}
-    </div>
-);
-
 const ResultChart: React.FC<{ results: HSLCResultSummary[] }> = ({ results }) => {
     const reversedResults = [...results].reverse();
     return (
-        <DarkCard>
-            <h3 className="text-xl font-extrabold text-center mb-6 text-white">HSLC Results Analysis (2008&ndash;{results[0]?.year || 'Present'})</h3>
-            <div className="flex justify-center flex-wrap gap-x-4 gap-y-2 mb-8 text-xs text-white/85">
+        <section className="rounded-2xl p-6 sm:p-8 bg-[#142B49] border border-[#C5A46D]/45 shadow-md text-white">
+            <div className="text-center mb-6">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C5A46D]">Multi-Year Trend</p>
+                <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold mt-1.5 text-white">
+                    HSLC Results Analysis (2008&ndash;{results[0]?.year || 'Present'})
+                </h2>
+            </div>
+            <div className="flex justify-center flex-wrap gap-x-5 gap-y-2 mb-8 text-xs text-[#F8F6F0]/88">
                 {[
-                    ['bg-[#C9A84C]', 'Distinction'],
-                    ['bg-white', 'I Division'],
-                    ['bg-[#DFC06B]/70', 'II Division'],
+                    ['bg-[#C5A46D]', 'Distinction'],
+                    ['bg-[#F8F6F0]', 'I Division'],
+                    ['bg-[#D3B683]/65', 'II Division'],
                     ['bg-[#2C528A]', 'III Division'],
-                    ['bg-[#8E6D1B]', 'Failed'],
+                    ['bg-[#8C6D3B]', 'Failed'],
                 ].map(([color, label]) => (
                     <div key={label} className="flex items-center gap-1.5">
-                        <div className={`w-3 h-3 rounded ${color}`} />
+                        <div className={`w-3 h-3 rounded-sm ${color}`} aria-hidden="true" />
                         <span>{label}</span>
                     </div>
                 ))}
             </div>
-            <div className="flex justify-start items-end gap-2 md:gap-3 overflow-x-auto pb-4 px-1">
+            <div className="flex justify-start items-end gap-2 md:gap-3 overflow-x-auto pb-4 px-1 pt-28">
                 {reversedResults.map(result => {
                     const failed = result.appeared - result.passed;
                     const segments = [
                         { h: (result.thirdDivision / result.appeared) * 100, color: 'bg-[#2C528A]' },
-                        { h: (result.secondDivision / result.appeared) * 100, color: 'bg-[#DFC06B]/70' },
-                        { h: (result.firstDivision / result.appeared) * 100, color: 'bg-white' },
-                        { h: (result.distinction / result.appeared) * 100, color: 'bg-[#C9A84C]' },
+                        { h: (result.secondDivision / result.appeared) * 100, color: 'bg-[#D3B683]/65' },
+                        { h: (result.firstDivision / result.appeared) * 100, color: 'bg-[#F8F6F0]' },
+                        { h: (result.distinction / result.appeared) * 100, color: 'bg-[#C5A46D]' },
                     ];
                     let offset = 0;
                     return (
                         <div key={result.year} className="flex flex-col items-center flex-shrink-0 text-center w-12 text-white">
-                            <div className="font-tabular font-bold mb-1 text-[#DFC06B]" style={{ fontSize: '0.6rem' }}>{result.passPercentage}</div>
-                            <div className="w-full h-56 rounded-t-lg relative group bg-[#07162B] border border-white/10">
+                            <div className="font-tabular font-bold mb-1.5 text-[#D3B683] text-[10px]">{result.passPercentage}</div>
+                            <div className="w-full h-56 rounded-t-md relative group bg-[#0E2038] border border-white/10">
                                 {segments.map((seg, i) => {
                                     const b = offset;
                                     offset += seg.h;
                                     return seg.h > 0 ? <div key={i} style={{ height: `${seg.h}%`, bottom: `${b}%` }} className={`absolute w-full ${seg.color}`} /> : null;
                                 })}
-                                {failed > 0 && <div style={{ height: `${(failed / result.appeared) * 100}%`, bottom: `${offset}%` }} className="absolute w-full bg-[#8E6D1B]" />}
-                                <div className="absolute bottom-full mb-2 w-40 text-xs rounded-lg p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none -translate-x-1/2 left-1/2 z-10 shadow-2xl bg-[#07162B] border border-[#C9A84C] text-white/85">
+                                {failed > 0 && <div style={{ height: `${(failed / result.appeared) * 100}%`, bottom: `${offset}%` }} className="absolute w-full bg-[#8C6D3B]" />}
+                                <div className="absolute bottom-full mb-2 w-40 text-xs rounded-lg p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none -translate-x-1/2 left-1/2 z-10 shadow-2xl bg-[#0E2038] border border-[#C5A46D] text-[#F8F6F0]/90">
                                     <div className="font-bold mb-1 text-white font-tabular">{result.year}</div>
                                     <div className="font-tabular">Appeared: {result.appeared}</div>
                                     <div className="font-tabular">Passed: {result.passed}</div>
-                                    <hr className="my-1 border-white/15" />
-                                    <div className="font-tabular text-[#DFC06B]">Dist: {result.distinction}</div>
+                                    <hr className="my-1.5 border-white/15" />
+                                    <div className="font-tabular text-[#D3B683]">Dist: {result.distinction}</div>
                                     <div className="font-tabular text-white">I Div: {result.firstDivision}</div>
                                     <div className="font-tabular text-white/80">II Div: {result.secondDivision}</div>
-                                    {failed > 0 && <div className="font-tabular text-[#C9A84C]">Failed: {failed}</div>}
+                                    {failed > 0 && <div className="font-tabular text-[#C5A46D]">Failed: {failed}</div>}
                                 </div>
                             </div>
-                            <div className="mt-1.5 font-tabular font-bold text-white/80" style={{ fontSize: '0.65rem' }}>{result.year}</div>
+                            <div className="mt-2 font-tabular font-bold text-[#F8F6F0]/80 text-[11px]">{result.year}</div>
                         </div>
                     );
                 })}
             </div>
-        </DarkCard>
+        </section>
     );
 };
 
@@ -120,89 +121,158 @@ const AcademicAchievementsPage: React.FC = () => {
     const distinctionYears = hslcResults.filter(r => r.distinction > 0);
 
     return (
-        <div className="py-12 sm:py-16 bg-[#0B1F3A] min-h-screen">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-12">
-                    <div className="section-label mb-3">Excellence</div>
-                    <h1 className="section-heading">Academic Achievements</h1>
-                    <div className="gold-rule mt-4 mb-5" />
-                    <p className="section-subtext">A Legacy of MBSE HSLC Board Excellence</p>
-                </div>
-                <div className="max-w-5xl mx-auto">
-                    <DarkCard>
-                        <h2 className="text-xl font-extrabold text-center mb-8 text-white">MBSE Top Rank Holders</h2>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                            {topRankers.map(r => (
-                                <div key={r.name} className="text-center">
+        <PublicPageShell
+            eyebrow="MBSE Board Excellence"
+            title="Academic Achievements"
+            subtitle="A Legacy of MBSE HSLC Board Excellence (2008–Present)"
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Achievements', to: '/achievements' },
+                { label: 'Academic' },
+            ]}
+            heroTone="navy"
+        >
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16 space-y-14">
+                {/* MBSE Top Ten Rank Holders */}
+                <section className="bg-white rounded-2xl border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 shadow-sm">
+                    <div className="text-center max-w-2xl mx-auto mb-10">
+                        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-2">
+                            <Award className="w-4 h-4" aria-hidden="true" />
+                            <span>State Merit Roll</span>
+                        </div>
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            MBSE Top Rank Holders
+                        </h2>
+                        <div className="mt-3 h-[2px] w-14 bg-[#C5A46D] mx-auto" />
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {topRankers.map(r => (
+                            <article key={r.name} className="bg-[#F8F6F0] rounded-xl border border-[#142B49]/12 overflow-hidden flex flex-col">
+                                <div className="aspect-[4/5] w-full overflow-hidden bg-[#142B49]">
                                     <img
                                         src={r.imgSrc}
                                         alt={r.name}
                                         loading="lazy"
                                         decoding="async"
                                         onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/bms-logo-color.png'; }}
-                                        className="rounded-lg w-full h-auto object-cover aspect-[4/5] border border-[#C9A84C]/35 bg-[#07162B]"
+                                        className="w-full h-full object-cover object-top"
                                     />
-                                    <p className="mt-3 font-bold text-sm text-white">{r.name}</p>
-                                    <p className="text-sm font-bold text-[#DFC06B]">{r.rank}</p>
-                                    <p className="font-tabular text-xs mt-0.5 text-white/60">{r.year}</p>
                                 </div>
-                            ))}
-                        </div>
-                    </DarkCard>
+                                <div className="p-4 text-center border-t-2 border-t-[#C5A46D]">
+                                    <p className="font-serif-editorial font-bold text-base text-[#142B49]">{r.name}</p>
+                                    <p className="text-sm font-bold text-[#8C6D3B] mt-0.5">{r.rank}</p>
+                                    <p className="font-tabular text-xs mt-1 text-[#252A32]/60 font-semibold">{r.year}</p>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
 
-                    <ResultChart results={hslcResults} />
+                {/* Stacked Bar Chart */}
+                <ResultChart results={hslcResults} />
 
-                    <DarkCard>
-                        <h2 className="text-xl font-extrabold text-center mb-2 text-white">Distinguished HSLC Graduates</h2>
-                        <p className="text-center text-sm mb-8 text-white/70">Students who achieved Distinction in the MBSE HSLC Board Examination</p>
-                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
-                            {distinctionYears.map(result => (
-                                <Link
-                                    key={result.year}
-                                    to={`/achievements/academic/distinction-holders/${result.year}`}
-                                    className="group flex flex-col items-center justify-center rounded-xl p-4 transition-all bg-[#07162B] border border-white/15 hover:border-[#C9A84C]"
-                                >
-                                    <span className="font-tabular text-xl font-extrabold text-white">{result.year}</span>
-                                    <span className="mt-1 text-xs font-bold text-[#DFC06B]">{result.distinction} students</span>
-                                    <span className="mt-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-white/70">View &rarr;</span>
-                                </Link>
-                            ))}
-                        </div>
-                    </DarkCard>
+                {/* Distinguished HSLC Graduates — Year Index */}
+                <section className="bg-white rounded-2xl border border-[#142B49]/12 border-t-4 border-t-[#142B49] p-6 sm:p-10 shadow-sm">
+                    <div className="text-center max-w-2xl mx-auto mb-9">
+                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-2">Roll of Honour by Year</p>
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            Distinguished HSLC Graduates
+                        </h2>
+                        <p className="mt-2 text-sm sm:text-base text-[#252A32]/75">
+                            Students who achieved Distinction in the MBSE HSLC Board Examination
+                        </p>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+                        {distinctionYears.map(result => (
+                            <Link
+                                key={result.year}
+                                to={`/achievements/academic/distinction-holders/${result.year}`}
+                                className="group flex flex-col items-center justify-center rounded-xl p-4 bg-[#F8F6F0] hover:bg-[#142B49] border border-[#142B49]/15 hover:border-[#C5A46D] transition-all"
+                            >
+                                <span className="font-serif-editorial font-tabular text-2xl font-bold text-[#142B49] group-hover:text-white transition-colors">
+                                    {result.year}
+                                </span>
+                                <span className="mt-1 text-xs font-bold text-[#8C6D3B] group-hover:text-[#D3B683] transition-colors font-tabular">
+                                    {result.distinction} student{result.distinction !== 1 ? 's' : ''}
+                                </span>
+                                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#142B49]/65 group-hover:text-white/85 transition-colors">
+                                    View <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                                </span>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
 
-                    <DarkCard>
-                        <h2 className="text-xl font-extrabold text-center mb-6 text-white">Detailed HSLC Results by Year</h2>
-                        <div className="overflow-x-auto rounded-lg border border-white/15">
-                            <table className="min-w-full">
-                                <thead className="bg-[#07162B]">
-                                    <tr>
-                                        {['Year', 'Appeared', 'Passed', 'Pass %', 'Distinction', 'I Div', 'II Div', 'III Div'].map(h => (
-                                            <th key={h} className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#DFC06B]" style={{ textAlign: h === 'Year' ? 'left' : 'center' }}>{h}</th>
+                {/* Detailed HSLC Results Table */}
+                <section className="bg-white rounded-2xl border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 shadow-sm">
+                    <div className="mb-7">
+                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-1.5">Official Ledger</p>
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            Detailed HSLC Results by Year
+                        </h2>
+                    </div>
+                    <div className="overflow-x-auto rounded-xl border border-[#142B49]/15">
+                        <table className="min-w-full text-sm">
+                            <thead className="bg-[#142B49]">
+                                <tr>
+                                    {['Year', 'Appeared', 'Passed', 'Pass %', 'Distinction', 'I Div', 'II Div', 'III Div'].map(h => (
+                                        <th
+                                            key={h}
+                                            scope="col"
+                                            className={`px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-[#D3B683] whitespace-nowrap ${
+                                                h === 'Year' ? 'text-left' : 'text-center'
+                                            }`}
+                                        >
+                                            {h}
+                                        </th>
+                                    ))}
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#142B49]/10">
+                                {hslcResults.map((result, i) => (
+                                    <tr key={result.year} className={i % 2 === 0 ? 'bg-white hover:bg-[#F8F6F0]' : 'bg-[#F8F6F0]/60 hover:bg-[#F8F6F0]'}>
+                                        <td className="px-4 py-3 font-tabular font-bold whitespace-nowrap">
+                                            {result.distinction > 0 ? (
+                                                <Link
+                                                    to={`/achievements/academic/distinction-holders/${result.year}`}
+                                                    className="text-[#8C6D3B] hover:text-[#142B49] hover:underline"
+                                                >
+                                                    {result.year}
+                                                </Link>
+                                            ) : (
+                                                <span className="text-[#142B49]">{result.year}</span>
+                                            )}
+                                        </td>
+                                        {[
+                                            result.appeared,
+                                            result.passed,
+                                            result.passPercentage,
+                                            result.distinction,
+                                            result.firstDivision,
+                                            result.secondDivision,
+                                            result.thirdDivision,
+                                        ].map((v, j) => (
+                                            <td
+                                                key={j}
+                                                className={`px-4 py-3 text-center font-tabular whitespace-nowrap ${
+                                                    j === 2
+                                                        ? 'text-[#142B49] font-bold'
+                                                        : j === 3
+                                                        ? 'text-[#8C6D3B] font-semibold'
+                                                        : 'text-[#252A32]/82'
+                                                }`}
+                                            >
+                                                {v}
+                                            </td>
                                         ))}
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    {hslcResults.map((result, i) => (
-                                        <tr key={result.year} className={`border-t border-white/10 ${i % 2 === 0 ? 'bg-transparent' : 'bg-white/[0.02]'}`}>
-                                            <td className="px-4 py-3 font-tabular font-bold">
-                                                {result.distinction > 0 ? (
-                                                    <Link to={`/achievements/academic/distinction-holders/${result.year}`} className="hover:underline text-[#DFC06B]">{result.year}</Link>
-                                                ) : (
-                                                    <span className="text-white/80">{result.year}</span>
-                                                )}
-                                            </td>
-                                            {[result.appeared, result.passed, result.passPercentage, result.distinction, result.firstDivision, result.secondDivision, result.thirdDivision].map((v, j) => (
-                                                <td key={j} className={`px-4 py-3 text-center text-sm font-tabular ${j === 2 ? 'text-[#DFC06B] font-bold' : 'text-white/80'}`}>{v}</td>
-                                            ))}
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </DarkCard>
-                </div>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
             </div>
-        </div>
+        </PublicPageShell>
     );
 };
 

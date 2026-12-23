@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
-import { ArrowRight, Award, GraduationCap, Medal } from 'lucide-react';
-import { UsersIcon, AcademicCapIcon } from '@/components/Icons';
+import { ArrowRight, Award, FlaskConical, GraduationCap, Medal, Trophy, HelpCircle } from 'lucide-react';
+import PublicPageShell from '@/components/PublicPageShell';
 import { db } from '@/firebaseConfig';
 import { HSLCResultSummary } from '@/types';
 
@@ -40,7 +40,7 @@ const STATIC_HSLC_SUMMARY: Pick<HSLCResultSummary, 'year' | 'appeared' | 'passed
 
 const CATEGORY_ORDER = ['Academic', 'Science & Maths', 'Sports', 'Quiz', 'Other'];
 
-const SecondarySubPageCard: React.FC<{
+const DisciplineCard: React.FC<{
     icon: React.ReactNode;
     title: string;
     description: string;
@@ -48,18 +48,20 @@ const SecondarySubPageCard: React.FC<{
 }> = ({ icon, title, description, link }) => (
     <Link
         to={link}
-        className="group bg-[#10233F] hover:bg-[#132D52] border border-white/15 hover:border-[#C9A33B]/70 rounded-xl p-5 flex flex-col justify-between transition-colors"
+        className="group bg-white hover:bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] hover:border-[#C5A46D] rounded-xl p-6 shadow-sm hover:shadow-md flex flex-col justify-between transition-all"
     >
         <div>
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 bg-[#07162B] border border-white/15 text-[#DFC06B]">
+            <div className="w-11 h-11 rounded-lg flex items-center justify-center mb-4 bg-[#F8F6F0] border border-[#C5A46D]/45 text-[#142B49] group-hover:text-[#8C6D3B] transition-colors">
                 {icon}
             </div>
-            <h3 className="text-lg font-bold mb-1.5 text-white">{title}</h3>
-            <p className="text-xs sm:text-sm leading-relaxed text-white/70">{description}</p>
+            <h3 className="font-serif-editorial text-xl font-bold mb-2 text-[#142B49] group-hover:text-[#8C6D3B] transition-colors">
+                {title}
+            </h3>
+            <p className="text-sm leading-relaxed text-[#252A32]/78">{description}</p>
         </div>
-        <div className="mt-4 text-xs font-bold flex items-center gap-1 group-hover:gap-1.5 transition-all text-[#DFC06B]">
+        <div className="mt-5 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 text-[#8C6D3B] group-hover:text-[#142B49] transition-colors">
             <span>View Details</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
         </div>
     </Link>
 );
@@ -73,9 +75,9 @@ const AchievementCard: React.FC<{ item: Achievement }> = ({ item }) => {
     );
 
     return (
-        <div className="bg-white rounded-xl border border-[#C9A84C]/35 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+        <article className="bg-white rounded-xl border border-[#142B49]/12 border-t-2 border-t-[#C5A46D] shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow">
             {hasValidImage && (
-                <div className="aspect-[4/3] overflow-hidden bg-[#07162B] relative">
+                <div className="aspect-[4/3] overflow-hidden bg-[#142B49] relative">
                     <img
                         src={item.imageUrl}
                         alt={item.title}
@@ -89,20 +91,22 @@ const AchievementCard: React.FC<{ item: Achievement }> = ({ item }) => {
             )}
             <div className="p-5 flex flex-col flex-1">
                 <div className="flex items-center justify-between gap-2 mb-2.5 text-xs">
-                    <span className="font-bold uppercase tracking-wider text-[#8E6D1B]">
+                    <span className="font-bold uppercase tracking-[0.12em] text-[#8C6D3B]">
                         {item.category}
                     </span>
-                    <span className="font-tabular text-[#0B1F3A]/65 font-bold">{item.year}</span>
+                    <span className="font-tabular text-[#142B49]/65 font-bold">{item.year}</span>
                 </div>
-                <h3 className="font-extrabold text-[#0B1F3A] text-base leading-snug mb-1">{item.title}</h3>
+                <h3 className="font-serif-editorial font-bold text-[#142B49] text-lg leading-snug mb-1.5">
+                    {item.title}
+                </h3>
                 {item.studentName && (
-                    <p className="text-sm text-[#8E6D1B] font-bold mb-2">{item.studentName}</p>
+                    <p className="text-sm text-[#8C6D3B] font-semibold mb-2">{item.studentName}</p>
                 )}
                 {item.description && (
-                    <p className="text-sm text-[#0B1F3A]/75 leading-relaxed flex-1">{item.description}</p>
+                    <p className="text-sm text-[#252A32]/78 leading-relaxed flex-1">{item.description}</p>
                 )}
             </div>
-        </div>
+        </article>
     );
 };
 
@@ -180,31 +184,29 @@ const AchievementsPage: React.FC = () => {
     }, {} as Record<string, Achievement[]>);
 
     return (
-        <div className="py-16 min-h-[70vh] bg-[#0B1F3A]">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-
-                <div className="text-center mb-12">
-                    <div className="section-label mb-3">Our Students</div>
-                    <h1 className="section-heading">Achievements</h1>
-                    <div className="gold-rule mt-4 mb-5" />
-                    <p className="section-subtext max-w-xl mx-auto">
-                        Led by two decades of MBSE HSLC board excellence and State Merit Rank honours, alongside STEM, sports, and quiz achievements.
-                    </p>
-                </div>
-
-                {/* Flagship Academic Showcase + Secondary Disciplines */}
-                <div className="max-w-5xl mx-auto mb-20 space-y-6">
-                    {/* Prominent Flagship Card: Academic Achievements & HSLC Distinctions */}
-                    <div className="bg-gradient-to-br from-[#132D52] to-[#0C203D] border-2 border-[#C9A33B] rounded-2xl p-6 sm:p-8 shadow-xl">
-                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/15">
+        <PublicPageShell
+            eyebrow="Our Students & Legacy"
+            title="Achievements"
+            subtitle="Led by two decades of MBSE HSLC board excellence and State Merit Rank honours, alongside STEM, sports, and quiz achievements."
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Achievements' },
+            ]}
+            heroTone="navy"
+        >
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16 space-y-16 sm:space-y-20">
+                {/* Flagship Academic Record + Discipline Cards */}
+                <section className="space-y-7">
+                    <div className="bg-[#142B49] border border-[#C5A46D]/60 border-t-4 border-t-[#C5A46D] rounded-2xl p-6 sm:p-8 lg:p-10 shadow-md text-white">
+                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b border-white/15">
                             <div className="max-w-2xl">
-                                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DFC06B]">
+                                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C5A46D]">
                                     Flagship Record &middot; Mizoram Board of School Education
                                 </p>
-                                <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                                <h2 className="font-serif-editorial mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight">
                                     Academic Achievements &amp; HSLC Distinctions
                                 </h2>
-                                <p className="mt-2.5 text-sm sm:text-base text-white/80 leading-relaxed">
+                                <p className="mt-3 text-sm sm:text-base text-[#F8F6F0]/82 leading-relaxed">
                                     Explore complete year-by-year MBSE HSLC board performance (2008&ndash;Present), State Top-10 Merit Rankers, and subject distinction honour rolls.
                                 </p>
                             </div>
@@ -212,122 +214,128 @@ const AchievementsPage: React.FC = () => {
                             <div className="flex flex-wrap gap-3 flex-shrink-0">
                                 <Link
                                     to="/achievements/academic"
-                                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 bg-[#C9A33B] hover:bg-[#DFC06B] text-[#0B1F3A] font-extrabold text-sm rounded-lg transition-colors whitespace-nowrap"
+                                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-bold text-sm rounded-lg transition-colors whitespace-nowrap"
                                 >
                                     <span>Full HSLC Record</span>
-                                    <ArrowRight className="w-4 h-4" />
+                                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                                 </Link>
                                 <Link
                                     to={`/achievements/academic/distinction-holders/${hslcMetrics.latestDistinctionYear}`}
-                                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 bg-white/10 hover:bg-white/15 border border-[#C9A33B]/50 text-white font-bold text-sm rounded-lg transition-colors whitespace-nowrap"
+                                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#0E2038] hover:bg-[#1C3B63] border border-[#C5A46D]/55 text-white font-semibold text-sm rounded-lg transition-colors whitespace-nowrap"
                                 >
                                     <span>{hslcMetrics.latestDistinctionYear} Distinctions</span>
                                 </Link>
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-                            <div className="bg-[#07162B]/80 border border-white/10 rounded-xl p-4">
-                                <div className="flex items-center justify-between text-[#DFC06B] text-[11px] font-bold uppercase tracking-wider">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-7">
+                            <div className="bg-[#0E2038] border border-white/10 rounded-xl p-4 sm:p-5">
+                                <div className="flex items-center justify-between text-[#C5A46D] text-[11px] font-bold uppercase tracking-wider">
                                     <span>Distinctions</span>
-                                    <Award className="w-3.5 h-3.5" />
+                                    <Award className="w-4 h-4" aria-hidden="true" />
                                 </div>
-                                <p className="mt-1.5 font-tabular text-2xl sm:text-3xl font-extrabold text-white">
+                                <p className="mt-2 font-serif-editorial font-tabular text-2xl sm:text-3xl font-bold text-white">
                                     {hslcMetrics.totalDistinctions}
                                 </p>
                             </div>
-                            <div className="bg-[#07162B]/80 border border-white/10 rounded-xl p-4">
-                                <div className="flex items-center justify-between text-[#DFC06B] text-[11px] font-bold uppercase tracking-wider">
+                            <div className="bg-[#0E2038] border border-white/10 rounded-xl p-4 sm:p-5">
+                                <div className="flex items-center justify-between text-[#C5A46D] text-[11px] font-bold uppercase tracking-wider">
                                     <span>100% Pass Years</span>
-                                    <GraduationCap className="w-3.5 h-3.5" />
+                                    <GraduationCap className="w-4 h-4" aria-hidden="true" />
                                 </div>
-                                <p className="mt-1.5 font-tabular text-2xl sm:text-3xl font-extrabold text-white">
+                                <p className="mt-2 font-serif-editorial font-tabular text-2xl sm:text-3xl font-bold text-white">
                                     {hslcMetrics.hundredPercentYears}
                                 </p>
                             </div>
-                            <div className="bg-[#07162B]/80 border border-white/10 rounded-xl p-4">
-                                <div className="flex items-center justify-between text-[#DFC06B] text-[11px] font-bold uppercase tracking-wider">
+                            <div className="bg-[#0E2038] border border-white/10 rounded-xl p-4 sm:p-5">
+                                <div className="flex items-center justify-between text-[#C5A46D] text-[11px] font-bold uppercase tracking-wider">
                                     <span>Cumulative Pass</span>
-                                    <Medal className="w-3.5 h-3.5" />
+                                    <Medal className="w-4 h-4" aria-hidden="true" />
                                 </div>
-                                <p className="mt-1.5 font-tabular text-2xl sm:text-3xl font-extrabold text-[#DFC06B]">
+                                <p className="mt-2 font-serif-editorial font-tabular text-2xl sm:text-3xl font-bold text-[#D3B683]">
                                     {hslcMetrics.overallPassRate}
                                 </p>
                             </div>
-                            <div className="bg-[#07162B]/80 border border-white/10 rounded-xl p-4">
-                                <div className="flex items-center justify-between text-[#DFC06B] text-[11px] font-bold uppercase tracking-wider">
+                            <div className="bg-[#0E2038] border border-white/10 rounded-xl p-4 sm:p-5">
+                                <div className="flex items-center justify-between text-[#C5A46D] text-[11px] font-bold uppercase tracking-wider">
                                     <span>State Top-10</span>
-                                    <Award className="w-3.5 h-3.5" />
+                                    <Award className="w-4 h-4" aria-hidden="true" />
                                 </div>
-                                <p className="mt-1.5 font-tabular text-2xl sm:text-3xl font-extrabold text-white">
+                                <p className="mt-2 font-serif-editorial font-tabular text-2xl sm:text-3xl font-bold text-white">
                                     4 Ranks
                                 </p>
                             </div>
                         </div>
 
-                        <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-white/75">
+                        <div className="mt-6 pt-5 border-t border-white/12 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#F8F6F0]/78">
                             <span>
                                 Featured Merit Rankers: <strong className="text-white">Esther Tingbiakmuani</strong> (4th Rank, 2023) &middot; <strong className="text-white">Manngaihsangi</strong> (10th Rank, 2020)
                             </span>
                             <Link
                                 to="/academics#achievements"
-                                className="font-bold text-[#DFC06B] hover:text-white transition-colors"
+                                className="font-semibold text-[#D3B683] hover:text-white transition-colors"
                             >
                                 View MBSE Chart on Academics &rarr;
                             </Link>
                         </div>
                     </div>
 
-                    {/* Secondary Disciplines Row */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        <SecondarySubPageCard
-                            icon={<AcademicCapIcon className="w-5 h-5" />}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <DisciplineCard
+                            icon={<FlaskConical className="w-5 h-5" aria-hidden="true" />}
                             title="Science & Maths"
                             description="Award-winning STEM projects across INSPIRE MANAK, Science Congresses, and State Mathematics Contests."
                             link="/achievements/science"
                         />
-                        <SecondarySubPageCard
-                            icon={<UsersIcon className="w-5 h-5" />}
+                        <DisciplineCard
+                            icon={<Trophy className="w-5 h-5" aria-hidden="true" />}
                             title="Sports Achievements"
                             description="Excellence in athletics, basketball, volleyball, teamwork, and inter-school sportsmanship."
                             link="/achievements/sports"
                         />
-                        <SecondarySubPageCard
-                            icon={<AcademicCapIcon className="w-5 h-5" />}
+                        <DisciplineCard
+                            icon={<HelpCircle className="w-5 h-5" aria-hidden="true" />}
                             title="Quiz"
                             description="Knowledge, analytical sharpness, and district/state honours in quiz competitions."
                             link="/achievements/quiz"
                         />
                     </div>
-                </div>
+                </section>
 
-                <div className="max-w-6xl mx-auto">
-                    <div className="text-center mb-10">
-                        <div className="section-label mb-3">Recognition</div>
-                        <h2 className="section-heading">Hall of Fame</h2>
-                        <div className="gold-rule mt-4 mb-5" />
-                        <p className="section-subtext max-w-xl mx-auto">Celebrating our students&apos; individual and team accomplishments across all disciplines.</p>
+                {/* Hall of Fame Archive */}
+                <section>
+                    <div className="text-center max-w-2xl mx-auto mb-10">
+                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-2">Recognition Archive</p>
+                        <h2 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#142B49]">Hall of Fame</h2>
+                        <div className="mt-3 h-[2px] w-16 bg-[#C5A46D] mx-auto" />
+                        <p className="mt-4 text-[#252A32]/78">
+                            Celebrating our students&apos; individual and team accomplishments across all disciplines.
+                        </p>
                     </div>
 
                     {loading ? (
                         <div className="flex justify-center py-16">
-                            <div className="w-8 h-8 border-4 border-white/20 border-t-[#C9A84C] rounded-full animate-spin" />
+                            <div className="w-9 h-9 border-4 border-[#142B49]/15 border-t-[#C5A46D] rounded-full animate-spin" />
                         </div>
                     ) : achievements.length === 0 ? (
-                        <div className="text-center py-16 text-white/60">
-                            <p className="text-lg">No achievements added yet.</p>
+                        <div className="text-center py-16 bg-white rounded-xl border border-dashed border-[#C5A46D]/60 text-[#252A32]/70">
+                            <p className="font-serif-editorial text-xl font-bold text-[#142B49]">No achievements added yet.</p>
+                            <p className="text-sm mt-1.5">Explore the academic, science, sports, and quiz archives above.</p>
                         </div>
                     ) : (
                         <>
-                            <div className="flex flex-wrap justify-center gap-2 mb-10">
+                            <div className="flex flex-wrap justify-center gap-2 mb-10" role="tablist" aria-label="Filter achievements by category">
                                 {categories.map(cat => (
                                     <button
                                         key={cat}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={activeCategory === cat}
                                         onClick={() => setActiveCategory(cat)}
-                                        className={`px-4 py-2 min-h-[40px] rounded-full text-sm font-bold border transition-all ${
+                                        className={`px-4 py-2 min-h-[40px] rounded-lg text-sm font-semibold border transition-colors ${
                                             activeCategory === cat
-                                                ? 'bg-[#C9A84C] text-[#0B1F3A] border-[#C9A84C]'
-                                                : 'bg-[#132D52] text-white border-white/20 hover:border-[#C9A84C]'
+                                                ? 'bg-[#142B49] text-white border-[#142B49]'
+                                                : 'bg-white text-[#142B49] border-[#142B49]/20 hover:border-[#C5A46D]'
                                         }`}
                                     >
                                         {cat}
@@ -345,10 +353,12 @@ const AchievementsPage: React.FC = () => {
                                 <div className="space-y-14">
                                     {Object.entries(grouped).map(([cat, items]) => (
                                         <div key={cat}>
-                                            <div className="flex items-center gap-3 mb-6">
-                                                <h3 className="text-xl font-extrabold text-white">{cat}</h3>
-                                                <div className="flex-1 h-px bg-[#C9A84C]/30" />
-                                                <span className="font-tabular text-sm text-[#DFC06B]">{items.length} record{items.length !== 1 ? 's' : ''}</span>
+                                            <div className="flex items-center gap-4 mb-6">
+                                                <h3 className="font-serif-editorial text-2xl font-bold text-[#142B49]">{cat}</h3>
+                                                <div className="flex-1 h-px bg-[#C5A46D]/45" />
+                                                <span className="font-tabular text-xs font-bold uppercase tracking-wider text-[#8C6D3B]">
+                                                    {items.length} record{items.length !== 1 ? 's' : ''}
+                                                </span>
                                             </div>
                                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                                 {items.map(item => (
@@ -361,9 +371,9 @@ const AchievementsPage: React.FC = () => {
                             )}
                         </>
                     )}
-                </div>
+                </section>
             </div>
-        </div>
+        </PublicPageShell>
     );
 };
 

@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
+import { ChevronRight, Folder, Play } from 'lucide-react';
 import { FolderIcon, SpinnerIcon } from '@/components/Icons';
+import PublicPageShell from '@/components/PublicPageShell';
 import { User } from '@/types';
 import { db } from '@/firebaseConfig';
 
@@ -29,21 +31,40 @@ const VideoModal: React.FC<{ videoId: string; title: string; onClose: () => void
         const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
         window.addEventListener('keydown', handler);
         return () => window.removeEventListener('keydown', handler);
-    }, []);
+    }, [onClose]);
     return (
-        <div className="fixed inset-0 bg-[#07162B]/95 z-50 flex items-center justify-center p-4" onClick={onClose}>
+        <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={title || 'Video player'}
+            className="fixed inset-0 bg-[#0E2038]/95 z-50 flex items-center justify-center p-4"
+            onClick={onClose}
+        >
             <div className="relative w-full max-w-4xl" onClick={e => e.stopPropagation()}>
-                <button onClick={onClose} aria-label="Close video" className="absolute -top-11 right-0 text-white/80 hover:text-[#DFC06B] text-3xl font-light">&times;</button>
+                <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close video"
+                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                >
+                    &times;
+                </button>
                 <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-                    <iframe className="absolute inset-0 w-full h-full rounded-xl border border-[#C9A84C]/40" src={`https://www.youtube.com/embed/${videoId}?autoplay=1`} title={title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                    <iframe
+                        className="absolute inset-0 w-full h-full rounded-xl border border-[#C5A46D]/45 bg-black"
+                        src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
+                        title={title || 'Gallery video'}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                    />
                 </div>
-                {title && <p className="text-white font-bold text-center mt-4">{title}</p>}
+                {title && <p className="font-serif-editorial text-white font-bold text-lg text-center mt-4">{title}</p>}
             </div>
         </div>
     );
 };
 
-const ImageLightbox: React.FC<{ images: GalleryItem[]; index: number; onClose: () => void; onNav: (i: number) => void; }> = ({ images, index, onClose, onNav }) => {
+const ImageLightbox: React.FC<{ images: GalleryItem[]; index: number; onClose: () => void; onNav: (i: number) => void }> = ({ images, index, onClose, onNav }) => {
     const img = images[index];
     useEffect(() => {
         const handler = (e: KeyboardEvent) => {
@@ -53,21 +74,59 @@ const ImageLightbox: React.FC<{ images: GalleryItem[]; index: number; onClose: (
         };
         window.addEventListener('keydown', handler);
         return () => window.removeEventListener('keydown', handler);
-    }, [index]);
+    }, [index, images.length, onClose, onNav]);
+    if (!img) return null;
     return (
-        <div className="fixed inset-0 bg-[#07162B]/95 z-50 flex items-center justify-center p-4" onClick={onClose}>
+        <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={img.title || 'Photo archive viewer'}
+            className="fixed inset-0 bg-[#0E2038]/95 z-50 flex items-center justify-center p-4"
+            onClick={onClose}
+        >
             <div className="relative max-w-5xl w-full flex flex-col items-center" onClick={e => e.stopPropagation()}>
-                <button onClick={onClose} aria-label="Close image" className="absolute -top-11 right-0 text-white/80 hover:text-[#DFC06B] text-3xl font-light">&times;</button>
-                <img src={img.imageSrc} alt={img.title} decoding="async" className="max-h-[80vh] max-w-full object-contain rounded-xl shadow-2xl border border-[#C9A84C]/30" referrerPolicy="no-referrer" />
+                <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close image"
+                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                >
+                    &times;
+                </button>
+                <img
+                    src={img.imageSrc}
+                    alt={img.title}
+                    decoding="async"
+                    className="max-h-[78vh] max-w-full object-contain rounded-xl shadow-2xl border border-[#C5A46D]/40"
+                    referrerPolicy="no-referrer"
+                />
                 {(img.title || img.caption) && (
-                    <div className="mt-4 text-center">
-                        {img.title && <p className="text-white font-bold text-lg">{img.title}</p>}
-                        {img.caption && <p className="text-white/75 text-sm mt-1">{img.caption}</p>}
+                    <div className="mt-4 text-center max-w-2xl">
+                        {img.title && <p className="font-serif-editorial text-white font-bold text-lg">{img.title}</p>}
+                        {img.caption && <p className="text-[#F8F6F0]/80 text-sm mt-1">{img.caption}</p>}
                     </div>
                 )}
-                {index > 0 && <button onClick={() => onNav(index - 1)} aria-label="Previous image" className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0B1F3A]/85 border border-[#C9A84C]/50 text-white hover:text-[#DFC06B] text-3xl flex items-center justify-center">&lsaquo;</button>}
-                {index < images.length - 1 && <button onClick={() => onNav(index + 1)} aria-label="Next image" className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0B1F3A]/85 border border-[#C9A84C]/50 text-white hover:text-[#DFC06B] text-3xl flex items-center justify-center">&rsaquo;</button>}
-                <p className="font-tabular text-white/60 text-sm mt-3">{index + 1} / {images.length}</p>
+                {index > 0 && (
+                    <button
+                        type="button"
+                        onClick={() => onNav(index - 1)}
+                        aria-label="Previous image"
+                        className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                    >
+                        &lsaquo;
+                    </button>
+                )}
+                {index < images.length - 1 && (
+                    <button
+                        type="button"
+                        onClick={() => onNav(index + 1)}
+                        aria-label="Next image"
+                        className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                    >
+                        &rsaquo;
+                    </button>
+                )}
+                <p className="font-tabular text-[#D3B683] text-sm mt-3">{index + 1} / {images.length}</p>
             </div>
         </div>
     );
@@ -168,90 +227,155 @@ const GalleryPage: React.FC<GalleryPageProps> = () => {
         }
     };
 
+    const currentHeading = currentPath.length > 0 ? currentPath[currentPath.length - 1] : 'School Gallery';
+
     return (
         <>
             {activeVideoId && <VideoModal videoId={activeVideoId} title={activeVideoTitle} onClose={() => setActiveVideoId(null)} />}
             {lightboxIndex !== null && <ImageLightbox images={imageItems} index={lightboxIndex} onClose={() => setLightboxIndex(null)} onNav={setLightboxIndex} />}
-            <div className="bg-[#0B1F3A] py-12 sm:py-16 min-h-screen">
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="mb-8 text-center">
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#DFC06B]">Campus Memories</p>
-                        <h1 className="mt-1 text-3xl sm:text-4xl font-extrabold text-white">School Gallery</h1>
-                        <p className="mt-2 text-white/75 text-sm sm:text-base">Browse photos and videos by event, year, or category</p>
-                    </div>
-                    <nav className="text-sm font-bold text-white/75 mb-8 flex items-center flex-wrap gap-1.5">
-                        <button onClick={() => navigateToBreadcrumb(-1)} className="hover:text-[#DFC06B] transition-colors">Gallery</button>
+            <PublicPageShell
+                eyebrow="Photographic Archive"
+                title={currentHeading}
+                subtitle="Browse photos and videos by event, year, or category"
+                breadcrumbs={[
+                    { label: 'Home', to: '/' },
+                    { label: 'Gallery', to: currentPath.length > 0 ? '/gallery' : undefined },
+                ]}
+                heroTone="navy"
+            >
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-10 sm:py-14">
+                    {/* Interactive Archive Path Breadcrumbs */}
+                    <nav
+                        aria-label="Gallery folder path"
+                        className="mb-8 px-4 py-3 bg-white rounded-xl border border-[#142B49]/12 shadow-sm flex items-center flex-wrap gap-1.5 text-sm font-semibold text-[#252A32]/75"
+                    >
+                        <button
+                            type="button"
+                            onClick={() => navigateToBreadcrumb(-1)}
+                            className={`hover:text-[#8C6D3B] transition-colors ${currentPath.length === 0 ? 'text-[#142B49]' : ''}`}
+                        >
+                            All Albums
+                        </button>
                         {currentPath.map((folder, index) => (
                             <React.Fragment key={folder}>
-                                <span className="text-white/40">/</span>
-                                <button onClick={() => navigateToBreadcrumb(index)} className={`hover:text-[#DFC06B] transition-colors ${index === currentPath.length - 1 ? 'text-[#DFC06B]' : ''}`}>{folder}</button>
+                                <ChevronRight className="w-4 h-4 text-[#C5A46D] flex-shrink-0" aria-hidden="true" />
+                                <button
+                                    type="button"
+                                    onClick={() => navigateToBreadcrumb(index)}
+                                    className={`hover:text-[#8C6D3B] transition-colors ${index === currentPath.length - 1 ? 'text-[#8C6D3B] font-bold' : ''}`}
+                                >
+                                    {folder}
+                                </button>
                             </React.Fragment>
                         ))}
                     </nav>
+
                     {folderTreeLoading ? (
-                        <div className="flex justify-center py-20"><SpinnerIcon className="w-10 h-10 text-[#C9A84C]" /></div>
+                        <div className="flex justify-center py-20"><SpinnerIcon className="w-10 h-10 text-[#C5A46D]" /></div>
                     ) : !isLeafNode ? (
-                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
                             {currentSubfolders.map(folder => {
                                 const thumb = folderThumbs[folder.name] || folder.thumbnail;
                                 const hasSubfolders = folder.subfolders && folder.subfolders.length > 0;
                                 return (
-                                    <div key={folder.name} onClick={() => navigateTo(folder.name)} className="aspect-square relative rounded-xl overflow-hidden shadow-md cursor-pointer group border border-white/15 hover:border-[#C9A84C] transition-colors">
-                                        {thumb ? (
-                                            <div className="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-110" style={{ backgroundImage: `url(${thumb})` }} />
-                                        ) : (
-                                            <div className="absolute inset-0 bg-[#132D52] flex items-center justify-center"><FolderIcon className="w-16 h-16 text-[#C9A84C]/50" /></div>
-                                        )}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#07162B]/90 via-[#07162B]/30 to-transparent" />
-                                        <div className="relative z-10 h-full flex flex-col justify-end p-4 text-white">
-                                            <FolderIcon className="w-6 h-6 text-[#DFC06B] mb-1" />
-                                            <h3 className="font-bold text-base leading-tight">{folder.name}</h3>
-                                            {hasSubfolders && <p className="text-xs text-white/70 mt-0.5 font-tabular">{folder.subfolders!.length} subfolder{folder.subfolders!.length !== 1 ? 's' : ''}</p>}
+                                    <button
+                                        key={folder.name}
+                                        type="button"
+                                        onClick={() => navigateTo(folder.name)}
+                                        className="text-left bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-[#142B49]/12 hover:border-[#C5A46D] transition-all group flex flex-col focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
+                                    >
+                                        <div className="aspect-[4/3] w-full relative overflow-hidden bg-[#142B49]">
+                                            {thumb ? (
+                                                <img
+                                                    src={thumb}
+                                                    alt={folder.name}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    referrerPolicy="no-referrer"
+                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                                />
+                                            ) : (
+                                                <div className="w-full h-full bg-gradient-to-br from-[#142B49] to-[#1C3B63] flex items-center justify-center">
+                                                    <Folder className="w-12 h-12 text-[#C5A46D]/60" aria-hidden="true" />
+                                                </div>
+                                            )}
+                                            <div className="absolute inset-0 bg-gradient-to-t from-[#0E2038]/45 via-transparent to-transparent pointer-events-none" />
                                         </div>
-                                    </div>
+                                        <div className="p-4 sm:p-5 flex items-center justify-between gap-3 border-t-2 border-t-[#C5A46D]/70 w-full">
+                                            <div className="min-w-0">
+                                                <h2 className="font-serif-editorial font-bold text-lg text-[#142B49] group-hover:text-[#8C6D3B] transition-colors truncate">
+                                                    {folder.name}
+                                                </h2>
+                                                <p className="text-xs text-[#252A32]/60 mt-0.5 font-tabular">
+                                                    {hasSubfolders
+                                                        ? `${folder.subfolders!.length} subfolder${folder.subfolders!.length !== 1 ? 's' : ''}`
+                                                        : 'Open album'}
+                                                </p>
+                                            </div>
+                                            <ChevronRight className="w-4 h-4 text-[#C5A46D] flex-shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                                        </div>
+                                    </button>
                                 );
                             })}
                         </div>
                     ) : (
                         itemsLoading ? (
-                            <div className="flex justify-center py-20"><SpinnerIcon className="w-10 h-10 text-[#C9A84C]" /></div>
+                            <div className="flex justify-center py-20"><SpinnerIcon className="w-10 h-10 text-[#C5A46D]" /></div>
                         ) : items.length === 0 ? (
-                            <div className="text-center py-24 border-2 border-dashed border-[#C9A84C]/35 rounded-xl bg-[#132D52]">
-                                <FolderIcon className="w-12 h-12 text-[#DFC06B]/60 mx-auto mb-3" />
-                                <p className="text-white font-bold">No photos or videos in this folder yet.</p>
-                                <p className="text-white/65 text-sm mt-1">Check back soon!</p>
+                            <div className="text-center py-24 border border-dashed border-[#C5A46D]/60 rounded-xl bg-white">
+                                <FolderIcon className="w-12 h-12 text-[#C5A46D]/70 mx-auto mb-3" />
+                                <p className="font-serif-editorial text-xl text-[#142B49] font-bold">No photos or videos in this folder yet.</p>
+                                <p className="text-[#252A32]/65 text-sm mt-1.5">Check back soon!</p>
                             </div>
                         ) : (
                             <>
-                                <p className="font-tabular text-sm text-[#DFC06B] mb-4 font-semibold">{items.length} item{items.length !== 1 ? 's' : ''}</p>
-                                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+                                <div className="flex items-center justify-between mb-5">
+                                    <p className="font-tabular text-xs font-bold uppercase tracking-[0.14em] text-[#8C6D3B]">
+                                        {items.length} item{items.length !== 1 ? 's' : ''} in archive
+                                    </p>
+                                </div>
+                                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
                                     {items.map((item) => (
-                                        <div key={item.id} onClick={() => handleItemClick(item)} className="aspect-square relative rounded-xl overflow-hidden shadow-md cursor-pointer group border border-white/15 hover:border-[#C9A84C] transition-colors bg-[#132D52]">
-                                            <img src={item.imageSrc} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" referrerPolicy="no-referrer" />
+                                        <button
+                                            key={item.id}
+                                            type="button"
+                                            onClick={() => handleItemClick(item)}
+                                            aria-label={item.title || (item.type === 'video' ? 'Play video' : 'View photo')}
+                                            className="aspect-square relative rounded-xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer group border border-[#142B49]/12 hover:border-[#C5A46D] transition-all bg-[#142B49] text-left focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
+                                        >
+                                            <img
+                                                src={item.imageSrc}
+                                                alt={item.title}
+                                                loading="lazy"
+                                                decoding="async"
+                                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                                referrerPolicy="no-referrer"
+                                            />
                                             {item.type === 'video' ? (
-                                                <div className="absolute inset-0 flex items-center justify-center bg-[#07162B]/40 group-hover:bg-[#07162B]/60 transition-colors duration-300">
-                                                    <div className="bg-[#C9A84C] rounded-full p-3 shadow-lg group-hover:scale-110 transition-transform duration-300">
-                                                        <svg className="w-8 h-8 text-[#0B1F3A]" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                                                <div className="absolute inset-0 flex items-center justify-center bg-[#0E2038]/40 group-hover:bg-[#0E2038]/55 transition-colors duration-300">
+                                                    <div className="w-14 h-14 rounded-full bg-[#C5A46D] text-[#142B49] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                                        <Play className="w-6 h-6 fill-current ml-0.5" aria-hidden="true" />
                                                     </div>
                                                 </div>
                                             ) : (
-                                                <div className="absolute inset-0 bg-[#07162B]/0 group-hover:bg-[#07162B]/35 transition-colors duration-300" />
+                                                <div className="absolute inset-0 bg-[#0E2038]/0 group-hover:bg-[#0E2038]/30 transition-colors duration-300" />
                                             )}
                                             {(item.title || item.caption) && (
-                                                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-[#07162B]/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                                                    {item.title && <p className="text-white text-sm font-bold truncate">{item.title}</p>}
-                                                    {item.caption && <p className="text-white/75 text-xs truncate">{item.caption}</p>}
+                                                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-[#0E2038]/92 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                                    {item.title && <p className="text-white text-sm font-semibold truncate">{item.title}</p>}
+                                                    {item.caption && <p className="text-[#F8F6F0]/80 text-xs truncate">{item.caption}</p>}
                                                 </div>
                                             )}
-                                        </div>
+                                        </button>
                                     ))}
                                 </div>
                             </>
                         )
                     )}
                 </div>
-            </div>
+            </PublicPageShell>
         </>
     );
 };
+
 export default GalleryPage;

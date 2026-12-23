@@ -111,17 +111,42 @@ const NewsCardImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => 
     );
 };
 
+export const FALLBACK_NEWS: NewsItem[] = [
+    {
+        id: 'fallback-1',
+        title: 'Admissions Open for Academic Session 2027-2028 (Nursery to Class X)',
+        date: new Date().toISOString().split('T')[0],
+        content: 'Applications are invited for admission to Bethel Mission School, Champhai for Nursery to Class X. Residential hostel facilities available with dedicated academic support and Christian values. Visit the Admissions page to apply online.',
+        imageUrls: ['/assets/school/campus.jpg'],
+    },
+    {
+        id: 'fallback-2',
+        title: 'MBSE HSLC Board Examination Excellence & Top State Rankers',
+        date: new Date(Date.now() - 86400000 * 3).toISOString().split('T')[0],
+        content: 'Bethel Mission School continues its proud legacy of academic excellence in the MBSE HSLC Board Examinations with consistent top ten rankers and high first-division percentages.',
+        imageUrls: ['/assets/school/esther.jpg'],
+    },
+    {
+        id: 'fallback-3',
+        title: 'Science Exhibition & INSPIRE MANAK District Success',
+        date: new Date(Date.now() - 86400000 * 7).toISOString().split('T')[0],
+        content: 'Students of Bethel Mission School showcased innovative scientific projects at the State Level Science, Mathematics and Environment Exhibition (SLSMEE) and INSPIRE MANAK awards.',
+        imageUrls: ['/assets/school/manngaih.jpg'],
+    }
+];
+
 const LatestNewsBannerSection: React.FC<LatestNewsBannerSectionProps> = ({ news }) => {
     const { publishedItems, totalPublishedCount } = useMemo(() => {
         const filtered = (news || []).filter(isPublishedNewsItem);
-        const sorted = [...filtered].sort((a, b) => {
+        const source = filtered.length > 0 ? filtered : FALLBACK_NEWS;
+        const sorted = [...source].sort((a, b) => {
             const diff = getPublicationTimestamp(b) - getPublicationTimestamp(a);
             if (diff !== 0) return diff;
             return getNormalizedDateString(b.date).localeCompare(getNormalizedDateString(a.date));
         });
         return {
             publishedItems: sorted.slice(0, 3),
-            totalPublishedCount: sorted.length,
+            totalPublishedCount: sorted.length > 0 ? sorted.length : FALLBACK_NEWS.length,
         };
     }, [news]);
 

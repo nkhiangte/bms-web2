@@ -1,63 +1,97 @@
 import React from 'react';
 import EditableContent from '@/components/EditableContent';
 import DynamicImageGrid from '@/components/DynamicImageGrid';
+import PublicPageShell from '@/components/PublicPageShell';
 import { User } from '@/types';
 
 interface ArtsCulturePageProps { user: User | null; }
 
 const ArtsCulturePage: React.FC<ArtsCulturePageProps> = ({ user }) => {
     return (
-        <div className="relative py-12 md:py-16 bg-[#0B1F3A]">
-            <div className="absolute inset-0">
-                <EditableContent id="arts_hero_bg" defaultContent="/assets/school/campus.jpg" type="image" user={user} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-[#07162B]/85 pointer-events-none"></div>
-            </div>
-            <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="max-w-4xl mx-auto bg-white border-t-4 border-[#C9A84C] p-6 sm:p-8 md:p-12 rounded-2xl shadow-2xl">
-                    <div className="text-center mb-10">
-                        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#8E6D1B] bg-[#FBF6E8] border border-[#C9A84C]/50 px-3 py-1 rounded-full mb-3">
-                            Culture &amp; Heritage
-                        </span>
-                        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0B1F3A]">
-                            <EditableContent id="arts_title" defaultContent="Arts & Culture" type="text" user={user} />
-                        </h1>
-                        <div className="mt-3 text-lg text-[#132D52]/80">
-                            <EditableContent id="arts_subtitle" defaultContent="Celebrating Creativity and Heritage" type="text" user={user} />
+        <PublicPageShell
+            eyebrow="Culture & Heritage"
+            title={<EditableContent id="arts_title" defaultContent="Arts & Culture" type="text" user={user} />}
+            subtitle={<EditableContent id="arts_subtitle" defaultContent="Celebrating Creativity and Heritage" type="text" user={user} />}
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Student Life', to: '/student-life' },
+                { label: 'Arts & Culture' },
+            ]}
+            heroTone="navy"
+            heroBackdrop={
+                <EditableContent
+                    id="arts_hero_bg"
+                    defaultContent="/assets/school/campus.jpg"
+                    type="image"
+                    user={user}
+                    className="w-full h-full object-cover"
+                    imgAlt="Arts and Culture"
+                />
+            }
+        >
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16 space-y-12">
+                <section className="max-w-3xl text-base sm:text-lg text-[#252A32]/85 leading-relaxed">
+                    <EditableContent
+                        id="arts_intro"
+                        defaultContent="At Bethel Mission School, Bethel Veng, Champhai, we believe that education extends beyond academics into the nurturing of cultural identity and artistic expression."
+                        type="textarea"
+                        user={user}
+                    />
+                </section>
+
+                <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <article className="lg:col-span-7 p-7 sm:p-9 bg-white border border-[#142B49]/12 border-l-4 border-l-[#C5A46D] rounded-r-xl shadow-sm">
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8C6D3B] mb-2">Featured Group</p>
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49] mb-4">
+                            <EditableContent id="arts_dance_title" defaultContent="The Dance Club: A Legacy of Excellence" type="text" user={user} />
+                        </h2>
+                        <div className="text-[#252A32]/85 leading-relaxed">
+                            <EditableContent
+                                id="arts_dance_desc"
+                                defaultContent="The Dance Club of our school has been one of the most active and successful groups in showcasing this spirit."
+                                type="textarea"
+                                user={user}
+                            />
                         </div>
-                    </div>
-                    <div className="space-y-8 text-[#132D52] leading-relaxed">
-                        <section>
-                            <EditableContent id="arts_intro" defaultContent="At Bethel Mission School, Bethel Veng, Champhai, we believe that education extends beyond academics into the nurturing of cultural identity and artistic expression." type="textarea" user={user} />
-                        </section>
-                        <section className="p-6 bg-[#F4F7FB] border-l-4 border-[#C9A84C] rounded-r-xl">
-                            <h2 className="text-2xl font-bold text-[#0B1F3A] mb-3">
-                                <EditableContent id="arts_dance_title" defaultContent="The Dance Club: A Legacy of Excellence" type="text" user={user} />
-                            </h2>
-                            <EditableContent id="arts_dance_desc" defaultContent="The Dance Club of our school has been one of the most active and successful groups in showcasing this spirit." type="textarea" user={user} />
-                            <div className="mt-4">
-                                <EditableContent id="arts_achievements_list" defaultContent="Notable achievements include:
+                        <div className="mt-5 pt-5 border-t border-[#142B49]/10 text-[#252A32]/85 leading-relaxed whitespace-pre-line">
+                            <EditableContent
+                                id="arts_achievements_list"
+                                defaultContent="Notable achievements include:
 - 1st Prize in the Vengthlang YMA Cheerleading Competition (2014)
 - 3rd Prize in the CCN Dance Competition (2015)
 - 1st Prize in the Junior Category of Praise Dance (2016)
-- 1st Prize in the Mizo Hnamlam Intihsiak (H/S category) in 2024" type="textarea" user={user} />
-                            </div>
-                        </section>
-                        <section>
-                            <h2 className="text-2xl font-bold text-[#0B1F3A] mb-3">
-                                <EditableContent id="arts_event_title" defaultContent="Annual Cultural Event" type="text" user={user} />
-                            </h2>
-                            <EditableContent id="arts_event_desc" defaultContent="To further encourage cultural awareness and unity, the school organizes an Annual Cultural Event at the end of every calendar year." type="textarea" user={user} />
-                        </section>
-                    </div>
-                    <div className="mt-12 pt-8 border-t border-[#C9A84C]/40">
-                        <h2 className="text-2xl font-bold text-center text-[#0B1F3A] mb-8">
-                            <EditableContent id="arts_gallery_title" defaultContent="Glimpses of Our Culture" type="text" user={user} />
+- 1st Prize in the Mizo Hnamlam Intihsiak (H/S category) in 2024"
+                                type="textarea"
+                                user={user}
+                            />
+                        </div>
+                    </article>
+
+                    <article className="lg:col-span-5 p-7 sm:p-9 bg-[#142B49] text-white rounded-xl border border-[#C5A46D]/40 shadow-sm">
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#C5A46D] mb-2">Yearly Celebration</p>
+                        <h2 className="font-serif-editorial text-2xl font-bold text-white mb-4">
+                            <EditableContent id="arts_event_title" defaultContent="Annual Cultural Event" type="text" user={user} />
                         </h2>
-                        <DynamicImageGrid id="arts_culture_gallery" user={user} displayType="grid" />
-                    </div>
-                </div>
+                        <div className="text-[#F8F6F0]/88 leading-relaxed">
+                            <EditableContent
+                                id="arts_event_desc"
+                                defaultContent="To further encourage cultural awareness and unity, the school organizes an Annual Cultural Event at the end of every calendar year."
+                                type="textarea"
+                                user={user}
+                            />
+                        </div>
+                    </article>
+                </section>
+
+                <section className="pt-10 border-t border-[#C5A46D]/40">
+                    <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49] mb-8">
+                        <EditableContent id="arts_gallery_title" defaultContent="Glimpses of Our Culture" type="text" user={user} />
+                    </h2>
+                    <DynamicImageGrid id="arts_culture_gallery" user={user} displayType="grid" />
+                </section>
             </div>
-        </div>
+        </PublicPageShell>
     );
 };
+
 export default ArtsCulturePage;

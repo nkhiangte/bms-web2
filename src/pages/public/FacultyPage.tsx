@@ -1,10 +1,10 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
 import * as XLSX from 'xlsx';
-import { FileSpreadsheet } from 'lucide-react';
+import { FileSpreadsheet, User as LucideUser, ArrowUpRight } from 'lucide-react';
 import { Staff, EmploymentStatus, Grade, GradeDefinition, User } from '@/types';
-import { UserIcon } from '@/components/Icons';
 import EditableContent from '@/components/EditableContent';
+import PublicPageShell from '@/components/PublicPageShell';
 
 const { Link } = ReactRouterDOM as any;
 
@@ -17,37 +17,65 @@ interface FacultyPageProps {
 const PhotoWithFallback: React.FC<{ src?: string; alt: string }> = ({ src, alt }) => {
     const [hasError, setHasError] = useState(!src);
     useEffect(() => { setHasError(!src); }, [src]);
+
     return (
-        <div className="relative w-full h-full bg-[#07162B] rounded-full flex items-center justify-center overflow-hidden">
+        <div className="relative w-full h-full bg-[#142B49]/8 flex items-center justify-center overflow-hidden">
             {hasError ? (
-                <div className="flex items-center justify-center text-[#DFC06B]/60 w-full h-full">
-                    <UserIcon className="w-2/3 h-2/3" />
+                <div className="flex items-center justify-center text-[#142B49]/35 w-full h-full">
+                    <LucideUser className="w-16 h-16 stroke-[1.25]" aria-hidden="true" />
                 </div>
             ) : (
-                <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover" onError={() => setHasError(true)} />
+                <img
+                    src={src}
+                    alt={alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    onError={() => setHasError(true)}
+                />
             )}
         </div>
     );
 };
 
 const FacultyCard: React.FC<{ member: Staff; assignedClass: Grade | null }> = ({ member, assignedClass }) => (
-    <Link to={`/staff/${member.id}`} className="group block bg-[#132D52] border border-[#C9A84C]/30 rounded-xl shadow-lg p-5 text-center flex flex-col transition-all duration-300 h-full hover:shadow-2xl hover:border-[#C9A84C]">
-        <div className="w-24 h-24 rounded-full shadow-lg border-4 border-[#C9A84C]/50 group-hover:border-[#C9A84C] flex-shrink-0 mx-auto transition-colors">
-            <PhotoWithFallback src={member.photographUrl} alt={`${member.firstName} ${member.lastName}`} />
+    <Link
+        to={`/staff/${member.id}`}
+        className="group flex flex-col h-full bg-white border border-[#142B49]/10 rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:border-[#C5A46D] transition-all duration-300"
+    >
+        <div className="aspect-[4/4.2] w-full overflow-hidden border-b border-[#142B49]/8">
+            <PhotoWithFallback
+                src={member.photographUrl}
+                alt={`${member.firstName} ${member.lastName}`}
+            />
         </div>
-        <div className="mt-4 flex-grow">
-            <h3 className="text-xl font-bold text-white group-hover:text-[#DFC06B] transition-colors">{member.firstName} {member.lastName}</h3>
-            <p className="text-sm text-[#DFC06B] font-semibold mt-0.5">{member.designation}</p>
-        </div>
-        {assignedClass && (
-            <div className="mt-4 pt-3 border-t border-white/15">
-                <p className="text-sm text-white/75">Class Teacher of <strong className="text-white">{assignedClass}</strong></p>
+        <div className="p-5 flex flex-col flex-grow">
+            <div className="flex items-start justify-between gap-2">
+                <h2 className="font-serif-editorial text-xl font-bold text-[#142B49] group-hover:text-[#8C6D3B] transition-colors leading-snug">
+                    {member.firstName} {member.lastName}
+                </h2>
+                <ArrowUpRight
+                    className="w-4 h-4 text-[#C5A46D] flex-shrink-0 mt-1 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    aria-hidden="true"
+                />
             </div>
-        )}
+            <p className="mt-1 text-sm font-semibold text-[#8C6D3B]">
+                {member.designation}
+            </p>
+            {assignedClass && (
+                <div className="mt-auto pt-4">
+                    <p className="pt-3 border-t border-[#142B49]/10 text-xs font-medium text-[#252A32]/75">
+                        Class Teacher of <strong className="text-[#142B49] font-semibold">{assignedClass}</strong>
+                    </p>
+                </div>
+            )}
+        </div>
     </Link>
 );
 
 const FacultyPage: React.FC<FacultyPageProps> = ({ staff, gradeDefinitions, user }) => {
+    const [exportNotice, setExportNotice] = useState<string | null>(null);
+
     const activeTeachingStaff = useMemo(() => {
         return (staff || [])
             .filter(s => s && s.staffType?.toLowerCase() === 'teaching' && s.status?.toLowerCase() === EmploymentStatus.ACTIVE.toLowerCase())
@@ -67,9 +95,10 @@ const FacultyPage: React.FC<FacultyPageProps> = ({ staff, gradeDefinitions, user
 
     const handleDownloadFacultyXlsx = () => {
         if (!activeTeachingStaff || activeTeachingStaff.length === 0) {
-            alert('No faculty records available to download.');
+            setExportNotice('No faculty records available to download.');
             return;
         }
+        setExportNotice(null);
 
         const headers = [
             'Sl. No.',
@@ -82,7 +111,7 @@ const FacultyPage: React.FC<FacultyPageProps> = ({ staff, gradeDefinitions, user
             'Specialization',
             'Years of Experience',
             'Contact Number',
-            'Email Address'
+            'Email Address',
         ];
 
         const rows = activeTeachingStaff.map((member, index) => {
@@ -99,7 +128,7 @@ const FacultyPage: React.FC<FacultyPageProps> = ({ staff, gradeDefinitions, user
                 member.specialization || '—',
                 member.yearsOfExperience ?? '—',
                 member.contactNumber || '—',
-                member.emailAddress || '—'
+                member.emailAddress || '—',
             ];
         });
 
@@ -124,45 +153,81 @@ const FacultyPage: React.FC<FacultyPageProps> = ({ staff, gradeDefinitions, user
     };
 
     return (
-        <div className="py-12 sm:py-16 bg-[#0B1F3A] min-h-screen">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-12">
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#DFC06B]">Academic Team</p>
-                    <h1 className="mt-1 text-3xl sm:text-4xl font-extrabold text-white">
-                        <EditableContent id="faculty_title" defaultContent="Our Esteemed Faculty" type="text" user={user} />
-                    </h1>
-                    <div className="mt-3 text-base sm:text-lg text-white/80">
-                        <EditableContent id="faculty_subtitle" defaultContent="Meet the dedicated educators shaping the future." type="text" user={user} />
-                    </div>
-                    {activeTeachingStaff.length > 0 && (
-                        <div className="mt-6 flex justify-center">
-                            <button
-                                type="button"
-                                onClick={handleDownloadFacultyXlsx}
-                                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#C9A84C] hover:bg-[#DFC06B] text-[#0B1F3A] font-extrabold text-sm rounded-lg shadow-md transition cursor-pointer"
-                                title="Download Faculty directory as Excel spreadsheet (.xlsx)"
-                            >
-                                <FileSpreadsheet className="w-4 h-4" />
-                                <span>Download Faculty List (.xlsx)</span>
-                            </button>
+        <PublicPageShell
+            eyebrow="Academic Team"
+            title={
+                <EditableContent
+                    id="faculty_title"
+                    defaultContent="Our Esteemed Faculty"
+                    type="text"
+                    user={user}
+                />
+            }
+            subtitle={
+                <EditableContent
+                    id="faculty_subtitle"
+                    defaultContent="Meet the dedicated educators shaping the future."
+                    type="text"
+                    user={user}
+                />
+            }
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'About Us', to: '/about' },
+                { label: 'Faculty' },
+            ]}
+            heroTone="navy"
+            heroAlign="left"
+            heroChildren={
+                activeTeachingStaff.length > 0 ? (
+                    <button
+                        type="button"
+                        onClick={handleDownloadFacultyXlsx}
+                        className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-semibold text-sm rounded-lg transition-colors cursor-pointer"
+                        title="Download Faculty directory as Excel spreadsheet (.xlsx)"
+                    >
+                        <FileSpreadsheet className="w-4 h-4" aria-hidden="true" />
+                        <span>Download Faculty List (.xlsx)</span>
+                    </button>
+                ) : undefined
+            }
+        >
+            <section className="py-16 sm:py-20 bg-[#F8F6F0]">
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                    {exportNotice && (
+                        <p role="status" className="mb-6 rounded-lg border border-[#C5A46D] bg-white px-4 py-3 text-sm text-[#142B49]">
+                            {exportNotice}
+                        </p>
+                    )}
+
+                    {activeTeachingStaff.length > 0 ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+                            {activeTeachingStaff.map(member => {
+                                const assignedClass = classTeacherMap.get(member.id) || null;
+                                return (
+                                    <FacultyCard
+                                        key={member.id}
+                                        member={member}
+                                        assignedClass={assignedClass}
+                                    />
+                                );
+                            })}
+                        </div>
+                    ) : (
+                        <div className="bg-white border border-dashed border-[#C5A46D]/60 rounded-2xl py-16 px-6 text-center max-w-2xl mx-auto">
+                            <LucideUser className="w-10 h-10 mx-auto text-[#8C6D3B]/60" aria-hidden="true" />
+                            <h2 className="font-serif-editorial mt-4 text-2xl font-bold text-[#142B49]">
+                                Faculty Information Not Available
+                            </h2>
+                            <p className="mt-2 text-sm sm:text-base text-[#252A32]/75">
+                                Faculty information is currently being updated. Please check back soon.
+                            </p>
                         </div>
                     )}
                 </div>
-                {activeTeachingStaff.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
-                        {activeTeachingStaff.map(member => {
-                            const assignedClass = classTeacherMap.get(member.id) || null;
-                            return <FacultyCard key={member.id} member={member} assignedClass={assignedClass} />;
-                        })}
-                    </div>
-                ) : (
-                    <div className="text-center py-16 border-2 border-dashed border-[#C9A84C]/35 rounded-xl">
-                        <p className="text-white text-lg font-bold">Faculty Information Not Available</p>
-                        <p className="text-white/70 mt-2">Faculty information is currently being updated. Please check back soon.</p>
-                    </div>
-                )}
-            </div>
-        </div>
+            </section>
+        </PublicPageShell>
     );
 };
+
 export default FacultyPage;

@@ -1,38 +1,100 @@
 import React from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
-import { BackIcon } from '@/components/Icons';
+import { ArrowLeft, Compass, ExternalLink } from 'lucide-react';
+import PublicPageShell from '@/components/PublicPageShell';
 
 const { Link } = ReactRouterDOM as any;
 
 const ScienceTourPage: React.FC = () => {
+    const tours = [
+        {
+            year: '2024',
+            title: 'Indian International Science Festival, IIT Guwahati',
+            detail: 'A group of 20 Class IX students accompanied by 3 teachers proudly represented our school at IIT Guwahati.',
+        },
+        {
+            year: '2023',
+            title: 'Indian International Science Festival, Faridabad',
+            detail: 'Our school was represented by one teacher and student Pausawmdawngzela, gaining valuable exposure at national level.',
+        },
+        {
+            year: '2021',
+            title: 'North East Science Tour, Guwahati',
+            detail: 'Two students, Chingliansangi and Lalhmangaihi, were selected for this enriching NE tour.',
+        },
+        {
+            year: '2017',
+            title: 'North East Science Tour, Guwahati',
+            detail: 'Students Lalzikpuii Hrahsel and Lalruatlawmi joined the NE tour organized by SCERT, Mizoram.',
+        },
+    ];
+
     return (
-        <div className="bg-[#F4F7FB] py-12 md:py-16 min-h-screen">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-                <div className="mb-6">
-                    <Link to="/achievements/science" className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#8E6D1B] transition-colors">
-                        <BackIcon className="w-5 h-5" /> Back to Science &amp; Maths Achievements
+        <PublicPageShell
+            eyebrow="Science & Mathematics"
+            title="Science Tour"
+            subtitle="Educational tours and participation in national science festivals."
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Achievements', to: '/achievements' },
+                { label: 'Science & Maths', to: '/achievements/science' },
+                { label: 'Science Tour' },
+            ]}
+            heroTone="navy"
+        >
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl py-10 sm:py-14 space-y-10">
+                <div>
+                    <Link to="/achievements/science" className="inline-flex items-center gap-2 text-sm font-bold text-[#142B49] hover:text-[#8C6D3B] transition-colors">
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                        <span>Back to Science &amp; Maths Achievements</span>
                     </Link>
                 </div>
-                <div className="bg-white border border-[#0B1F3A]/15 border-t-4 border-t-[#C9A84C] p-6 sm:p-8 md:p-12 rounded-2xl shadow-lg">
-                    <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] mb-6">Science Tour</h1>
-                    <div className="space-y-6 text-[#132D52] leading-relaxed">
-                        <p>At Bethel Mission School, the pursuit of excellence in Science has always been a proud hallmark of our academic journey. Thanks to our students&apos; consistent achievements, our school has been selected multiple times for Science Tours organized by <a href="https://scert.mizoram.gov.in/" target="_blank" rel="noopener noreferrer" className="text-[#8E6D1B] hover:text-[#0B1F3A] underline font-bold">SCERT, Mizoram</a> and <a href="https://mistic.mizoram.gov.in/" target="_blank" rel="noopener noreferrer" className="text-[#8E6D1B] hover:text-[#0B1F3A] underline font-bold">MISTIC, Mizoram</a>.</p>
 
-                        <h3 className="text-xl font-bold text-[#0B1F3A] pt-4 border-t border-[#C9A84C]/40">Science Tour Highlights</h3>
-                        <ul className="space-y-3">
-                            <li className="p-4 bg-[#F4F7FB] rounded-xl border-l-4 border-[#C9A84C]"><strong className="text-[#0B1F3A] font-tabular">2024 – Indian International Science Festival, IIT Guwahati</strong><br />A group of 20 Class IX students accompanied by 3 teachers proudly represented our school at IIT Guwahati.</li>
-                            <li className="p-4 bg-[#F4F7FB] rounded-xl border-l-4 border-[#C9A84C]"><strong className="text-[#0B1F3A] font-tabular">2023 – Indian International Science Festival, Faridabad</strong><br />Our school was represented by one teacher and student Pausawmdawngzela, gaining valuable exposure at national level.</li>
-                            <li className="p-4 bg-[#F4F7FB] rounded-xl border-l-4 border-[#C9A84C]"><strong className="text-[#0B1F3A] font-tabular">2021 – North East Science Tour, Guwahati</strong><br />Two students, Chingliansangi and Lalhmangaihi, were selected for this enriching NE tour.</li>
-                            <li className="p-4 bg-[#F4F7FB] rounded-xl border-l-4 border-[#C9A84C]"><strong className="text-[#0B1F3A] font-tabular">2017 – North East Science Tour, Guwahati</strong><br />Students Lalzikpuii Hrahsel and Lalruatlawmi joined the NE tour organized by SCERT, Mizoram.</li>
-                        </ul>
+                <article className="bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 rounded-2xl shadow-sm space-y-8">
+                    <p className="text-[#252A32]/85 leading-relaxed text-base sm:text-lg">
+                        At Bethel Mission School, the pursuit of excellence in Science has always been a proud hallmark of our academic journey. Thanks to our students&apos; consistent achievements, our school has been selected multiple times for Science Tours organized by{' '}
+                        <a href="https://scert.mizoram.gov.in/" target="_blank" rel="noopener noreferrer" className="text-[#8C6D3B] hover:text-[#142B49] underline font-semibold inline-flex items-center gap-0.5">
+                            SCERT, Mizoram <ExternalLink className="w-3.5 h-3.5 inline" aria-hidden="true" />
+                        </a>{' '}
+                        and{' '}
+                        <a href="https://mistic.mizoram.gov.in/" target="_blank" rel="noopener noreferrer" className="text-[#8C6D3B] hover:text-[#142B49] underline font-semibold inline-flex items-center gap-0.5">
+                            MISTIC, Mizoram <ExternalLink className="w-3.5 h-3.5 inline" aria-hidden="true" />
+                        </a>
+                        .
+                    </p>
 
-                        <h3 className="text-xl font-bold text-[#0B1F3A] pt-4 border-t border-[#C9A84C]/40">Inspiring Young Minds</h3>
-                        <p>These tours are life-changing experiences that broaden horizons, spark curiosity, and encourage our students to dream big. Our students return inspired to contribute meaningfully to Science and Technology.</p>
-                        <p>At Bethel Mission School, we continue to celebrate these milestones with pride, confident that the seeds planted during these journeys will grow into the innovations of tomorrow.</p>
-                    </div>
-                </div>
+                    <section className="pt-6 border-t border-[#C5A46D]/40">
+                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-2">
+                            <Compass className="w-4 h-4" aria-hidden="true" />
+                            <span>Expedition Archive</span>
+                        </div>
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49] mb-6">
+                            Science Tour Highlights
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            {tours.map(tour => (
+                                <div key={`${tour.year}-${tour.title}`} className="bg-[#F8F6F0] border border-[#142B49]/10 border-l-4 border-l-[#C5A46D] rounded-r-xl p-5 sm:p-6">
+                                    <span className="font-tabular text-xs font-bold uppercase tracking-[0.14em] text-[#8C6D3B]">{tour.year}</span>
+                                    <h3 className="font-serif-editorial text-lg font-bold text-[#142B49] mt-1">{tour.title}</h3>
+                                    <p className="text-sm text-[#252A32]/82 leading-relaxed mt-2">{tour.detail}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                </article>
+
+                <section className="bg-[#142B49] text-white rounded-2xl p-7 sm:p-10 border border-[#C5A46D]/45 shadow-md space-y-4">
+                    <h2 className="font-serif-editorial text-2xl font-bold text-white">Inspiring Young Minds</h2>
+                    <p className="text-[#F8F6F0]/86 leading-relaxed">
+                        These tours are life-changing experiences that broaden horizons, spark curiosity, and encourage our students to dream big. Our students return inspired to contribute meaningfully to Science and Technology.
+                    </p>
+                    <p className="text-[#F8F6F0]/86 leading-relaxed">
+                        At Bethel Mission School, we continue to celebrate these milestones with pride, confident that the seeds planted during these journeys will grow into the innovations of tomorrow.
+                    </p>
+                </section>
             </div>
-        </div>
+        </PublicPageShell>
     );
 };
+
 export default ScienceTourPage;

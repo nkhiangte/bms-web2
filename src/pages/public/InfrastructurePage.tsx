@@ -2,6 +2,7 @@ import React from 'react';
 import { User } from '@/types';
 import EditableContent from '@/components/EditableContent';
 import DynamicImageGrid, { GridItem } from '@/components/DynamicImageGrid';
+import PublicPageShell from '@/components/PublicPageShell';
 
 interface InfrastructurePageProps { user: User | null; }
 
@@ -16,31 +17,42 @@ const defaultInfraItems: GridItem[] = [
 
 const InfrastructurePage: React.FC<InfrastructurePageProps> = ({ user }) => {
     return (
-        <>
-            <section className="relative h-80 sm:h-96 w-full bg-[#07162B]">
-                <EditableContent id="infra_hero_bg" defaultContent="/assets/school/campus.jpg" type="image" user={user} className="absolute inset-0 w-full h-full object-cover" imgAlt="Infrastructure Hero" />
-                <div className="absolute inset-0 bg-[#07162B]/80 pointer-events-none" />
-                <div className="relative container mx-auto text-center h-full flex flex-col justify-center items-center px-4">
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#DFC06B]">Campus &amp; Facilities</p>
-                    <h1 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">
-                        <EditableContent id="infra_hero_title" defaultContent="Our Infrastructure" type="text" user={user} />
-                    </h1>
-                    <div className="mt-3 text-base sm:text-lg md:text-xl text-white/85">
-                        <EditableContent id="infra_hero_subtitle" defaultContent="Building a Strong Foundation for Future Leaders" type="text" user={user} />
+        <PublicPageShell
+            eyebrow="Campus & Facilities"
+            title={<EditableContent id="infra_hero_title" defaultContent="Our Infrastructure" type="text" user={user} />}
+            subtitle={<EditableContent id="infra_hero_subtitle" defaultContent="Building a Strong Foundation for Future Leaders" type="text" user={user} />}
+            breadcrumbs={[
+                { label: 'Home', to: '/' },
+                { label: 'Facilities', to: '/facilities' },
+                { label: 'Infrastructure' },
+            ]}
+            heroTone="navy"
+            heroBackdrop={
+                <EditableContent
+                    id="infra_hero_bg"
+                    defaultContent="/assets/school/campus.jpg"
+                    type="image"
+                    user={user}
+                    className="w-full h-full object-cover"
+                    imgAlt="Infrastructure Hero"
+                />
+            }
+        >
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-12 sm:py-16">
+                <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
+                    <div className="text-base sm:text-lg text-[#252A32]/85 leading-relaxed">
+                        <EditableContent
+                            id="infra_intro_desc"
+                            defaultContent="Our campus is thoughtfully designed to provide a safe, stimulating, and resource-rich environment that supports academic learning, creative exploration, and physical well-being."
+                            type="textarea"
+                            user={user}
+                        />
                     </div>
                 </div>
-            </section>
-            <div className="bg-[#0B1F3A] py-12 sm:py-16">
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-12">
-                        <div className="max-w-3xl mx-auto text-base sm:text-lg text-white/80">
-                            <EditableContent id="infra_intro_desc" defaultContent="Our campus is thoughtfully designed to provide a safe, stimulating, and resource-rich environment that supports academic learning, creative exploration, and physical well-being." type="textarea" user={user} />
-                        </div>
-                    </div>
-                    <DynamicImageGrid id="infrastructure_grid" user={user} defaultItems={defaultInfraItems} />
-                </div>
+                <DynamicImageGrid id="infrastructure_grid" user={user} defaultItems={defaultInfraItems} />
             </div>
-        </>
+        </PublicPageShell>
     );
 };
+
 export default InfrastructurePage;

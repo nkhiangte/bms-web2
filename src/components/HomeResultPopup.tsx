@@ -16,9 +16,13 @@ const HomeResultPopup: React.FC<HomeResultPopupProps> = ({ user }) => {
     const [isEnabled, setIsEnabled] = useState(false);
     const [imageUrl, setImageUrl] = useState<string>('');
     const [mounted, setMounted] = useState(false);
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
     useEffect(() => {
         setMounted(true);
+        if (typeof window !== 'undefined' && window.matchMedia) {
+            setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        }
         // Check if we already showed it in this session
         const hasShown = sessionStorage.getItem('hasShownHomePopup');
         const isAdmin = user?.role === 'admin';
@@ -78,6 +82,15 @@ const HomeResultPopup: React.FC<HomeResultPopupProps> = ({ user }) => {
         sessionStorage.setItem('hasShownHomePopup', 'true');
     };
 
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') handleClose();
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [isOpen]);
+
     if (isLoading || !mounted) return null;
 
     const popupContent = (
@@ -85,35 +98,39 @@ const HomeResultPopup: React.FC<HomeResultPopupProps> = ({ user }) => {
             {isOpen && (
                 <div
                     data-home-result-popup="open"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="School Announcement"
                     className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 w-full h-[100dvh] min-h-screen overflow-x-hidden overflow-y-auto"
                 >
                     {/* Backdrop */}
                     <motion.div 
-                        initial={{ opacity: 0 }}
+                        initial={prefersReducedMotion ? false : { opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0 }}
                         onClick={handleClose}
-                        className="fixed inset-0 w-full h-full bg-[#07162B]/90 backdrop-blur-sm cursor-pointer"
+                        className="fixed inset-0 w-full h-full bg-[#0E2038]/90 backdrop-blur-sm cursor-pointer"
                     />
 
                     {/* Modal Content */}
                     <motion.div 
-                        initial={{ opacity: 0, scale: 0.92 }}
+                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.92 }}
-                        transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-                        className="relative z-10 m-auto w-full max-w-[90vw] sm:max-w-md md:max-w-xl lg:max-w-2xl max-h-[85vh] sm:max-h-[88vh] bg-[#0B1F3A] rounded-2xl shadow-2xl overflow-hidden flex flex-col border-2 border-[#C9A84C] self-center origin-center"
+                        exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.94 }}
+                        transition={prefersReducedMotion ? { duration: 0 } : { type: 'spring', damping: 26, stiffness: 320 }}
+                        className="relative z-10 m-auto w-full max-w-[90vw] sm:max-w-md md:max-w-xl lg:max-w-2xl max-h-[85vh] sm:max-h-[88vh] bg-[#142B49] rounded-xl shadow-2xl overflow-hidden flex flex-col border-2 border-[#C5A46D] self-center origin-center"
                     >
                         {/* Close Button */}
                         <button 
+                            type="button"
                             onClick={handleClose}
                             aria-label="Close popup"
-                            className="absolute top-3 right-3 z-[130] bg-[#0B1F3A] hover:bg-[#132D52] text-white w-10 h-10 flex items-center justify-center rounded-full transition-all border border-[#C9A84C] shadow-xl group focus:outline-none"
+                            className="absolute top-3 right-3 z-[130] bg-[#142B49] hover:bg-[#1C3B63] text-white w-10 h-10 flex items-center justify-center rounded-full transition-all border border-[#C5A46D] shadow-xl group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
                         >
                             <XIcon className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" />
                         </button>
 
-                        <div className="flex-grow overflow-y-auto overflow-x-hidden w-full bg-[#07162B] flex flex-col items-center justify-start">
+                        <div className="flex-grow overflow-y-auto overflow-x-hidden w-full bg-[#0E2038] flex flex-col items-center justify-start">
                             <div className="relative w-full flex justify-center items-center overflow-x-hidden p-0">
                                 <EditableContent 
                                     id="home_popup_image" 
@@ -128,7 +145,7 @@ const HomeResultPopup: React.FC<HomeResultPopupProps> = ({ user }) => {
                                 />
                                 
                                 {user?.role === 'admin' && (
-                                    <div className="absolute bottom-4 left-4 z-[110] bg-[#0B1F3A]/90 px-3 py-1.5 rounded-lg border border-[#C9A84C]/60 text-[11px] text-[#DFC06B] uppercase tracking-wider font-bold pointer-events-none flex flex-col gap-0.5 shadow-lg">
+                                    <div className="absolute bottom-4 left-4 z-[110] bg-[#142B49]/90 px-3 py-1.5 rounded-md border border-[#C5A46D]/60 text-[11px] text-[#D3B683] uppercase tracking-wider font-bold pointer-events-none flex flex-col gap-0.5 shadow-lg">
                                         <div>Admin Edit Mode</div>
                                         <div className="text-[10px] text-white/80 font-normal">Popup shows to visitors only when Active</div>
                                     </div>
@@ -138,18 +155,19 @@ const HomeResultPopup: React.FC<HomeResultPopupProps> = ({ user }) => {
 
                         {/* Admin toggle for enabling/disabling the popup */}
                         {user?.role === 'admin' && (
-                            <div className="p-3 sm:p-4 bg-[#0B1F3A] border-t border-[#C9A84C]/40 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+                            <div className="p-3 sm:p-4 bg-[#142B49] border-t border-[#C5A46D]/40 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
                                 <div className="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-start">
                                     <div className="flex flex-col">
                                         <span className="text-xs sm:text-sm font-bold text-white">Visitor Popup Status</span>
-                                        <span className="text-[10px] text-[#DFC06B] uppercase font-bold tracking-tight">Admin control</span>
+                                        <span className="text-[10px] text-[#D3B683] uppercase font-bold tracking-tight">Admin control</span>
                                     </div>
                                     <button 
+                                        type="button"
                                         onClick={handleTogglePopup}
-                                        className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm ${
+                                        className={`px-3 sm:px-4 py-2 rounded-md text-xs font-bold transition-all shadow-sm ${
                                             isEnabled
-                                                ? 'bg-[#C9A84C] text-[#0B1F3A] hover:bg-[#DFC06B]'
-                                                : 'bg-[#132D52] text-white border border-[#C9A84C]/50 hover:bg-[#1C3D6E]'
+                                                ? 'bg-[#C5A46D] text-[#142B49] hover:bg-[#D3B683]'
+                                                : 'bg-[#1C3B63] text-white border border-[#C5A46D]/50 hover:bg-[#234A7C]'
                                         }`}
                                     >
                                         {isEnabled ? 'Active (Live for visitors)' : 'Inactive (Hidden from visitors)'}
@@ -160,8 +178,9 @@ const HomeResultPopup: React.FC<HomeResultPopupProps> = ({ user }) => {
                                          Click the edit button on top-left of image to upload a new banner.
                                      </p>
                                      <button
+                                         type="button"
                                          onClick={handleClose}
-                                         className="w-full sm:w-auto px-4 sm:px-5 py-2 bg-white hover:bg-[#F4F7FB] text-[#0B1F3A] font-bold rounded-lg text-xs sm:text-sm transition-colors shrink-0"
+                                         className="w-full sm:w-auto px-4 sm:px-5 py-2 bg-white hover:bg-[#F8F6F0] text-[#142B49] font-bold rounded-md text-xs sm:text-sm transition-colors shrink-0"
                                      >
                                          Close Preview
                                      </button>

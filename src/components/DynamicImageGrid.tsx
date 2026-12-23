@@ -53,6 +53,15 @@ const DynamicImageGrid: React.FC<DynamicImageGridProps> = ({ id, user, displayTy
         return () => unsubscribe();
     }, [id, defaultItems]);
 
+    useEffect(() => {
+        if (!lightboxImage) return;
+        const handler = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setLightboxImage(null);
+        };
+        window.addEventListener('keydown', handler);
+        return () => window.removeEventListener('keydown', handler);
+    }, [lightboxImage]);
+
     const handleAddItem = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!newItemImage) {
@@ -104,43 +113,44 @@ const DynamicImageGrid: React.FC<DynamicImageGridProps> = ({ id, user, displayTy
                 <div className="flex justify-end">
                     {!isAdding ? (
                         <button
+                            type="button"
                             onClick={() => setIsAdding(true)}
-                            className="btn btn-primary"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#142B49] hover:bg-[#1C3B63] text-white text-sm font-semibold transition-colors shadow-sm"
                         >
-                            <PlusIcon className="w-5 h-5" /> Add New Item
+                            <PlusIcon className="w-4 h-4 text-[#C5A46D]" /> Add New Item
                         </button>
                     ) : (
-                        <div className="bg-white p-6 rounded-xl shadow-lg border-2 border-[#C9A84C] w-full max-w-lg mx-auto">
-                            <h3 className="font-extrabold text-lg mb-4 text-[#0B1F3A]">Add New Image</h3>
+                        <div className="bg-white p-6 rounded-xl shadow-md border border-[#142B49]/15 border-t-4 border-t-[#C5A46D] w-full max-w-lg mx-auto">
+                            <h3 className="font-serif-editorial font-bold text-xl mb-4 text-[#142B49]">Add New Image</h3>
                             <form onSubmit={handleAddItem} className="space-y-4">
                                 <div>
-                                    <label className="block text-sm font-bold text-[#0B1F3A]">Image</label>
+                                    <label className="block text-sm font-semibold text-[#142B49]">Image</label>
                                     <input
                                         type="file"
                                         ref={fileInputRef}
                                         onChange={e => setNewItemImage(e.target.files?.[0] || null)}
-                                        className="mt-1 block w-full text-sm text-[#0B1F3A]/80 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-[#FBF6E8] file:text-[#0B1F3A] hover:file:bg-[#C9A84C]/30"
+                                        className="mt-1 block w-full text-sm text-[#252A32]/80 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#F8F6F0] file:text-[#142B49] hover:file:bg-[#C5A46D]/25"
                                         accept="image/*"
                                         required
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-bold text-[#0B1F3A]">Title / Alt Text</label>
+                                    <label className="block text-sm font-semibold text-[#142B49]">Title / Alt Text</label>
                                     <input
                                         type="text"
                                         value={newItemTitle}
                                         onChange={e => setNewItemTitle(e.target.value)}
-                                        className="form-input w-full mt-1"
+                                        className="form-input w-full mt-1 border-[#142B49]/20 focus:border-[#C5A46D]"
                                         placeholder="e.g. Science Lab"
                                     />
                                 </div>
                                 {displayType === 'card' && (
                                     <div>
-                                        <label className="block text-sm font-bold text-[#0B1F3A]">Caption/Description</label>
+                                        <label className="block text-sm font-semibold text-[#142B49]">Caption/Description</label>
                                         <textarea
                                             value={newItemCaption}
                                             onChange={e => setNewItemCaption(e.target.value)}
-                                            className="form-textarea w-full mt-1"
+                                            className="form-textarea w-full mt-1 border-[#142B49]/20 focus:border-[#C5A46D]"
                                             placeholder="Brief description..."
                                             rows={2}
                                         />
@@ -150,17 +160,17 @@ const DynamicImageGrid: React.FC<DynamicImageGridProps> = ({ id, user, displayTy
                                     <button
                                         type="button"
                                         onClick={() => setIsAdding(false)}
-                                        className="btn btn-secondary"
+                                        className="px-4 py-2 rounded-lg border border-[#142B49]/25 text-[#142B49] text-sm font-semibold hover:bg-[#F8F6F0] transition-colors"
                                         disabled={isUploading}
                                     >
                                         Cancel
                                     </button>
                                     <button
                                         type="submit"
-                                        className="btn btn-primary"
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] text-sm font-bold transition-colors disabled:opacity-60"
                                         disabled={isUploading}
                                     >
-                                        {isUploading ? <SpinnerIcon className="w-5 h-5" /> : <CheckIcon className="w-5 h-5" />}
+                                        {isUploading ? <SpinnerIcon className="w-4 h-4" /> : <CheckIcon className="w-4 h-4" />}
                                         {isUploading ? 'Uploading...' : 'Save Item'}
                                     </button>
                                 </div>
@@ -172,50 +182,75 @@ const DynamicImageGrid: React.FC<DynamicImageGridProps> = ({ id, user, displayTy
 
             {isLoading ? (
                 <div className="flex justify-center p-12">
-                    <SpinnerIcon className="w-8 h-8 text-[#C9A84C]" />
+                    <SpinnerIcon className="w-8 h-8 text-[#C5A46D]" />
                 </div>
             ) : items.length === 0 ? (
-                <div className="text-center py-12 border-2 border-dashed border-[#C9A84C]/35 rounded-xl bg-[#132D52]">
-                    <p className="text-white/75">No items added yet.</p>
+                <div className="text-center py-12 border border-dashed border-[#C5A46D]/60 rounded-xl bg-white">
+                    <p className="text-[#252A32]/70 text-sm font-medium">No items added yet.</p>
                 </div>
             ) : (
-                <div className={`grid gap-6 ${displayType === 'card' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'}`}>
+                <div className={`grid gap-6 ${displayType === 'card' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4'}`}>
                     {items.map(item => (
                         <div
                             key={item.id}
-                            className={`${displayType === 'card' ? 'bg-[#132D52] border border-[#C9A84C]/30 rounded-xl shadow-lg flex flex-col' : 'rounded-xl border border-white/15 shadow-md aspect-square'} overflow-hidden relative group cursor-pointer`}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightboxImage(item); } }}
+                            className={`${
+                                displayType === 'card'
+                                    ? 'bg-white border border-[#142B49]/12 rounded-xl shadow-sm hover:shadow-md flex flex-col transition-all'
+                                    : 'rounded-xl border border-[#142B49]/12 shadow-sm hover:shadow-md aspect-square bg-white transition-all'
+                            } overflow-hidden relative group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A46D]`}
                             onClick={() => setLightboxImage(item)}
                         >
-                            {displayType === 'card' && (
-                                <h3 className="text-lg font-extrabold text-white p-4 bg-[#07162B] border-b border-[#C9A84C]/30 text-center">{item.title}</h3>
-                            )}
-
-                            <div className={`relative ${displayType === 'card' ? 'h-60' : 'h-full w-full'} bg-[#07162B]`}>
-                                <img
-                                    src={item.imageSrc}
-                                    alt={item.title}
-                                    loading="lazy"
-                                    decoding="async"
-                                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/campus.jpg'; }}
-                                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                />
-                                {displayType === 'card' && item.caption && (
-                                    <div className="p-2.5 bg-[#07162B]/85 text-white absolute bottom-0 w-full backdrop-blur-sm">
-                                        <p className="text-sm font-medium text-center">{item.caption}</p>
+                            {displayType === 'card' ? (
+                                <>
+                                    <div className="relative h-56 overflow-hidden bg-[#142B49]">
+                                        <img
+                                            src={item.imageSrc}
+                                            alt={item.title}
+                                            loading="lazy"
+                                            decoding="async"
+                                            onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/campus.jpg'; }}
+                                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        />
                                     </div>
-                                )}
-                                {displayType === 'grid' && (
-                                    <div className="absolute inset-0 bg-[#07162B]/0 group-hover:bg-[#07162B]/25 transition-colors" />
-                                )}
-                            </div>
+                                    <div className="p-5 flex-grow flex flex-col border-t-2 border-t-[#C5A46D]/70">
+                                        <h3 className="font-serif-editorial text-lg font-bold text-[#142B49]">{item.title}</h3>
+                                        {item.caption && (
+                                            <p className="mt-1.5 text-sm text-[#252A32]/75 leading-relaxed">{item.caption}</p>
+                                        )}
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="relative h-full w-full bg-[#142B49]">
+                                    <img
+                                        src={item.imageSrc}
+                                        alt={item.title}
+                                        loading="lazy"
+                                        decoding="async"
+                                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/campus.jpg'; }}
+                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                    <div className="absolute inset-0 bg-[#142B49]/0 group-hover:bg-[#142B49]/30 transition-colors" />
+                                    {(item.title || item.caption) && (
+                                        <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-[#0E2038]/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                            {item.title && <p className="text-white text-sm font-semibold truncate">{item.title}</p>}
+                                            {item.caption && <p className="text-white/80 text-xs truncate">{item.caption}</p>}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
 
                             {isAdmin && (
                                 <button
+                                    type="button"
+                                    aria-label="Delete item"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         handleDeleteItem(item.id);
                                     }}
-                                    className="absolute top-2 right-2 bg-[#0B1F3A] border border-[#C9A84C] text-[#DFC06B] p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#C9A84C] hover:text-[#0B1F3A] z-10"
+                                    className="absolute top-2.5 right-2.5 bg-[#142B49] border border-[#C5A46D] text-[#D3B683] p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity hover:bg-[#C5A46D] hover:text-[#142B49] z-10"
                                     title="Delete Item"
                                 >
                                     <TrashIcon className="w-4 h-4" />
@@ -228,27 +263,31 @@ const DynamicImageGrid: React.FC<DynamicImageGridProps> = ({ id, user, displayTy
 
             {lightboxImage && (
                 <div
-                    className="fixed inset-0 bg-[#07162B]/95 z-50 flex items-center justify-center p-4 animate-fade-in"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={lightboxImage.title || 'Image viewer'}
+                    className="fixed inset-0 bg-[#0E2038]/95 z-50 flex items-center justify-center p-4 animate-fade-in"
                     onClick={() => setLightboxImage(null)}
                 >
                     <button
-                        aria-label="Close"
-                        className="absolute top-4 right-4 text-white text-4xl hover:text-[#DFC06B]"
+                        type="button"
+                        aria-label="Close image viewer"
+                        className="absolute top-4 right-5 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
                         onClick={() => setLightboxImage(null)}
                     >
                         &times;
                     </button>
-                    <div className="max-w-[90vw] max-h-[90vh]">
+                    <div className="max-w-[90vw] max-h-[90vh] flex flex-col items-center">
                         <img
                             src={lightboxImage.imageSrc}
                             alt={lightboxImage.title}
-                            className="max-w-full max-h-[85vh] rounded-xl shadow-2xl mx-auto border border-[#C9A84C]/35"
+                            className="max-w-full max-h-[82vh] object-contain rounded-xl shadow-2xl border border-[#C5A46D]/40"
                             onClick={e => e.stopPropagation()}
                         />
                         {(lightboxImage.title || lightboxImage.caption) && (
-                            <div className="text-center text-white mt-4">
-                                <h3 className="text-xl font-bold">{lightboxImage.title}</h3>
-                                <p className="text-white/75">{lightboxImage.caption}</p>
+                            <div className="text-center text-white mt-4 max-w-2xl" onClick={e => e.stopPropagation()}>
+                                {lightboxImage.title && <h3 className="font-serif-editorial text-xl font-bold">{lightboxImage.title}</h3>}
+                                {lightboxImage.caption && <p className="text-[#F8F6F0]/80 text-sm mt-1">{lightboxImage.caption}</p>}
                             </div>
                         )}
                     </div>

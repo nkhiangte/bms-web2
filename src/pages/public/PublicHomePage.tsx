@@ -8,14 +8,19 @@ import {
     ArrowRight,
     Download,
     ChevronDown,
-    Phone,
     Check,
 } from 'lucide-react';
 import { db } from '@/firebaseConfig';
 import { WhatsappIcon, UserIcon } from '@/components/Icons';
 import { NewsItem, User, Staff, Grade, GradeDefinition } from '@/types';
 import HomeResultPopup from '@/components/HomeResultPopup';
-import LatestNewsBannerSection from '@/components/LatestNewsBannerSection';
+import LatestNewsBannerSection, {
+    getNormalizedDateString,
+    getPublicationTimestamp,
+    isPublishedNewsItem,
+} from '@/components/LatestNewsBannerSection';
+import SocialMediaPlugins from '@/components/SocialMediaPlugins';
+import { formatDateForNews } from '@/utils';
 
 const { Link } = ReactRouterDOM as any;
 
@@ -195,6 +200,19 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                     `${s.firstName} ${s.lastName}`.toLowerCase().includes('malsawmdawngi'))
         );
     }, [staff]);
+
+    const latestNewsItem = useMemo(() => {
+        const published = (news || []).filter(isPublishedNewsItem);
+        if (published.length === 0) return null;
+        return [...published].sort((a, b) => {
+            const diff = getPublicationTimestamp(b) - getPublicationTimestamp(a);
+            if (diff !== 0) return diff;
+            return getNormalizedDateString(b.date).localeCompare(getNormalizedDateString(a.date));
+        })[0];
+    }, [news]);
+
+    const latestNewsDateStr = latestNewsItem ? getNormalizedDateString(latestNewsItem.date) : '';
+    const latestNewsDateFormatted = latestNewsDateStr ? formatDateForNews(latestNewsDateStr) : '';
 
     useEffect(() => {
         let cancelled = false;
@@ -442,13 +460,10 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                 </div>
             )}
 
-            {/* ── A. LATEST NEWS & ANNOUNCEMENTS (UP TO 3 ARTICLES) ── */}
-            <LatestNewsBannerSection news={news} />
-
-            {/* ── B. HERO SECTION ── */}
+            {/* ── A. HERO SECTION ── */}
             <section
                 aria-label="Bethel Mission School Hero"
-                className="relative min-h-[78vh] sm:min-h-[84vh] flex items-center bg-[#142B49] text-white overflow-hidden"
+                className="relative sm:min-h-[420px] flex items-center bg-[#142B49] text-white overflow-hidden"
             >
                 <img
                     src={CAMPUS_PHOTO_LOCAL}
@@ -465,27 +480,27 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                     className="absolute inset-0 bg-gradient-to-t from-[#142B49]/85 via-transparent to-[#142B49]/35"
                 />
 
-                <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-20 sm:py-28">
+                <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-9 sm:py-10">
                     <div className="max-w-3xl animate-fade-in-up">
-                        <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#C5A46D]">
+                        <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#C5A46D]">
                             Nursery to Class X &nbsp;|&nbsp; English Medium &nbsp;|&nbsp; Established 1996
                         </p>
 
-                        <h1 className="font-serif-editorial mt-5 text-3xl sm:text-5xl lg:text-[58px] font-bold text-white leading-[1.1] tracking-tight">
+                        <h1 className="font-serif-editorial mt-3 text-2xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.12] tracking-tight">
                             Building Knowledge. Shaping Character. Inspiring Futures.
                         </h1>
 
-                        <div className="mt-6 h-[2px] w-20 bg-[#C5A46D]" />
+                        <div className="mt-4 h-[2px] w-16 bg-[#C5A46D]" />
 
-                        <p className="mt-6 text-base sm:text-xl text-[#F8F6F0]/90 leading-relaxed max-w-2xl font-normal">
+                        <p className="mt-4 text-sm sm:text-base lg:text-[17px] text-[#F8F6F0]/90 leading-relaxed max-w-2xl font-normal">
                             Welcome to Bethel Mission School, Champhai &mdash; nurturing confident, disciplined and compassionate learners through quality English-medium education.
                         </p>
 
-                        <div className="mt-9 flex flex-wrap items-center gap-4">
+                        <div className="mt-6 flex flex-wrap items-center gap-3">
                             <button
                                 type="button"
                                 onClick={scrollToIntro}
-                                className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-bold text-sm sm:text-base rounded-md transition-colors shadow-lg cursor-pointer"
+                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-bold text-sm rounded-md transition-colors shadow-lg cursor-pointer"
                             >
                                 <span>Explore Our School</span>
                                 <ArrowRight className="w-4 h-4" />
@@ -493,7 +508,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
 
                             <Link
                                 to="/admissions"
-                                className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 bg-white/10 hover:bg-white text-white hover:text-[#142B49] font-bold text-sm sm:text-base rounded-md border border-[#F8F6F0]/60 transition-colors backdrop-blur-sm"
+                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-white/10 hover:bg-white text-white hover:text-[#142B49] font-bold text-sm rounded-md border border-[#F8F6F0]/60 transition-colors backdrop-blur-sm"
                             >
                                 <span>Admissions 2027</span>
                             </Link>
@@ -501,19 +516,89 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                     </div>
                 </div>
 
-                {/* Subtle Scroll Indicator */}
+                {/* Subtle Scroll Indicator (hidden on short screens) */}
                 <button
                     type="button"
                     onClick={scrollToIntro}
                     aria-label="Scroll to School Introduction"
-                    className="hidden sm:flex flex-col items-center gap-1.5 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F8F6F0]/75 hover:text-[#C5A46D] transition-colors cursor-pointer"
+                    className="hidden [@media(min-width:640px)_and_(min-height:820px)]:flex flex-col items-center gap-1 absolute bottom-3 left-1/2 -translate-x-1/2 z-10 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F8F6F0]/75 hover:text-[#C5A46D] transition-colors cursor-pointer"
                 >
                     <span>Scroll</span>
                     <ChevronDown className="w-4 h-4 text-[#C5A46D]" />
                 </button>
             </section>
 
-            {/* ── C. SCHOOL INTRODUCTION ── */}
+            {/* ── SLIM LATEST NEWS BAR ── */}
+            {latestNewsItem && (
+                <div
+                    aria-label="Latest news announcement"
+                    className="bg-[#142B49] text-[#F8F6F0] border-b-2 border-b-[#C5A46D]"
+                >
+                    <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl h-12 flex items-center justify-between gap-3 sm:gap-5">
+                        <Link
+                            to={`/news/${latestNewsItem.id}`}
+                            className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 group"
+                        >
+                            <span className="px-2 py-0.5 rounded bg-[#C5A46D] text-[#142B49] text-[10px] font-extrabold uppercase tracking-[0.14em] whitespace-nowrap shrink-0">
+                                NEW
+                            </span>
+                            {latestNewsDateFormatted && (
+                                <time
+                                    dateTime={latestNewsDateStr}
+                                    className="font-tabular text-[11px] sm:text-xs font-semibold text-[#C5A46D] whitespace-nowrap shrink-0"
+                                >
+                                    {latestNewsDateFormatted}
+                                </time>
+                            )}
+                            <span aria-hidden="true" className="hidden sm:inline text-[#F8F6F0]/35 shrink-0">
+                                &middot;
+                            </span>
+                            <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-[#C5A46D] transition-colors truncate min-w-0">
+                                {latestNewsItem.title}
+                            </span>
+                        </Link>
+
+                        <Link
+                            to="/news"
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[#C5A46D] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                        >
+                            <span>All News</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                    </div>
+                </div>
+            )}
+
+            {/* ── B. SCHOOL HIGHLIGHTS (VERIFIED INSTITUTIONAL FACTS ONLY) ── */}
+            <section
+                aria-label="School Highlights"
+                className="bg-white border-y border-[#142B49]/12 py-12 sm:py-16"
+            >
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                    <RevealSection>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-[#142B49]/12">
+                            {schoolHighlights.map(item => (
+                                <div
+                                    key={item.label}
+                                    className="py-4 sm:py-3 lg:px-6 first:lg:pl-0 last:lg:pr-0 text-center lg:text-left"
+                                >
+                                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
+                                        {item.label}
+                                    </p>
+                                    <p className="font-serif-editorial mt-1.5 text-xl sm:text-2xl font-bold text-[#142B49]">
+                                        {item.value}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </RevealSection>
+                </div>
+            </section>
+
+            {/* ── C. LATEST NEWS & ANNOUNCEMENTS (UP TO 3 ARTICLES) ── */}
+            <LatestNewsBannerSection news={news} />
+
+            {/* ── D. SCHOOL INTRODUCTION ── */}
             <section
                 id="school-introduction"
                 className="py-20 sm:py-28 bg-[#F8F6F0] scroll-mt-20"
@@ -522,7 +607,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                     <RevealSection>
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                             {/* Asymmetrical Framed Photography */}
-                            <div className="lg:col-span-6 relative">
+                            <div className="lg:col-span-6">
                                 <div className="relative overflow-hidden rounded-md shadow-xl border border-[#142B49]/12 bg-[#142B49]">
                                     <img
                                         src={CAMPUS_PHOTO_LOCAL}
@@ -532,14 +617,6 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                         className="w-full aspect-[4/3] object-cover hover:scale-[1.03] transition-transform duration-700"
                                     />
                                 </div>
-                                <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 bg-[#142B49] text-[#F8F6F0] px-6 py-4 rounded-md border-l-4 border-[#C5A46D] shadow-xl max-w-xs">
-                                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C5A46D]">
-                                        School Motto
-                                    </p>
-                                    <p className="font-serif-editorial text-lg sm:text-xl italic font-semibold text-white mt-0.5">
-                                        &ldquo;Service to God &amp; Men&rdquo;
-                                    </p>
-                                </div>
                             </div>
 
                             {/* Editorial Copy */}
@@ -548,13 +625,14 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                     Bethel Veng, Champhai &middot; Mizoram
                                 </p>
                                 <h2 className="font-serif-editorial mt-3 text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#142B49] leading-[1.18]">
-                                    More Than Education. A Foundation for Life.
+                                    More Than Education.
+                                    <span className="block">A Foundation for Life.</span>
                                 </h2>
                                 <div className="mt-5 h-[2px] w-16 bg-[#C5A46D]" />
 
                                 <div className="mt-6 space-y-4 text-base text-[#252A32]/85 leading-relaxed">
                                     <p>
-                                        Established in 1996 in Bethel Veng, Champhai, Bethel Mission School has dedicated nearly three decades to shaping young minds through disciplined, value-anchored English-medium education from Nursery to Class X.
+                                        Established in 1996 in Bethel Veng, Champhai, Bethel Mission School has dedicated three decades to shaping young minds through disciplined, value-anchored English-medium education from Nursery to Class X.
                                     </p>
                                     <p>
                                         Guided by our enduring motto, <strong className="text-[#142B49] font-semibold">&ldquo;Service to God &amp; Men&rdquo;</strong>, we blend rigorous Mizoram Board of School Education (MBSE) academics with Christian character formation, structured hostel care, and vibrant co-curricular life.
@@ -578,32 +656,6 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                     </Link>
                                 </div>
                             </div>
-                        </div>
-                    </RevealSection>
-                </div>
-            </section>
-
-            {/* ── D. SCHOOL HIGHLIGHTS (VERIFIED INSTITUTIONAL FACTS ONLY) ── */}
-            <section
-                aria-label="School Highlights"
-                className="bg-white border-y border-[#142B49]/12 py-12 sm:py-16"
-            >
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-                    <RevealSection>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-[#142B49]/12">
-                            {schoolHighlights.map(item => (
-                                <div
-                                    key={item.label}
-                                    className="py-4 sm:py-3 lg:px-6 first:lg:pl-0 last:lg:pr-0 text-center lg:text-left"
-                                >
-                                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
-                                        {item.label}
-                                    </p>
-                                    <p className="font-serif-editorial mt-1.5 text-xl sm:text-2xl font-bold text-[#142B49]">
-                                        {item.value}
-                                    </p>
-                                </div>
-                            ))}
                         </div>
                     </RevealSection>
                 </div>
@@ -893,70 +945,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                 </div>
             </section>
 
-            {/* ── H. ADMISSIONS 2027 BANNER ── */}
-            <section
-                aria-labelledby="admissions-banner-heading"
-                className="py-16 sm:py-24 bg-[#142B49] text-white border-y border-[#C5A46D]/60"
-            >
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-                    <RevealSection>
-                        <div className="max-w-4xl mx-auto text-center">
-                            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#C5A46D]">
-                                Academic Session 2027
-                            </p>
-                            <h2
-                                id="admissions-banner-heading"
-                                className="font-serif-editorial mt-3 text-3xl sm:text-5xl font-bold text-white leading-tight"
-                            >
-                                Your Child&apos;s Journey Begins Here.
-                            </h2>
-                            <p className="mt-4 text-base sm:text-xl text-[#F8F6F0]/90">
-                                Admissions Open for Nursery to Class X &ndash; Academic Session 2027.
-                            </p>
-
-                            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-[#F8F6F0]/85">
-                                {['English Medium', 'Hostel Available', 'Online Enquiries'].map(item => (
-                                    <span key={item} className="inline-flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-[#C5A46D]" />
-                                        <span>{item}</span>
-                                    </span>
-                                ))}
-                            </div>
-
-                            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
-                                <Link
-                                    to="/admissions"
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-extrabold text-sm sm:text-base rounded-md transition-colors shadow-lg whitespace-nowrap"
-                                >
-                                    <span>Apply for Admission 2027</span>
-                                    <ArrowRight className="w-4 h-4" />
-                                </Link>
-
-                                <button
-                                    type="button"
-                                    onClick={handleDownloadProspectus}
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3.5 bg-white hover:bg-[#F8F6F0] text-[#142B49] font-bold text-sm sm:text-base rounded-md transition-colors whitespace-nowrap cursor-pointer"
-                                >
-                                    <Download className="w-4 h-4" />
-                                    <span>Download Prospectus</span>
-                                </button>
-
-                                <a
-                                    href={WHATSAPP_ADMISSION_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3.5 bg-transparent hover:bg-white/10 text-white font-bold text-sm sm:text-base rounded-md border border-[#C5A46D]/70 transition-colors whitespace-nowrap"
-                                >
-                                    <WhatsappIcon className="w-4 h-4 text-[#C5A46D]" />
-                                    <span>Contact via WhatsApp</span>
-                                </a>
-                            </div>
-                        </div>
-                    </RevealSection>
-                </div>
-            </section>
-
-            {/* ── I. PRINCIPAL'S MESSAGE ── */}
+            {/* ── H. PRINCIPAL'S MESSAGE ── */}
             <section className="py-20 sm:py-28 bg-white">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
                     <RevealSection>
@@ -1031,38 +1020,66 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                 </div>
             </section>
 
-            {/* ── J. FINAL CALL TO ACTION ── */}
-            <section className="py-16 sm:py-20 bg-[#F8F6F0] border-t border-[#142B49]/10">
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+            {/* ── I. SOCIAL MEDIA PLUGINS ── */}
+            <SocialMediaPlugins />
+
+            {/* ── J. ADMISSIONS 2027 BANNER ── */}
+            <section
+                aria-labelledby="admissions-banner-heading"
+                className="py-16 sm:py-24 bg-[#142B49] text-white border-y border-[#C5A46D]/60"
+            >
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                     <RevealSection>
-                        <div className="bg-white rounded-md border border-[#142B49]/12 border-t-2 border-t-[#C5A46D] p-8 sm:p-12 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                            <div className="max-w-xl">
-                                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
-                                    Plan a Campus Visit
-                                </p>
-                                <h2 className="font-serif-editorial mt-2 text-2xl sm:text-3xl font-bold text-[#142B49]">
-                                    Experience Bethel Mission School in Person
-                                </h2>
-                                <p className="mt-3 text-sm sm:text-base text-[#252A32]/80 leading-relaxed">
-                                    Meet our school administration at Bethel Veng, Champhai, tour the campus and residential hostel, or speak directly with our admissions desk.
-                                </p>
+                        <div className="max-w-4xl mx-auto text-center">
+                            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#C5A46D]">
+                                Academic Session 2027
+                            </p>
+                            <h2
+                                id="admissions-banner-heading"
+                                className="font-serif-editorial mt-3 text-3xl sm:text-5xl font-bold text-white leading-tight"
+                            >
+                                Your Child&apos;s Journey Begins Here.
+                            </h2>
+                            <p className="mt-4 text-base sm:text-xl text-[#F8F6F0]/90">
+                                Admissions Open for Nursery to Class X &ndash; Academic Session 2027.
+                            </p>
+
+                            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-[#F8F6F0]/85">
+                                {['English Medium', 'Hostel Available', 'Online Enquiries'].map(item => (
+                                    <span key={item} className="inline-flex items-center gap-2">
+                                        <Check className="w-4 h-4 text-[#C5A46D]" />
+                                        <span>{item}</span>
+                                    </span>
+                                ))}
                             </div>
 
-                            <div className="flex flex-col sm:flex-row gap-3.5 flex-shrink-0">
-                                <Link
-                                    to="/contact"
-                                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-[#142B49] hover:bg-[#1C3B63] text-white font-bold text-sm rounded-md transition-colors whitespace-nowrap"
-                                >
-                                    <Phone className="w-4 h-4 text-[#C5A46D]" />
-                                    <span>Contact Administration</span>
-                                </Link>
+                            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
                                 <Link
                                     to="/admissions"
-                                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-[#F8F6F0] hover:bg-[#EFECE2] text-[#142B49] font-bold text-sm rounded-md border border-[#C5A46D] transition-colors whitespace-nowrap"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-extrabold text-sm sm:text-base rounded-md transition-colors shadow-lg whitespace-nowrap"
                                 >
-                                    <span>Admissions Guide</span>
+                                    <span>Apply for Admission 2027</span>
                                     <ArrowRight className="w-4 h-4" />
                                 </Link>
+
+                                <button
+                                    type="button"
+                                    onClick={handleDownloadProspectus}
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3.5 bg-white hover:bg-[#F8F6F0] text-[#142B49] font-bold text-sm sm:text-base rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                                >
+                                    <Download className="w-4 h-4" />
+                                    <span>Download Prospectus</span>
+                                </button>
+
+                                <a
+                                    href={WHATSAPP_ADMISSION_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3.5 bg-transparent hover:bg-white/10 text-white font-bold text-sm sm:text-base rounded-md border border-[#C5A46D]/70 transition-colors whitespace-nowrap"
+                                >
+                                    <WhatsappIcon className="w-4 h-4 text-[#C5A46D]" />
+                                    <span>Contact via WhatsApp</span>
+                                </a>
                             </div>
                         </div>
                     </RevealSection>

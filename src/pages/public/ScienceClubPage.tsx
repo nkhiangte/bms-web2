@@ -8,18 +8,18 @@ const { Link } = ReactRouterDOM as any;
 const SubPageCard: React.FC<{ icon: React.ReactNode; title: string; description: string; link: string }> = ({ icon, title, description, link }) => (
     <Link
         to={link}
-        className="group bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] hover:border-[#C5A46D] p-6 sm:p-7 rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+        className="group bg-white border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] hover:border-[#C5A46D] p-6 sm:p-7 rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
     >
         <div>
-            <div className="w-12 h-12 rounded-lg bg-[#F8F6F0] border border-[#C5A46D]/45 flex items-center justify-center text-[#142B49] group-hover:text-[#8C6D3B] transition-colors mb-5">
+            <div className="w-12 h-12 rounded-lg bg-[#F8F6F0] border border-[#C5A46D]/45 flex items-center justify-center text-[#2A3445] group-hover:text-[#8C6D3B] transition-colors mb-5">
                 {icon}
             </div>
-            <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#142B49] group-hover:text-[#8C6D3B] transition-colors">
+            <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#2A3445] group-hover:text-[#8C6D3B] transition-colors">
                 {title}
             </h2>
             <p className="mt-2.5 text-[#252A32]/78 text-sm sm:text-base leading-relaxed">{description}</p>
         </div>
-        <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8C6D3B] group-hover:text-[#142B49] transition-colors">
+        <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8C6D3B] group-hover:text-[#2A3445] transition-colors">
             <span>Learn More</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
         </div>
@@ -58,7 +58,7 @@ const ScienceClubPage: React.FC = () => {
                     <Link
                         to="/gallery"
                         state={{ initialPath: ['By Event/Occasion', 'Science Fair'] }}
-                        className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3 bg-[#142B49] hover:bg-[#1C3B63] text-white font-bold text-sm sm:text-base rounded-lg shadow-sm border-b-2 border-[#C5A46D] transition-colors"
+                        className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3 bg-[#2A3445] hover:bg-[#2A3445] text-white font-bold text-sm sm:text-base rounded-lg shadow-sm border-b-2 border-[#C5A46D] transition-colors"
                     >
                         <span>View Science Gallery</span>
                         <ArrowRight className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />

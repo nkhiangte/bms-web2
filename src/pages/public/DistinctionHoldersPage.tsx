@@ -3,6 +3,7 @@ import * as ReactRouterDOM from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { UserIcon } from '@/components/Icons';
 import PublicPageShell from '@/components/PublicPageShell';
+import { shouldHideTitle } from '@/utils';
 import { storage, db } from '@/firebaseConfig';
 
 const { useParams, useNavigate } = ReactRouterDOM as any;
@@ -10,7 +11,8 @@ const { useParams, useNavigate } = ReactRouterDOM as any;
 const parseNameFromFilename = (filename: string): string => {
     const withoutExt = filename.replace(/\.[^/.]+$/, '');
     const withoutTimestamp = withoutExt.replace(/^\d+_/, '');
-    return withoutTimestamp.replace(/_/g, ' ');
+    const name = withoutTimestamp.replace(/_/g, ' ');
+    return shouldHideTitle(name) ? 'Distinction Candidate' : name;
 };
 
 interface HolderImage {
@@ -21,11 +23,11 @@ interface HolderImage {
 }
 
 const HolderCard: React.FC<{ holder: HolderImage }> = ({ holder }) => (
-    <article className="bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md group">
+    <article className="bg-white border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md group">
         <div className="w-full bg-[#F8F6F0] flex flex-col items-center justify-center overflow-hidden">
             <img
                 src={holder.imageUrl}
-                alt={holder.name}
+                alt={holder.name && !shouldHideTitle(holder.name) ? holder.name : 'Distinction Candidate'}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
@@ -33,9 +35,9 @@ const HolderCard: React.FC<{ holder: HolderImage }> = ({ holder }) => (
                 onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/bms-logo-color.png'; }}
             />
         </div>
-        <div className="p-5 border-t border-[#142B49]/10 bg-white">
+        <div className="p-5 border-t border-[#2A3445]/10 bg-white">
             <div className="flex justify-between items-start gap-3 mb-1.5">
-                <h2 className="font-serif-editorial text-base font-bold text-[#142B49] line-clamp-2 flex-1">
+                <h2 className="font-serif-editorial text-base font-bold text-[#2A3445] line-clamp-2 flex-1">
                     {holder.name}
                 </h2>
                 {holder.percentage !== undefined && holder.percentage > 0 && (
@@ -196,7 +198,7 @@ const DistinctionHoldersPage: React.FC = () => {
                     <button
                         type="button"
                         onClick={() => navigate('/achievements/academic')}
-                        className="inline-flex items-center gap-2 min-h-[40px] text-sm font-bold text-[#142B49] hover:text-[#8C6D3B] transition-colors"
+                        className="inline-flex items-center gap-2 min-h-[40px] text-sm font-bold text-[#2A3445] hover:text-[#8C6D3B] transition-colors"
                     >
                         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                         <span>Back to Academic Achievements</span>
@@ -205,13 +207,13 @@ const DistinctionHoldersPage: React.FC = () => {
 
                 {loading ? (
                     <div className="flex flex-col items-center justify-center py-24 gap-4">
-                        <div className="w-10 h-10 border-4 border-[#142B49]/15 border-t-[#C5A46D] rounded-full animate-spin" />
+                        <div className="w-10 h-10 border-4 border-[#2A3445]/15 border-t-[#C5A46D] rounded-full animate-spin" />
                         <p className="text-[#252A32]/75 text-sm font-medium">Loading distinction holders...</p>
                     </div>
                 ) : error ? (
-                    <div className="bg-white border border-[#142B49]/15 border-t-4 border-t-[#C5A46D] py-16 px-6 text-center rounded-2xl shadow-sm">
-                        <UserIcon className="w-14 h-14 mx-auto text-[#142B49]/35" />
-                        <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49] mt-4">Something went wrong</h2>
+                    <div className="bg-white border border-[#2A3445]/15 border-t-4 border-t-[#C5A46D] py-16 px-6 text-center rounded-2xl shadow-sm">
+                        <UserIcon className="w-14 h-14 mx-auto text-[#2A3445]/35" />
+                        <h2 className="font-serif-editorial text-2xl font-bold text-[#2A3445] mt-4">Something went wrong</h2>
                         <p className="text-[#252A32]/75 mt-2">{error}</p>
                     </div>
                 ) : holders.length > 0 ? (
@@ -220,8 +222,8 @@ const DistinctionHoldersPage: React.FC = () => {
                     </div>
                 ) : (
                     <div className="bg-white border border-dashed border-[#C5A46D]/60 py-16 px-6 text-center rounded-2xl shadow-sm">
-                        <UserIcon className="w-14 h-14 mx-auto text-[#142B49]/35" />
-                        <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49] mt-4">Information Coming Soon</h2>
+                        <UserIcon className="w-14 h-14 mx-auto text-[#2A3445]/35" />
+                        <h2 className="font-serif-editorial text-2xl font-bold text-[#2A3445] mt-4">Information Coming Soon</h2>
                         <p className="text-[#252A32]/75 mt-2">
                             Details for the distinction holders of <span className="font-tabular font-semibold">{year}</span> are not yet available.
                         </p>

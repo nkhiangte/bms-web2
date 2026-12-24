@@ -108,7 +108,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                                 Institutional Profile
                             </p>
-                            <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#2A3445]">
                                 Introduction
                             </h2>
                             <div className="mt-4 h-[2px] w-14 bg-[#C5A46D]" />
@@ -122,17 +122,17 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
                             </div>
                         </div>
 
-                        <aside className="lg:col-span-5 bg-white border border-[#142B49]/10 rounded-xl p-6 sm:p-8 shadow-sm">
+                        <aside className="lg:col-span-5 bg-white border border-[#2A3445]/10 rounded-xl p-6 sm:p-8 shadow-sm">
                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                                 MBSE HSLC Board Examinations
                             </p>
-                            <h2 className="font-serif-editorial mt-2 text-2xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial mt-2 text-2xl font-bold text-[#2A3445]">
                                 Notable Achievements
                             </h2>
                             <p className="mt-3 text-sm leading-relaxed text-[#252A32]/80">
                                 Our students consistently excel in the MBSE HSLC Board Examinations, with several achieving top ranks in the state. We proudly celebrate the accomplishments of:
                             </p>
-                            <ul className="mt-5 divide-y divide-[#142B49]/10">
+                            <ul className="mt-5 divide-y divide-[#2A3445]/10">
                                 {NOTABLE_RANKS.map(item => (
                                     <li key={item.year} className="py-3.5 flex items-baseline gap-4">
                                         <span className="font-serif-editorial text-lg font-bold text-[#8C6D3B] font-tabular flex-shrink-0 w-12">
@@ -149,18 +149,18 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
                 </div>
             </section>
 
-            <section className="py-16 sm:py-20 bg-white border-y border-[#142B49]/10">
+            <section className="py-16 sm:py-20 bg-white border-y border-[#2A3445]/10">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                         <div className="lg:col-span-5 bg-[#F8F6F0] border border-[#C5A46D]/40 rounded-xl p-7 sm:p-9">
                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                                 Direction
                             </p>
-                            <h2 className="font-serif-editorial mt-2 text-3xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial mt-2 text-3xl font-bold text-[#2A3445]">
                                 Vision
                             </h2>
                             <div className="mt-4 h-[2px] w-12 bg-[#C5A46D]" />
-                            <div className="mt-5 font-serif-editorial text-xl leading-relaxed text-[#142B49]">
+                            <div className="mt-5 font-serif-editorial text-xl leading-relaxed text-[#2A3445]">
                                 <EditableContent
                                     id="about_vision"
                                     defaultContent="To form young people of character and competence who honor God, serve others, and excel in learning and life."
@@ -174,7 +174,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                                 Purpose
                             </p>
-                            <h2 className="font-serif-editorial mt-2 text-3xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial mt-2 text-3xl font-bold text-[#2A3445]">
                                 Mission
                             </h2>
                             <div className="mt-4 h-[2px] w-12 bg-[#C5A46D]" />
@@ -186,13 +186,13 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
                                     user={user}
                                 />
                             </div>
-                            <p className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-[#142B49]">
+                            <p className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-[#2A3445]">
                                 We commit to:
                             </p>
                             <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
                                 {MISSION_COMMITMENTS.map(item => (
-                                    <li key={item.title} className="border-t border-[#142B49]/10 pt-3">
-                                        <p className="text-sm font-semibold text-[#142B49]">{item.title}</p>
+                                    <li key={item.title} className="border-t border-[#2A3445]/10 pt-3">
+                                        <p className="text-sm font-semibold text-[#2A3445]">{item.title}</p>
                                         <p className="mt-1 text-sm text-[#252A32]/80 leading-relaxed">
                                             {item.description}
                                         </p>
@@ -204,7 +204,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
                 </div>
             </section>
 
-            <section className="py-16 sm:py-20 bg-[#142B49] text-white">
+            <section className="py-16 sm:py-20 bg-[#2A3445] text-white">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
                     <div className="text-center mb-8">
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C5A46D]">
@@ -241,7 +241,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                                 Official Resources
                             </p>
-                            <h2 className="font-serif-editorial mt-2 text-3xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial mt-2 text-3xl font-bold text-[#2A3445]">
                                 Documents &amp; Downloads
                             </h2>
                             <div className="mt-4 h-[2px] w-14 bg-[#C5A46D]" />
@@ -249,7 +249,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
 
                         {docsLoading ? (
                             <div className="flex justify-center py-10">
-                                <div className="w-7 h-7 border-2 border-[#142B49] border-t-[#C5A46D] rounded-full animate-spin" />
+                                <div className="w-7 h-7 border-2 border-[#2A3445] border-t-[#C5A46D] rounded-full animate-spin" />
                             </div>
                         ) : (
                             <div className="space-y-8">
@@ -267,13 +267,13 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
                                                     href={doc.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="group flex items-center gap-4 p-5 bg-white border border-[#142B49]/12 rounded-xl hover:border-[#C5A46D] hover:shadow-md transition-all"
+                                                    className="group flex items-center gap-4 p-5 bg-white border border-[#2A3445]/12 rounded-xl hover:border-[#C5A46D] hover:shadow-md transition-all"
                                                 >
-                                                    <div className="w-12 h-12 rounded-lg bg-[#142B49] text-[#D3B683] flex items-center justify-center flex-shrink-0">
+                                                    <div className="w-12 h-12 rounded-lg bg-[#2A3445] text-[#D3B683] flex items-center justify-center flex-shrink-0">
                                                         <FileText className="w-5 h-5" aria-hidden="true" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
-                                                        <p className="font-semibold text-[#142B49] truncate group-hover:text-[#8C6D3B] transition-colors">
+                                                        <p className="font-semibold text-[#2A3445] truncate group-hover:text-[#8C6D3B] transition-colors">
                                                             {doc.title}
                                                         </p>
                                                         {doc.description && (
@@ -283,7 +283,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ user }) => {
                                                         )}
                                                     </div>
                                                     <Download
-                                                        className="w-5 h-5 text-[#142B49]/50 group-hover:text-[#8C6D3B] flex-shrink-0 transition-colors"
+                                                        className="w-5 h-5 text-[#2A3445]/50 group-hover:text-[#8C6D3B] flex-shrink-0 transition-colors"
                                                         aria-hidden="true"
                                                     />
                                                 </a>

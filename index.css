@@ -10,9 +10,9 @@ html {
 :root {
   /* Core Palette: Dark Blue, White, Gold ONLY */
   --navy-950:      #07162B;
-  --navy-900:      #0B1F3A;
-  --navy-800:      #132D52;
-  --navy-700:      #1C3D6E;
+  --navy-900:      #2A3445;
+  --navy-800:      #2A3445;
+  --navy-700:      #2A3445;
 
   --white:         #FFFFFF;
   --surface-tint:  #F4F7FB;
@@ -25,7 +25,7 @@ html {
 
   /* Mapped Surface Tokens for Public Sections */
   --bg-void:       #07162B;
-  --bg-base:       #0B1F3A;
+  --bg-base:       #2A3445;
   --bg-surface:    #10294C;
   --bg-elevated:   #16345E;
   --bg-card:       #122C50;
@@ -34,7 +34,7 @@ html {
   --text-primary:  #FFFFFF;
   --text-secondary:rgba(255, 255, 255, 0.86);
   --text-muted:    rgba(255, 255, 255, 0.65);
-  --text-inverse:  #0B1F3A;
+  --text-inverse:  #2A3445;
 
   /* Borders */
   --border-subtle: rgba(201, 168, 76, 0.20);
@@ -42,30 +42,30 @@ html {
   --border-strong: rgba(201, 168, 76, 0.72);
 
   /* Semantic tokens (preserved for Portal compatibility) */
-  --primary:       #0B1F3A;
+  --primary:       #2A3445;
   --primary-dark:  #07162B;
   --primary-light: #FBF6E8;
   --secondary:     #C9A84C;
   --success:       #22C55E;
   --danger:        #EF4444;
   --warning:       #F97316;
-  --info:          #1C3D6E;
+  --info:          #2A3445;
   --light:         #F4F7FB;
-  --dark:          #0B1F3A;
+  --dark:          #2A3445;
   --body-bg:       #FFFFFF;
   --body-bg-light: #F4F7FB;
   --card-bg:       #FFFFFF;
-  --text-main:     #0B1F3A;
+  --text-main:     #2A3445;
   --text-muted-css:rgba(11, 31, 58, 0.65);
   --border-color:  rgba(11, 31, 58, 0.16);
 
-  /* Editorial Serif + Clean Sans-Serif Typography */
-  --font-display:  'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-body:     'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-serif:    'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
-  --bms-navy:      #142B49;
-  --bms-navy-dark: #0E2038;
-  --bms-navy-light:#1C3B63;
+  /* Typography: Arial and Tahoma only - No Times New Roman */
+  --font-display:  Tahoma, Geneva, sans-serif;
+  --font-body:     Arial, Helvetica, sans-serif;
+  --font-serif:    Tahoma, Geneva, sans-serif;
+  --bms-navy:      #2A3445;
+  --bms-navy-dark: #2A3445;
+  --bms-navy-light:#2A3445;
   --bms-ivory:     #F8F6F0;
   --bms-gold:      #C5A46D;
   --bms-gold-light:#D3B683;
@@ -77,23 +77,23 @@ html {
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  font-family:      var(--font-body);
+  font-family:      Arial, Helvetica, sans-serif;
   background-color: #FFFFFF;
   color:            var(--bms-charcoal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ensure public site & login maintain clean sans-serif body typography while allowing explicit editorial serif headings */
+/* Ensure public site & login maintain Arial body typography while allowing Tahoma editorial headings */
 .bms-public-site,
 .bms-public-site *:not(.font-serif-editorial),
 .bms-login-page,
 .bms-login-page * {
-  font-family: var(--font-body);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .font-serif-editorial {
-  font-family: var(--font-serif) !important;
+  font-family: Tahoma, Geneva, sans-serif !important;
 }
 
 .font-tabular {
@@ -219,7 +219,7 @@ body {
 
 .btn-primary {
   background-color: var(--gold);
-  color: #0B1F3A;
+  color: #2A3445;
   border-color: var(--gold);
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -257,7 +257,7 @@ input[type=text], input[type=email], input[type=password],
 input[type=tel], input[type=number], input[type=date],
 select, textarea {
   background-color: #FFFFFF;
-  color: #0B1F3A;
+  color: #2A3445;
   border: 1px solid rgba(11, 31, 58, 0.22);
   border-radius: 0.5rem;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -270,7 +270,7 @@ input:focus, select:focus, textarea:focus {
 }
 select option {
   background-color: #FFFFFF;
-  color: #0B1F3A;
+  color: #2A3445;
 }
 
 /* ─── Hide number spinners ─── */
@@ -294,7 +294,7 @@ input[type=number] { -moz-appearance: textfield; }
 .dropdown .dropdown-content {
   display: none;
   position: absolute;
-  background-color: #0B1F3A !important;
+  background-color: #2A3445 !important;
   border: 1px solid rgba(201, 168, 76, 0.45);
   min-width: 225px;
   box-shadow: 0 16px 36px rgba(7, 22, 43, 0.38);
@@ -318,7 +318,7 @@ input[type=number] { -moz-appearance: textfield; }
 }
 .dropdown-content a:hover,
 .dropdown-content a:hover span {
-  background-color: #132D52 !important;
+  background-color: #2A3445 !important;
   color: #DFC06B !important;
 }
 
@@ -454,7 +454,7 @@ input[type=number] { -moz-appearance: textfield; }
   flex-direction: column;
 }
 .quill-editor-container .ql-editor {
-  color: #0B1F3A;
+  color: #2A3445;
   font-size: 1rem;
   min-height: 200px;
   max-height: 350px;
@@ -465,13 +465,13 @@ input[type=number] { -moz-appearance: textfield; }
   font-style: normal;
 }
 .quill-editor-container .ql-snow .ql-stroke {
-  stroke: #0B1F3A;
+  stroke: #2A3445;
 }
 .quill-editor-container .ql-snow .ql-fill {
-  fill: #0B1F3A;
+  fill: #2A3445;
 }
 .quill-editor-container .ql-snow .ql-picker {
-  color: #0B1F3A;
+  color: #2A3445;
 }
 .quill-editor-container .ql-snow.ql-toolbar button:hover .ql-stroke,
 .quill-editor-container .ql-snow.ql-toolbar button.ql-active .ql-stroke {
@@ -488,7 +488,7 @@ input[type=number] { -moz-appearance: textfield; }
 
 .admission-banner {
   background-color: var(--gold);
-  color: #0B1F3A;
+  color: #2A3445;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
@@ -500,13 +500,13 @@ input[type=number] { -moz-appearance: textfield; }
 .bg-slate-50 input:not([type="checkbox"]):not([type="radio"]),
 .bg-slate-50 select,
 .bg-slate-50 textarea {
-  color: #0B1F3A !important;
+  color: #2A3445 !important;
   background-color: #FFFFFF;
 }
 
 .bg-white select option,
 .bg-slate-50 select option {
-  color: #0B1F3A !important;
+  color: #2A3445 !important;
   background-color: #FFFFFF !important;
 }
 

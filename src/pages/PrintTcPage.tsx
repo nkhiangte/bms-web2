@@ -115,7 +115,7 @@ const PrintTcPage: React.FC<PrintTcPageProps> = ({ tcRecords, students = [] }) =
             </button>
         </div>
 
-        <div id="printable-tc" className="bg-white A4-size p-8 shadow-lg print:shadow-none font-serif text-sm">
+        <div id="printable-tc" className="bg-white A4-size p-8 shadow-lg print:shadow-none font-sans text-sm">
                  <style>{`
                     @page { size: A4 portrait; margin: 1cm; }
                     @media print {

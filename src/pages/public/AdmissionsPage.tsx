@@ -62,11 +62,11 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
 <meta charset="UTF-8" />
 <title>Bethel Mission School, Champhai - Admission Prospectus</title>
 <style>
-  body { font-family: Arial, sans-serif; color: #0B1F3A; max-width: 780px; margin: 32px auto; padding: 24px; line-height: 1.6; }
-  .header { background: #0B1F3A; color: #FFFFFF; padding: 24px; border-bottom: 4px solid #C9A84C; text-align: center; }
+  body { font-family: Arial, sans-serif; color: #2A3445; max-width: 780px; margin: 32px auto; padding: 24px; line-height: 1.6; }
+  .header { background: #2A3445; color: #FFFFFF; padding: 24px; border-bottom: 4px solid #C9A84C; text-align: center; }
   .header h1 { margin: 0; font-size: 24px; }
   .motto { color: #DFC06B; font-style: italic; margin: 6px 0 0; }
-  h2 { color: #0B1F3A; border-bottom: 2px solid #C9A84C; padding-bottom: 4px; margin-top: 24px; font-size: 18px; }
+  h2 { color: #2A3445; border-bottom: 2px solid #C9A84C; padding-bottom: 4px; margin-top: 24px; font-size: 18px; }
   ul { padding-left: 20px; }
   .box { background: #F4F7FB; border: 1px solid #C9A84C; padding: 14px; border-radius: 6px; margin-top: 12px; }
 </style>
@@ -186,7 +186,7 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                 <button
                     type="button"
                     onClick={handleDownloadProspectus}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-semibold rounded-lg transition-colors text-sm sm:text-base cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445] font-semibold rounded-lg transition-colors text-sm sm:text-base cursor-pointer"
                 >
                     <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                     <span>Download Prospectus</span>
@@ -194,23 +194,23 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
             }
         >
             {/* Asymmetric Inquiry + Document Checklist */}
-            <section className="py-14 sm:py-20 bg-white border-b border-[#142B49]/10">
+            <section className="py-14 sm:py-20 bg-white border-b border-[#2A3445]/10">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                         <div className="lg:col-span-7">
                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                                 Checklist for Parents
                             </p>
-                            <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#2A3445]">
                                 Documents Required
                             </h2>
                             <div className="mt-4 h-[2px] w-14 bg-[#C5A46D]" />
-                            <ul className="mt-8 divide-y divide-[#142B49]/10">
+                            <ul className="mt-8 divide-y divide-[#2A3445]/10">
                                 {documentsRequired.map(doc => (
                                     <li key={doc.title} className="py-5 first:pt-0 flex items-start gap-4">
                                         <CheckCircle2 className="w-5 h-5 text-[#8C6D3B] flex-shrink-0 mt-1" aria-hidden="true" />
                                         <div>
-                                            <h3 className="font-serif-editorial text-lg font-bold text-[#142B49]">
+                                            <h3 className="font-serif-editorial text-lg font-bold text-[#2A3445]">
                                                 {doc.title}
                                             </h3>
                                             <p className="text-sm text-[#252A32]/80 mt-1 leading-relaxed">
@@ -226,7 +226,7 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                                 Quick Admission Inquiry
                             </p>
-                            <h2 className="font-serif-editorial mt-1.5 text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial mt-1.5 text-2xl sm:text-3xl font-bold text-[#2A3445]">
                                 Apply via WhatsApp
                             </h2>
                             <p className="text-sm text-[#252A32]/80 mt-2 leading-relaxed">
@@ -235,7 +235,7 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
 
                             <form onSubmit={handleWhatsAppSubmit} className="mt-6 space-y-4">
                                 <div>
-                                    <label htmlFor="adm-student-name" className="block text-xs font-bold uppercase tracking-[0.14em] text-[#142B49] mb-1.5">
+                                    <label htmlFor="adm-student-name" className="block text-xs font-bold uppercase tracking-[0.14em] text-[#2A3445] mb-1.5">
                                         Student Name
                                     </label>
                                     <input
@@ -245,12 +245,12 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                                         onChange={e => setStudentName(e.target.value)}
                                         placeholder="Enter student full name"
                                         required
-                                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-white border border-[#142B49]/20 text-[#252A32] text-sm focus:outline-none focus:border-[#142B49]"
+                                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-white border border-[#2A3445]/20 text-[#252A32] text-sm focus:outline-none focus:border-[#2A3445]"
                                     />
                                 </div>
 
                                 <div>
-                                    <label htmlFor="adm-class" className="block text-xs font-bold uppercase tracking-[0.14em] text-[#142B49] mb-1.5">
+                                    <label htmlFor="adm-class" className="block text-xs font-bold uppercase tracking-[0.14em] text-[#2A3445] mb-1.5">
                                         Class Applying For
                                     </label>
                                     <select
@@ -258,7 +258,7 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                                         value={applyingClass}
                                         onChange={e => setApplyingClass(e.target.value)}
                                         required
-                                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-white border border-[#142B49]/20 text-[#252A32] text-sm focus:outline-none focus:border-[#142B49]"
+                                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-white border border-[#2A3445]/20 text-[#252A32] text-sm focus:outline-none focus:border-[#2A3445]"
                                     >
                                         <option value="">Select Class (Nursery &ndash; Class X)</option>
                                         {GRADES_LIST.map(grade => (
@@ -270,7 +270,7 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                                 </div>
 
                                 <div>
-                                    <label htmlFor="adm-parent-phone" className="block text-xs font-bold uppercase tracking-[0.14em] text-[#142B49] mb-1.5">
+                                    <label htmlFor="adm-parent-phone" className="block text-xs font-bold uppercase tracking-[0.14em] text-[#2A3445] mb-1.5">
                                         Parent Phone Number
                                     </label>
                                     <input
@@ -280,7 +280,7 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                                         onChange={e => setParentPhone(e.target.value)}
                                         placeholder="e.g. 9862148342"
                                         required
-                                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-white border border-[#142B49]/20 text-[#252A32] text-sm font-tabular focus:outline-none focus:border-[#142B49]"
+                                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-white border border-[#2A3445]/20 text-[#252A32] text-sm font-tabular focus:outline-none focus:border-[#2A3445]"
                                     />
                                 </div>
 
@@ -292,7 +292,7 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
 
                                 <button
                                     type="submit"
-                                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-[#142B49] hover:bg-[#1C3B63] text-white font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+                                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-[#2A3445] hover:bg-[#2A3445] text-white font-semibold text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     <WhatsappIcon className="w-5 h-5 flex-shrink-0 text-[#C5A46D]" />
                                     <span>Apply on WhatsApp</span>
@@ -310,14 +310,14 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                             Transparent Fees
                         </p>
-                        <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#142B49]">
+                        <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#2A3445]">
                             Fee Structure Table
                         </h2>
                         <div className="mt-4 h-[2px] w-14 bg-[#C5A46D] mx-auto" />
                     </div>
 
-                    <div className="bg-white rounded-2xl border border-[#142B49]/12 overflow-hidden shadow-sm mb-8">
-                        <div className="bg-[#142B49] text-white px-6 py-4 flex items-center gap-2.5">
+                    <div className="bg-white rounded-2xl border border-[#2A3445]/12 overflow-hidden shadow-sm mb-8">
+                        <div className="bg-[#2A3445] text-white px-6 py-4 flex items-center gap-2.5">
                             <GraduationCap className="w-5 h-5 text-[#C5A46D]" aria-hidden="true" />
                             <h3 className="font-serif-editorial text-xl font-bold text-white">
                                 Monthly Tuition &amp; Term Examination Fees
@@ -325,15 +325,15 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                         </div>
                         <div className="overflow-x-auto">
                             <table className="min-w-full bg-white text-sm">
-                                <thead className="bg-[#F8F6F0] border-b border-[#142B49]/12">
+                                <thead className="bg-[#F8F6F0] border-b border-[#2A3445]/12">
                                     <tr>
-                                        <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#142B49]/75">Section</th>
-                                        <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#142B49]/75">Classes</th>
-                                        <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wide text-[#142B49]/75 whitespace-nowrap">Tuition Fee (Monthly)</th>
-                                        <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wide text-[#142B49]/75 whitespace-nowrap">Exam Fee (Per Term)</th>
+                                        <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#2A3445]/75">Section</th>
+                                        <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#2A3445]/75">Classes</th>
+                                        <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wide text-[#2A3445]/75 whitespace-nowrap">Tuition Fee (Monthly)</th>
+                                        <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wide text-[#2A3445]/75 whitespace-nowrap">Exam Fee (Per Term)</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#142B49]/10">
+                                <tbody className="divide-y divide-[#2A3445]/10">
                                     {tuitionGroups.map(group => {
                                         const monthly = group.heads
                                             .filter(h => h.type === 'monthly')
@@ -343,9 +343,9 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                                             .reduce((s, h) => s + h.amount, 0);
                                         return (
                                             <tr key={group.label} className="hover:bg-[#F8F6F0]/60 transition-colors">
-                                                <td className="px-5 py-4 font-semibold text-[#142B49]">{group.label}</td>
+                                                <td className="px-5 py-4 font-semibold text-[#2A3445]">{group.label}</td>
                                                 <td className="px-5 py-4 text-[#252A32]/80">{group.grades.join(', ')}</td>
-                                                <td className="px-5 py-4 text-right font-bold text-[#142B49] font-tabular">
+                                                <td className="px-5 py-4 text-right font-bold text-[#2A3445] font-tabular">
                                                     &#8377;{monthly.toLocaleString('en-IN')}
                                                 </td>
                                                 <td className="px-5 py-4 text-right font-bold text-[#8C6D3B] font-tabular">
@@ -359,8 +359,8 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-2xl border border-[#142B49]/12 overflow-hidden shadow-sm">
-                        <div className="bg-[#142B49] text-white px-6 py-4 flex items-center gap-2.5">
+                    <div className="bg-white rounded-2xl border border-[#2A3445]/12 overflow-hidden shadow-sm">
+                        <div className="bg-[#2A3445] text-white px-6 py-4 flex items-center gap-2.5">
                             <FileText className="w-5 h-5 text-[#C5A46D]" aria-hidden="true" />
                             <h3 className="font-serif-editorial text-xl font-bold text-white">
                                 Session Admission Charges
@@ -368,27 +368,27 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                         </div>
                         <div className="overflow-x-auto">
                             <table className="min-w-full bg-white text-sm">
-                                <thead className="bg-[#F8F6F0] border-b border-[#142B49]/12">
+                                <thead className="bg-[#F8F6F0] border-b border-[#2A3445]/12">
                                     <tr>
-                                        <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#142B49]/75">Fee Component</th>
-                                        <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#142B49]/75">Frequency</th>
-                                        <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wide text-[#142B49]/75 whitespace-nowrap">New Admission</th>
-                                        <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wide text-[#142B49]/75 whitespace-nowrap">Existing Student</th>
+                                        <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#2A3445]/75">Fee Component</th>
+                                        <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide text-[#2A3445]/75">Frequency</th>
+                                        <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wide text-[#2A3445]/75 whitespace-nowrap">New Admission</th>
+                                        <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wide text-[#2A3445]/75 whitespace-nowrap">Existing Student</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#142B49]/10">
+                                <tbody className="divide-y divide-[#2A3445]/10">
                                     {newOneTime.map(head => {
                                         const matchExisting = existingOneTime.find(
                                             e => e.id === head.id || e.name.toLowerCase() === head.name.toLowerCase()
                                         );
                                         return (
                                             <tr key={`ot-${head.id}`} className="hover:bg-[#F8F6F0]/60 transition-colors">
-                                                <td className="px-5 py-3.5 font-medium text-[#142B49]">{head.name}</td>
+                                                <td className="px-5 py-3.5 font-medium text-[#2A3445]">{head.name}</td>
                                                 <td className="px-5 py-3.5 text-[#252A32]/70 text-xs font-semibold">One-Time</td>
-                                                <td className="px-5 py-3.5 text-right font-semibold text-[#142B49] font-tabular">
+                                                <td className="px-5 py-3.5 text-right font-semibold text-[#2A3445] font-tabular">
                                                     &#8377;{head.amount.toLocaleString('en-IN')}
                                                 </td>
-                                                <td className="px-5 py-3.5 text-right font-semibold text-[#142B49] font-tabular">
+                                                <td className="px-5 py-3.5 text-right font-semibold text-[#2A3445] font-tabular">
                                                     &#8377;{(matchExisting?.amount ?? 0).toLocaleString('en-IN')}
                                                 </td>
                                             </tr>
@@ -400,12 +400,12 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                                         );
                                         return (
                                             <tr key={`an-${head.id}`} className="hover:bg-[#F8F6F0]/60 transition-colors">
-                                                <td className="px-5 py-3.5 font-medium text-[#142B49]">{head.name}</td>
+                                                <td className="px-5 py-3.5 font-medium text-[#2A3445]">{head.name}</td>
                                                 <td className="px-5 py-3.5 text-[#252A32]/70 text-xs font-semibold">Annual</td>
-                                                <td className="px-5 py-3.5 text-right font-semibold text-[#142B49] font-tabular">
+                                                <td className="px-5 py-3.5 text-right font-semibold text-[#2A3445] font-tabular">
                                                     &#8377;{head.amount.toLocaleString('en-IN')}
                                                 </td>
-                                                <td className="px-5 py-3.5 text-right font-semibold text-[#142B49] font-tabular">
+                                                <td className="px-5 py-3.5 text-right font-semibold text-[#2A3445] font-tabular">
                                                     &#8377;{(matchExisting?.amount ?? 0).toLocaleString('en-IN')}
                                                 </td>
                                             </tr>
@@ -414,10 +414,10 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                                 </tbody>
                                 <tfoot className="bg-[#F8F6F0] border-t-2 border-[#C5A46D]">
                                     <tr>
-                                        <td colSpan={2} className="px-5 py-4 font-bold text-[#142B49]">
+                                        <td colSpan={2} className="px-5 py-4 font-bold text-[#2A3445]">
                                             Total Admission Cost (Excluding Textbooks &amp; Uniform)
                                         </td>
-                                        <td className="px-5 py-4 text-right font-bold text-[#142B49] text-base font-tabular">
+                                        <td className="px-5 py-4 text-right font-bold text-[#2A3445] text-base font-tabular">
                                             &#8377;{newAdmissionTotal.toLocaleString('en-IN')}
                                         </td>
                                         <td className="px-5 py-4 text-right font-bold text-[#8C6D3B] text-base font-tabular">
@@ -430,7 +430,7 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                     </div>
 
                     {/* Prospectus & Office Help Callout */}
-                    <div className="mt-12 bg-[#142B49] text-white rounded-2xl border border-[#C5A46D]/45 p-7 sm:p-9 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div className="mt-12 bg-[#2A3445] text-white rounded-2xl border border-[#C5A46D]/45 p-7 sm:p-9 flex flex-col sm:flex-row items-center justify-between gap-6">
                         <div className="text-center sm:text-left">
                             <h3 className="font-serif-editorial text-2xl font-bold text-white">
                                 Need the School Prospectus or Help?
@@ -443,14 +443,14 @@ const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                             <button
                                 type="button"
                                 onClick={handleDownloadProspectus}
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-semibold text-sm rounded-lg transition-colors cursor-pointer"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445] font-semibold text-sm rounded-lg transition-colors cursor-pointer"
                             >
                                 <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                                 <span>Download Prospectus</span>
                             </button>
                             <a
                                 href="tel:+919862148342"
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 bg-white hover:bg-[#F8F6F0] text-[#142B49] font-semibold text-sm rounded-lg transition-colors font-tabular"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 bg-white hover:bg-[#F8F6F0] text-[#2A3445] font-semibold text-sm rounded-lg transition-colors font-tabular"
                             >
                                 <Phone className="w-4 h-4 flex-shrink-0 text-[#8C6D3B]" aria-hidden="true" />
                                 <span>+91 9862148342</span>

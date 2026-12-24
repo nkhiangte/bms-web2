@@ -79,7 +79,7 @@ const AdmissionAnnouncementPopup: React.FC<AdmissionAnnouncementPopupProps> = ({
 
     const modalContent = (
         <div
-            className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-[#142B49]/50 ${
+            className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-[#2A3445]/50 ${
                 prefersReducedMotion ? '' : 'transition-opacity duration-200'
             }`}
             role="dialog"
@@ -101,7 +101,7 @@ const AdmissionAnnouncementPopup: React.FC<AdmissionAnnouncementPopupProps> = ({
                     type="button"
                     onClick={handleDismiss}
                     aria-label="Close admission announcement"
-                    className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white hover:bg-[#142B49] text-[#142B49] hover:text-white border border-[#142B49]/15 flex items-center justify-center transition-colors shadow-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
+                    className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white hover:bg-[#2A3445] text-[#2A3445] hover:text-white border border-[#2A3445]/15 flex items-center justify-center transition-colors shadow-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
                 >
                     <X className="w-4 h-4" />
                 </button>
@@ -115,7 +115,7 @@ const AdmissionAnnouncementPopup: React.FC<AdmissionAnnouncementPopupProps> = ({
                             className="w-11 h-11 object-contain flex-shrink-0"
                         />
                         {!imgHidden && ADMISSION_ANNOUNCEMENT_CONFIG.imageUrl && (
-                            <div className="w-16 h-11 rounded-md overflow-hidden border border-[#142B49]/15 flex-shrink-0 bg-white">
+                            <div className="w-16 h-11 rounded-md overflow-hidden border border-[#2A3445]/15 flex-shrink-0 bg-white">
                                 <img
                                     src={ADMISSION_ANNOUNCEMENT_CONFIG.imageUrl}
                                     alt="Bethel Mission School, Champhai"
@@ -130,7 +130,7 @@ const AdmissionAnnouncementPopup: React.FC<AdmissionAnnouncementPopupProps> = ({
                                 {ADMISSION_ANNOUNCEMENT_CONFIG.eyebrow}
                             </p>
                             {sessionLabel && (
-                                <p className="text-xs font-semibold text-[#142B49]/75 font-tabular">
+                                <p className="text-xs font-semibold text-[#2A3445]/75 font-tabular">
                                     {sessionLabel}
                                 </p>
                             )}
@@ -140,7 +140,7 @@ const AdmissionAnnouncementPopup: React.FC<AdmissionAnnouncementPopupProps> = ({
                     {/* Core Content */}
                     <h2
                         id="admission-popup-heading"
-                        className="font-serif-editorial mt-4 text-xl sm:text-2xl font-bold text-[#142B49] leading-snug"
+                        className="font-serif-editorial mt-4 text-xl sm:text-2xl font-bold text-[#2A3445] leading-snug"
                     >
                         {ADMISSION_ANNOUNCEMENT_CONFIG.headline}
                     </h2>
@@ -149,7 +149,7 @@ const AdmissionAnnouncementPopup: React.FC<AdmissionAnnouncementPopupProps> = ({
                         {ADMISSION_ANNOUNCEMENT_CONFIG.description}
                     </p>
 
-                    <p className="mt-2.5 text-xs font-semibold text-[#142B49]/75 border-t border-[#142B49]/12 pt-2.5">
+                    <p className="mt-2.5 text-xs font-semibold text-[#2A3445]/75 border-t border-[#2A3445]/12 pt-2.5">
                         {ADMISSION_ANNOUNCEMENT_CONFIG.highlights}
                     </p>
 
@@ -158,7 +158,7 @@ const AdmissionAnnouncementPopup: React.FC<AdmissionAnnouncementPopupProps> = ({
                         <Link
                             to={ADMISSION_ANNOUNCEMENT_CONFIG.applyRoute}
                             onClick={handleDismiss}
-                            className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-md bg-[#142B49] hover:bg-[#1C3B63] text-white font-bold text-sm transition-colors whitespace-nowrap"
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-md bg-[#2A3445] hover:bg-[#2A3445] text-white font-bold text-sm transition-colors whitespace-nowrap"
                         >
                             <span>{ADMISSION_ANNOUNCEMENT_CONFIG.applyLabel}</span>
                             <ArrowRight className="w-4 h-4 text-[#C5A46D]" />
@@ -167,7 +167,7 @@ const AdmissionAnnouncementPopup: React.FC<AdmissionAnnouncementPopupProps> = ({
                         <Link
                             to={ADMISSION_ANNOUNCEMENT_CONFIG.learnMoreRoute}
                             onClick={handleDismiss}
-                            className="flex-1 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-white hover:bg-[#142B49]/5 text-[#142B49] font-bold text-sm border border-[#142B49]/25 transition-colors whitespace-nowrap"
+                            className="flex-1 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-white hover:bg-[#2A3445]/5 text-[#2A3445] font-bold text-sm border border-[#2A3445]/25 transition-colors whitespace-nowrap"
                         >
                             {ADMISSION_ANNOUNCEMENT_CONFIG.learnMoreLabel}
                         </Link>

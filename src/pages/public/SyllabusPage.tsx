@@ -80,14 +80,14 @@ const SyllabusPage: React.FC<SyllabusPageProps> = ({ syllabus, gradeDefinitions 
                         <button
                             type="button"
                             onClick={() => window.history.back()}
-                            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#142B49] hover:text-[#8C6D3B] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#2A3445] hover:text-[#8C6D3B] transition-colors cursor-pointer"
                         >
                             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                             <span>Back</span>
                         </button>
                         <Link
                             to="/"
-                            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[#252A32]/75 hover:text-[#142B49] transition-colors"
+                            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[#252A32]/75 hover:text-[#2A3445] transition-colors"
                         >
                             <Home className="w-4 h-4" aria-hidden="true" />
                             <span>Home</span>
@@ -104,9 +104,9 @@ const SyllabusPage: React.FC<SyllabusPageProps> = ({ syllabus, gradeDefinitions 
                             return (
                                 <article
                                     key={subject}
-                                    className="bg-white border border-[#142B49]/12 p-6 sm:p-7 rounded-2xl shadow-sm"
+                                    className="bg-white border border-[#2A3445]/12 p-6 sm:p-7 rounded-2xl shadow-sm"
                                 >
-                                    <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49] flex items-center gap-3">
+                                    <h2 className="font-serif-editorial text-2xl font-bold text-[#2A3445] flex items-center gap-3">
                                         <BookOpen className="w-5 h-5 text-[#C5A46D] flex-shrink-0" aria-hidden="true" />
                                         <span>{subject}</span>
                                     </h2>
@@ -115,7 +115,7 @@ const SyllabusPage: React.FC<SyllabusPageProps> = ({ syllabus, gradeDefinitions 
                                             <span className="text-[#252A32]/70">Progress</span>
                                             <span className="font-tabular text-[#8C6D3B]">{progress}% Complete</span>
                                         </div>
-                                        <div className="w-full bg-[#F8F6F0] rounded-full h-2.5 border border-[#142B49]/10 overflow-hidden">
+                                        <div className="w-full bg-[#F8F6F0] rounded-full h-2.5 border border-[#2A3445]/10 overflow-hidden">
                                             <div
                                                 className="bg-[#C5A46D] h-2.5 rounded-full transition-all"
                                                 style={{ width: `${progress}%` }}
@@ -133,17 +133,17 @@ const SyllabusPage: React.FC<SyllabusPageProps> = ({ syllabus, gradeDefinitions 
                                                 const statusColor = isCompleted
                                                     ? 'text-[#8C6D3B]'
                                                     : isInProgress
-                                                    ? 'text-[#142B49]'
+                                                    ? 'text-[#2A3445]'
                                                     : 'text-[#252A32]/50';
                                                 const dotColor = isCompleted
                                                     ? 'bg-[#C5A46D]'
                                                     : isInProgress
-                                                    ? 'bg-[#142B49]'
-                                                    : 'bg-[#142B49]/20';
+                                                    ? 'bg-[#2A3445]'
+                                                    : 'bg-[#2A3445]/20';
                                                 return (
                                                     <div
                                                         key={index}
-                                                        className="flex items-center gap-3 px-3.5 py-2.5 bg-[#F8F6F0] border border-[#142B49]/8 rounded-lg"
+                                                        className="flex items-center gap-3 px-3.5 py-2.5 bg-[#F8F6F0] border border-[#2A3445]/8 rounded-lg"
                                                     >
                                                         <div className={`w-2 h-2 rounded-full flex-shrink-0 ${dotColor}`} />
                                                         <span className="flex-grow text-[#252A32] text-sm">{topic.name}</span>

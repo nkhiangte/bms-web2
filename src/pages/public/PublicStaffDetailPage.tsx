@@ -18,11 +18,11 @@ const normalize = (val?: string | null) => (val ?? '').toString().trim().toLower
 const DetailItem: React.FC<{ label: string; value?: string | number | null; children?: React.ReactNode }> = ({ label, value, children }) => {
     if (!value && !children) return null;
     return (
-        <div className="border-t border-[#142B49]/12 pt-4">
+        <div className="border-t border-[#2A3445]/12 pt-4">
             <dt className="text-xs font-bold uppercase tracking-[0.16em] text-[#8C6D3B]">
                 {label}
             </dt>
-            <dd className="mt-1.5 text-base font-semibold text-[#142B49]">
+            <dd className="mt-1.5 text-base font-semibold text-[#2A3445]">
                 {value || children}
             </dd>
         </div>
@@ -30,8 +30,8 @@ const DetailItem: React.FC<{ label: string; value?: string | number | null; chil
 };
 
 const DetailSection: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-    <section className="bg-white border border-[#142B49]/10 rounded-xl p-6 sm:p-8 shadow-sm">
-        <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49] mb-5">
+    <section className="bg-white border border-[#2A3445]/10 rounded-xl p-6 sm:p-8 shadow-sm">
+        <h2 className="font-serif-editorial text-2xl font-bold text-[#2A3445] mb-5">
             {title}
         </h2>
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
@@ -100,7 +100,7 @@ const PublicStaffDetailPage: React.FC<PublicStaffDetailPageProps> = ({ staff, gr
                     <button
                         type="button"
                         onClick={() => navigate('/faculty')}
-                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#142B49] text-white text-sm font-semibold rounded-lg hover:bg-[#1C3B63] transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#2A3445] text-white text-sm font-semibold rounded-lg hover:bg-[#2A3445] transition-colors cursor-pointer"
                     >
                         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                         <span>Return to Faculty</span>
@@ -121,7 +121,7 @@ const PublicStaffDetailPage: React.FC<PublicStaffDetailPageProps> = ({ staff, gr
 
     return (
         <div className="bg-[#F8F6F0] min-h-[70vh]">
-            <section className="bg-[#142B49] text-white border-b border-[#C5A46D]/40">
+            <section className="bg-[#2A3445] text-white border-b border-[#C5A46D]/40">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl py-10 sm:py-14">
                     <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
                         <button
@@ -142,7 +142,7 @@ const PublicStaffDetailPage: React.FC<PublicStaffDetailPageProps> = ({ staff, gr
                     </div>
 
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-end">
-                        <div className="w-40 h-44 sm:w-44 sm:h-48 rounded-xl border border-[#C5A46D]/60 overflow-hidden bg-[#0E2038] flex-shrink-0 shadow-lg">
+                        <div className="w-40 h-44 sm:w-44 sm:h-48 rounded-xl border border-[#C5A46D]/60 overflow-hidden bg-[#2A3445] flex-shrink-0 shadow-lg">
                             <PhotoWithFallback
                                 src={staffMember.photographUrl}
                                 alt={`${staffMember.firstName}'s photograph`}

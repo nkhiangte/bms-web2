@@ -14,14 +14,14 @@ const Lightbox: React.FC<{ src: string; alt: string; caption?: string; onClose: 
             role="dialog"
             aria-modal="true"
             aria-label={alt || 'Sports photo viewer'}
-            className="fixed inset-0 bg-[#0E2038]/95 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-[#2A3445]/95 z-50 flex items-center justify-center p-4"
             onClick={onClose}
         >
             <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close image viewer"
-                className="absolute top-4 right-5 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
+                className="absolute top-4 right-5 w-11 h-11 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
             >
                 &times;
             </button>
@@ -70,14 +70,14 @@ const SportsPage: React.FC = () => {
             >
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16 space-y-12 sm:space-y-14">
                     <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                        <article className="lg:col-span-7 bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] rounded-2xl p-7 sm:p-9 shadow-sm space-y-5 text-[#252A32]/85 leading-relaxed">
+                        <article className="lg:col-span-7 bg-white border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] rounded-2xl p-7 sm:p-9 shadow-sm space-y-5 text-[#252A32]/85 leading-relaxed">
                             <p>At our school, we believe that education is not complete without a strong focus on physical well-being. Since its inception, the school has actively encouraged students to participate in sports and games, recognizing their role in building discipline, teamwork, and a healthy lifestyle.</p>
                             <p>One of the most anticipated events of the year is the Annual Sports Week, where students compete with enthusiasm and sportsmanship. Students proudly represent their houses – Blue, Green, Yellow, and Red – in a spirit of friendly rivalry.</p>
                             <p>The school campus is equipped with a basketball court and a volleyball court, while a community football field lies just 300 meters away, ensuring easy access for training and matches.</p>
-                            <p className="pt-2 text-[#142B49] font-medium">Sports at our school are more than just competitions – they instill confidence, teach resilience, and nurture the spirit of unity and perseverance among our students.</p>
+                            <p className="pt-2 text-[#2A3445] font-medium">Sports at our school are more than just competitions – they instill confidence, teach resilience, and nurture the spirit of unity and perseverance among our students.</p>
                         </article>
 
-                        <aside className="lg:col-span-5 bg-[#142B49] text-white rounded-2xl p-7 sm:p-8 border border-[#C5A46D]/45 shadow-md">
+                        <aside className="lg:col-span-5 bg-[#2A3445] text-white rounded-2xl p-7 sm:p-8 border border-[#C5A46D]/45 shadow-md">
                             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#C5A46D] mb-2">
                                 <Trophy className="w-4 h-4" aria-hidden="true" />
                                 <span>Championship Record</span>
@@ -99,7 +99,7 @@ const SportsPage: React.FC = () => {
                     <section className="pt-6 border-t border-[#C5A46D]/40">
                         <div className="mb-8">
                             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-1.5">Photographic Record</p>
-                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">
                                 Achievements in Pictures
                             </h2>
                         </div>
@@ -110,7 +110,7 @@ const SportsPage: React.FC = () => {
                                         type="button"
                                         onClick={() => setSelectedImage(img)}
                                         aria-label={`View photo: ${img.alt}`}
-                                        className="w-full text-left cursor-pointer group block overflow-hidden rounded-xl shadow-sm hover:shadow-md border border-[#142B49]/15 bg-[#142B49] focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
+                                        className="w-full text-left cursor-pointer group block overflow-hidden rounded-xl shadow-sm hover:shadow-md border border-[#2A3445]/15 bg-[#2A3445] focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
                                     >
                                         <img
                                             src={img.src}

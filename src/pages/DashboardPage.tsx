@@ -362,7 +362,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({
                 {(isAdmin || user.role === 'user' || user.role === 'warden') && (
                     <Link
                         to="/portal/ai-assistant"
-                        className="flex items-center gap-1.5 px-3 py-1 bg-[#142B49] text-white text-xs font-semibold rounded-full shadow-sm hover:bg-[#1e3d66] transition"
+                        className="flex items-center gap-1.5 px-3 py-1 bg-[#2A3445] text-white text-xs font-semibold rounded-full shadow-sm hover:bg-[#1e3d66] transition"
                     >
                         <SparklesIcon className="w-4 h-4 text-amber-300" />
                         <span>AI Data Assistant</span>

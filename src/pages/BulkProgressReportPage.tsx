@@ -1295,7 +1295,7 @@ const BulkProgressReportPage: React.FC<ProgressReportPageProps> = ({
               key={student.id}
               className="bg-white p-8 my-8 shadow-lg print:shadow-none print:my-0 print:p-0 progress-report-page"
             >
-              <div className="font-serif print:text-xs report-inner">
+              <div className="font-sans print:text-xs report-inner">
                 <header className="text-center mb-2 print:mb-1 w-full">
                   <img
                     src={effectiveBannerUrl}

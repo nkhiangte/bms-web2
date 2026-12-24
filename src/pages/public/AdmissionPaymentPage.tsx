@@ -214,7 +214,7 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
     if (isLoadingDetails) {
         return (
             <div className="flex items-center justify-center min-h-[60vh] bg-[#F8F6F0]">
-                <Loader2 className="w-8 h-8 animate-spin text-[#142B49]" aria-label="Loading" />
+                <Loader2 className="w-8 h-8 animate-spin text-[#2A3445]" aria-label="Loading" />
             </div>
         );
     }
@@ -235,7 +235,7 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                 heroChildren={
                     <Link
                         to="/admissions/status"
-                        className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg bg-[#142B49] text-white font-semibold text-sm hover:bg-[#1C3B63] transition-colors"
+                        className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg bg-[#2A3445] text-white font-semibold text-sm hover:bg-[#2A3445] transition-colors"
                     >
                         Check Application Status
                     </Link>
@@ -281,12 +281,12 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
         >
             <section className="py-12 sm:py-16 bg-[#F8F6F0]">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-                    <div className="bg-white border border-[#142B49]/12 p-6 sm:p-10 rounded-2xl shadow-sm">
+                    <div className="bg-white border border-[#2A3445]/12 p-6 sm:p-10 rounded-2xl shadow-sm">
                         <div className="mb-7">
                             <button
                                 type="button"
                                 onClick={() => navigate(-1)}
-                                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#142B49] hover:text-[#8C6D3B] transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#2A3445] hover:text-[#8C6D3B] transition-colors cursor-pointer"
                             >
                                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                                 <span>Back</span>
@@ -296,7 +296,7 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                         {paymentSubmitted ? (
                             <div className="text-center py-8 sm:py-10">
                                 <CheckCircle2 className="w-14 h-14 text-[#8C6D3B] mx-auto mb-4" aria-hidden="true" />
-                                <h2 className="font-serif-editorial text-3xl font-bold text-[#142B49]">
+                                <h2 className="font-serif-editorial text-3xl font-bold text-[#2A3445]">
                                     Application Submitted!
                                 </h2>
                                 <p className="text-[#252A32]/80 mt-3 max-w-lg mx-auto text-sm sm:text-base leading-relaxed">
@@ -306,11 +306,11 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                     <p className="text-xs text-[#8C6D3B] font-bold uppercase tracking-[0.18em] mb-1.5">
                                         Reference ID
                                     </p>
-                                    <p className="font-tabular text-2xl font-bold text-[#142B49]">{admissionId}</p>
+                                    <p className="font-tabular text-2xl font-bold text-[#2A3445]">{admissionId}</p>
                                     <button
                                         type="button"
                                         onClick={() => navigator.clipboard.writeText(admissionId)}
-                                        className="mt-3 text-xs font-semibold text-[#8C6D3B] hover:text-[#142B49] underline cursor-pointer"
+                                        className="mt-3 text-xs font-semibold text-[#8C6D3B] hover:text-[#2A3445] underline cursor-pointer"
                                     >
                                         Copy to Clipboard
                                     </button>
@@ -318,13 +318,13 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                 <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3">
                                     <Link
                                         to="/"
-                                        className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-lg border border-[#142B49]/25 text-[#142B49] font-semibold text-sm hover:bg-[#142B49] hover:text-white transition-colors"
+                                        className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-lg border border-[#2A3445]/25 text-[#2A3445] font-semibold text-sm hover:bg-[#2A3445] hover:text-white transition-colors"
                                     >
                                         Go to Homepage
                                     </Link>
                                     <Link
                                         to="/admissions/status"
-                                        className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-semibold text-sm transition-colors"
+                                        className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445] font-semibold text-sm transition-colors"
                                     >
                                         Check Status
                                     </Link>
@@ -334,8 +334,8 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                             <>
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                                     <div className="lg:order-2 space-y-6">
-                                        <div className="p-6 bg-[#F8F6F0] border border-[#142B49]/10 rounded-xl space-y-3">
-                                            <h2 className="font-serif-editorial text-xl font-bold text-[#142B49]">
+                                        <div className="p-6 bg-[#F8F6F0] border border-[#2A3445]/10 rounded-xl space-y-3">
+                                            <h2 className="font-serif-editorial text-xl font-bold text-[#2A3445]">
                                                 Payment Instructions
                                             </h2>
                                             <ol className="list-decimal list-inside text-sm text-[#252A32]/85 space-y-2 leading-relaxed">
@@ -351,22 +351,22 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                                     <img
                                                         src={schoolConfig.paymentQRCodeUrl}
                                                         alt="School Payment QR Code"
-                                                        className="w-48 h-48 border border-[#142B49]/15 p-1.5 rounded-lg bg-white"
+                                                        className="w-48 h-48 border border-[#2A3445]/15 p-1.5 rounded-lg bg-white"
                                                     />
                                                 ) : (
                                                     <div className="w-48 h-48 bg-[#F8F6F0] border border-dashed border-[#C5A46D]/50 flex items-center justify-center text-[#252A32]/55 rounded-lg text-sm font-medium">
                                                         QR Not Set
                                                     </div>
                                                 )}
-                                                <p className="mt-4 text-sm font-semibold text-[#142B49]">
+                                                <p className="mt-4 text-sm font-semibold text-[#2A3445]">
                                                     UPI ID:{' '}
                                                     <span className="font-tabular text-[#8C6D3B] font-bold">
                                                         {schoolConfig.upiId}
                                                     </span>
                                                 </p>
                                             </div>
-                                            <div className="mt-6 pt-5 border-t border-[#142B49]/10">
-                                                <label htmlFor="payment-screenshot" className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#142B49] mb-2.5">
+                                            <div className="mt-6 pt-5 border-t border-[#2A3445]/10">
+                                                <label htmlFor="payment-screenshot" className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#2A3445] mb-2.5">
                                                     <Upload className="w-4 h-4 text-[#8C6D3B]" aria-hidden="true" />
                                                     <span>Upload Payment Screenshot*</span>
                                                 </label>
@@ -375,7 +375,7 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                                     type="file"
                                                     onChange={handleFileChange}
                                                     accept="image/*"
-                                                    className="block w-full text-sm text-[#252A32]/80 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:uppercase file:tracking-wide file:bg-[#142B49] file:text-white hover:file:bg-[#1C3B63] cursor-pointer"
+                                                    className="block w-full text-sm text-[#252A32]/80 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:uppercase file:tracking-wide file:bg-[#2A3445] file:text-white hover:file:bg-[#2A3445] cursor-pointer"
                                                     required
                                                 />
                                             </div>
@@ -383,7 +383,7 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                     </div>
 
                                     <div className="lg:order-1 space-y-3.5">
-                                        <h2 className="font-serif-editorial text-xl font-bold text-[#142B49] border-b border-[#142B49]/12 pb-3">
+                                        <h2 className="font-serif-editorial text-xl font-bold text-[#2A3445] border-b border-[#2A3445]/12 pb-3">
                                             Additional Items (Optional)
                                         </h2>
                                         {allItems.map(item => {
@@ -395,7 +395,7 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                                     className={`p-4 border rounded-xl flex flex-wrap items-center justify-between gap-3 ${
                                                         item.mandatory
                                                             ? 'bg-[#F8F6F0] border-[#C5A46D]/60'
-                                                            : 'bg-white border-[#142B49]/12 hover:border-[#C5A46D] transition-colors'
+                                                            : 'bg-white border-[#2A3445]/12 hover:border-[#C5A46D] transition-colors'
                                                     }`}
                                                 >
                                                     <div className="flex items-center gap-3.5">
@@ -404,11 +404,11 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                                                 type="checkbox"
                                                                 checked={!!selectedItems[item.name]}
                                                                 onChange={e => handleItemToggle(item.name, e.target.checked)}
-                                                                className="h-5 w-5 accent-[#142B49] rounded"
+                                                                className="h-5 w-5 accent-[#2A3445] rounded"
                                                             />
                                                         )}
                                                         <div>
-                                                            <p className="font-semibold text-[#142B49] text-sm sm:text-base">{item.name}</p>
+                                                            <p className="font-semibold text-[#2A3445] text-sm sm:text-base">{item.name}</p>
                                                             <p className="text-sm text-[#8C6D3B] font-semibold font-tabular">&#8377;{displayPrice}</p>
                                                         </div>
                                                     </div>
@@ -416,7 +416,7 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                                         <select
                                                             value={selectedItems[item.name]?.size}
                                                             onChange={e => handleSizeChange(item.name, e.target.value)}
-                                                            className="rounded-lg border border-[#142B49]/25 bg-[#F8F6F0] px-3 py-1.5 text-sm text-[#142B49] focus:outline-none focus:border-[#142B49]"
+                                                            className="rounded-lg border border-[#2A3445]/25 bg-[#F8F6F0] px-3 py-1.5 text-sm text-[#2A3445] focus:outline-none focus:border-[#2A3445]"
                                                         >
                                                             {item.sizes?.map(size => (
                                                                 <option key={size} value={size}>
@@ -431,7 +431,7 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                     </div>
                                 </div>
 
-                                <div className="mt-10 border-t border-[#142B49]/12 pt-8">
+                                <div className="mt-10 border-t border-[#2A3445]/12 pt-8">
                                     <div className="max-w-md ml-auto space-y-4">
                                         <div className="p-5 bg-[#F8F6F0] rounded-xl space-y-2.5 border border-[#C5A46D]/45">
                                             <div className="flex justify-between text-sm font-medium">
@@ -441,13 +441,13 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                                         <span className="ml-2 text-xs text-[#8C6D3B] font-semibold">(incl. boarding)</span>
                                                     )}
                                                 </span>
-                                                <span className="font-tabular font-semibold text-[#142B49]">&#8377;{baseFeeTotal}</span>
+                                                <span className="font-tabular font-semibold text-[#2A3445]">&#8377;{baseFeeTotal}</span>
                                             </div>
                                             <div className="flex justify-between text-sm font-medium">
                                                 <span className="text-[#252A32]/80">Additional Items</span>
-                                                <span className="font-tabular font-semibold text-[#142B49]">&#8377;{merchandiseTotal}</span>
+                                                <span className="font-tabular font-semibold text-[#2A3445]">&#8377;{merchandiseTotal}</span>
                                             </div>
-                                            <div className="flex justify-between items-baseline font-bold text-[#142B49] pt-3 border-t border-[#C5A46D]/50">
+                                            <div className="flex justify-between items-baseline font-bold text-[#2A3445] pt-3 border-t border-[#C5A46D]/50">
                                                 <span className="text-base">Grand Total</span>
                                                 <span className="font-serif-editorial font-tabular text-2xl text-[#8C6D3B]">
                                                     &#8377;{grandTotal}
@@ -458,7 +458,7 @@ const AdmissionPaymentPage: React.FC<AdmissionPaymentPageProps> = ({
                                             type="button"
                                             onClick={handleSubmitPayment}
                                             disabled={isUploading || !screenshotFile}
-                                            className="w-full min-h-[52px] rounded-xl bg-[#142B49] hover:bg-[#1C3B63] text-white font-semibold text-base flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+                                            className="w-full min-h-[52px] rounded-xl bg-[#2A3445] hover:bg-[#2A3445] text-white font-semibold text-base flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
                                         >
                                             {isUploading ? (
                                                 <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />

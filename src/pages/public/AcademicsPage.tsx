@@ -47,7 +47,7 @@ const TOP_RANKERS = [
 const ResultChart: React.FC<{ results: HSLCResultSummary[] }> = ({ results }) => {
     const reversedResults = [...results].reverse();
     return (
-        <div className="rounded-2xl p-6 sm:p-8 bg-[#0E2038] border border-[#C5A46D]/35">
+        <div className="rounded-2xl p-6 sm:p-8 bg-[#2A3445] border border-[#C5A46D]/35">
             <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-center mb-5 text-white">
                 HSLC Results Analysis (2008&ndash;{results[0]?.year || 'Present'})
             </h3>
@@ -56,7 +56,7 @@ const ResultChart: React.FC<{ results: HSLCResultSummary[] }> = ({ results }) =>
                     ['bg-[#C5A46D]', 'Distinction'],
                     ['bg-white', 'I Division'],
                     ['bg-[#D3B683]/70', 'II Division'],
-                    ['bg-[#1C3B63]', 'III Division'],
+                    ['bg-[#2A3445]', 'III Division'],
                     ['bg-[#8C6D3B]', 'Failed'],
                 ].map(([color, label]) => (
                     <div key={label} className="flex items-center gap-1.5">
@@ -69,7 +69,7 @@ const ResultChart: React.FC<{ results: HSLCResultSummary[] }> = ({ results }) =>
                 {reversedResults.map(result => {
                     const failed = result.appeared - result.passed;
                     const segments = [
-                        { h: (result.thirdDivision / result.appeared) * 100, color: 'bg-[#1C3B63]' },
+                        { h: (result.thirdDivision / result.appeared) * 100, color: 'bg-[#2A3445]' },
                         { h: (result.secondDivision / result.appeared) * 100, color: 'bg-[#D3B683]/70' },
                         { h: (result.firstDivision / result.appeared) * 100, color: 'bg-white' },
                         { h: (result.distinction / result.appeared) * 100, color: 'bg-[#C5A46D]' },
@@ -78,14 +78,14 @@ const ResultChart: React.FC<{ results: HSLCResultSummary[] }> = ({ results }) =>
                     return (
                         <div key={result.year} className="flex flex-col items-center flex-shrink-0 text-center w-12 text-white">
                             <div className="font-tabular font-bold mb-1 text-[#D3B683] text-[10px]">{result.passPercentage}</div>
-                            <div className="w-full h-48 rounded-t-lg relative group bg-[#142B49] border border-white/15">
+                            <div className="w-full h-48 rounded-t-lg relative group bg-[#2A3445] border border-white/15">
                                 {segments.map((seg, i) => {
                                     const b = offset;
                                     offset += seg.h;
                                     return seg.h > 0 ? <div key={i} style={{ height: `${seg.h}%`, bottom: `${b}%` }} className={`absolute w-full ${seg.color}`} /> : null;
                                 })}
                                 {failed > 0 && <div style={{ height: `${(failed / result.appeared) * 100}%`, bottom: `${offset}%` }} className="absolute w-full bg-[#8C6D3B]" />}
-                                <div className="absolute bottom-full mb-2 w-40 text-xs rounded-lg p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none -translate-x-1/2 left-1/2 z-10 shadow-2xl bg-[#0E2038] border border-[#C5A46D] text-white/90">
+                                <div className="absolute bottom-full mb-2 w-40 text-xs rounded-lg p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none -translate-x-1/2 left-1/2 z-10 shadow-2xl bg-[#2A3445] border border-[#C5A46D] text-white/90">
                                     <div className="font-bold mb-1 text-white font-tabular">{result.year}</div>
                                     <div className="font-tabular">Appeared: {result.appeared}</div>
                                     <div className="font-tabular">Passed: {result.passed}</div>
@@ -187,7 +187,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                     <button
                         type="button"
                         onClick={() => scrollToSection('curriculum')}
-                        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#1C3B63] hover:bg-[#1C3B63]/80 border border-[#C5A46D]/45 text-white text-sm font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#2A3445] hover:bg-[#2A3445]/80 border border-[#C5A46D]/45 text-white text-sm font-semibold transition-colors cursor-pointer"
                     >
                         <Layers className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
                         <span>Our Curriculum</span>
@@ -195,7 +195,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                     <button
                         type="button"
                         onClick={() => scrollToSection('syllabus')}
-                        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#1C3B63] hover:bg-[#1C3B63]/80 border border-[#C5A46D]/45 text-white text-sm font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#2A3445] hover:bg-[#2A3445]/80 border border-[#C5A46D]/45 text-white text-sm font-semibold transition-colors cursor-pointer"
                     >
                         <BookOpen className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
                         <span>Syllabus &amp; Textbooks</span>
@@ -203,7 +203,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                     <button
                         type="button"
                         onClick={() => scrollToSection('achievements')}
-                        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] text-sm font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445] text-sm font-semibold transition-colors cursor-pointer"
                     >
                         <Award className="w-4 h-4" aria-hidden="true" />
                         <span>Academic Achievements</span>
@@ -218,7 +218,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                             Subjects Offered
                         </p>
-                        <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#142B49]">
+                        <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#2A3445]">
                             Our Curriculum (Nursery &ndash; Class X)
                         </h2>
                         <div className="mt-4 h-[2px] w-14 bg-[#C5A46D] mx-auto" />
@@ -233,11 +233,11 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                             return (
                                 <div
                                     key={grade}
-                                    className="bg-[#F8F6F0] rounded-xl border border-[#142B49]/12 hover:border-[#C5A46D] p-6 flex flex-col justify-between transition-colors"
+                                    className="bg-[#F8F6F0] rounded-xl border border-[#2A3445]/12 hover:border-[#C5A46D] p-6 flex flex-col justify-between transition-colors"
                                 >
                                     <div>
-                                        <div className="flex items-baseline justify-between gap-2 pb-3 mb-4 border-b border-[#142B49]/10">
-                                            <h3 className="font-serif-editorial text-xl font-bold text-[#142B49]">{grade}</h3>
+                                        <div className="flex items-baseline justify-between gap-2 pb-3 mb-4 border-b border-[#2A3445]/10">
+                                            <h3 className="font-serif-editorial text-xl font-bold text-[#2A3445]">{grade}</h3>
                                             <span className="font-tabular text-xs font-semibold text-[#8C6D3B]">
                                                 {gradeDef?.subjects?.length || 0} subjects
                                             </span>
@@ -255,10 +255,10 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                                             <p className="text-xs text-[#252A32]/55 italic">Curriculum details coming soon.</p>
                                         )}
                                     </div>
-                                    <div className="mt-5 pt-3 border-t border-[#142B49]/10">
+                                    <div className="mt-5 pt-3 border-t border-[#2A3445]/10">
                                         <Link
                                             to={`/syllabus/${encodeURIComponent(grade)}`}
-                                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#142B49] hover:text-[#8C6D3B] transition-colors"
+                                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#2A3445] hover:text-[#8C6D3B] transition-colors"
                                         >
                                             <span>Open {grade} Syllabus</span>
                                             <ChevronRight className="w-3.5 h-3.5 text-[#C5A46D]" aria-hidden="true" />
@@ -272,13 +272,13 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
             </section>
 
             {/* ── SECTION 2: SYLLABUS PROGRESS & TEXTBOOKS ── */}
-            <section id="syllabus" className="py-16 sm:py-20 bg-[#F8F6F0] border-y border-[#142B49]/10 scroll-mt-20">
+            <section id="syllabus" className="py-16 sm:py-20 bg-[#F8F6F0] border-y border-[#2A3445]/10 scroll-mt-20">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
                     <div className="text-center mb-10">
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                             Live Course Tracker
                         </p>
-                        <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#142B49]">
+                        <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#2A3445]">
                             Syllabus &amp; Textbooks
                         </h2>
                         <div className="mt-4 h-[2px] w-14 bg-[#C5A46D] mx-auto" />
@@ -297,8 +297,8 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                                     onClick={() => setSelectedGrade(grade)}
                                     className={`px-3.5 py-2 min-h-[42px] rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                                         isSelected
-                                            ? 'bg-[#142B49] text-[#D3B683] border border-[#142B49]'
-                                            : 'bg-white text-[#142B49] border border-[#142B49]/15 hover:border-[#C5A46D]'
+                                            ? 'bg-[#2A3445] text-[#D3B683] border border-[#2A3445]'
+                                            : 'bg-white text-[#2A3445] border border-[#2A3445]/15 hover:border-[#C5A46D]'
                                     }`}
                                 >
                                     {grade}
@@ -307,10 +307,10 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                         })}
                     </div>
 
-                    <div className="bg-white rounded-2xl border border-[#142B49]/12 p-6 sm:p-8 shadow-sm">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-[#142B49]/10">
+                    <div className="bg-white rounded-2xl border border-[#2A3445]/12 p-6 sm:p-8 shadow-sm">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-[#2A3445]/10">
                             <div>
-                                <h3 className="font-serif-editorial text-2xl font-bold text-[#142B49]">
+                                <h3 className="font-serif-editorial text-2xl font-bold text-[#2A3445]">
                                     {selectedGrade} Syllabus Overview
                                 </h3>
                                 <p className="text-xs sm:text-sm text-[#252A32]/70 mt-1 font-tabular">
@@ -320,14 +320,14 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                             <div className="flex flex-wrap gap-2.5">
                                 <Link
                                     to={`/syllabus/${encodeURIComponent(selectedGrade)}`}
-                                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#142B49] hover:bg-[#1C3B63] text-white text-xs sm:text-sm font-semibold transition-colors"
+                                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#2A3445] hover:bg-[#2A3445] text-white text-xs sm:text-sm font-semibold transition-colors"
                                 >
                                     <FileText className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
                                     <span>Full {selectedGrade} Syllabus</span>
                                 </Link>
                                 <Link
                                     to="/textbooks"
-                                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg border border-[#142B49]/25 hover:border-[#142B49] text-[#142B49] text-xs sm:text-sm font-semibold transition-colors"
+                                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg border border-[#2A3445]/25 hover:border-[#2A3445] text-[#2A3445] text-xs sm:text-sm font-semibold transition-colors"
                                 >
                                     <BookOpen className="w-4 h-4 text-[#8C6D3B]" aria-hidden="true" />
                                     <span>Prescribed Textbooks</span>
@@ -338,14 +338,14 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                         {syllabusSummaryForGrade.length > 0 ? (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {syllabusSummaryForGrade.map(item => (
-                                    <div key={item.subject} className="p-5 rounded-xl bg-[#F8F6F0] border border-[#142B49]/10">
+                                    <div key={item.subject} className="p-5 rounded-xl bg-[#F8F6F0] border border-[#2A3445]/10">
                                         <div className="flex items-center justify-between gap-2 mb-2.5">
-                                            <h4 className="font-semibold text-[#142B49] text-sm sm:text-base">{item.subject}</h4>
+                                            <h4 className="font-semibold text-[#2A3445] text-sm sm:text-base">{item.subject}</h4>
                                             <span className="font-tabular text-xs font-bold text-[#8C6D3B]">
                                                 {item.progress}%
                                             </span>
                                         </div>
-                                        <div className="w-full bg-white rounded-full h-2 border border-[#142B49]/12 overflow-hidden">
+                                        <div className="w-full bg-white rounded-full h-2 border border-[#2A3445]/12 overflow-hidden">
                                             <div
                                                 className="bg-[#C5A46D] h-2 rounded-full transition-all"
                                                 style={{ width: `${item.progress}%` }}
@@ -358,13 +358,13 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                                                     : 'Topics pending update'}
                                             </span>
                                             {item.inProgress > 0 && (
-                                                <span className="font-semibold text-[#142B49]">
+                                                <span className="font-semibold text-[#2A3445]">
                                                     {item.inProgress} in progress
                                                 </span>
                                             )}
                                         </div>
                                         {item.topics.length > 0 && (
-                                            <ul className="mt-3 pt-3 border-t border-[#142B49]/10 space-y-1.5">
+                                            <ul className="mt-3 pt-3 border-t border-[#2A3445]/10 space-y-1.5">
                                                 {item.topics.slice(0, 3).map((t, idx) => (
                                                     <li key={idx} className="flex items-center justify-between gap-2 text-xs text-[#252A32]/85">
                                                         <span className="flex items-center gap-1.5 min-w-0">
@@ -372,7 +372,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                                                                 className={`w-3.5 h-3.5 flex-shrink-0 ${
                                                                     t.status === 'Completed'
                                                                         ? 'text-[#8C6D3B]'
-                                                                        : 'text-[#142B49]/25'
+                                                                        : 'text-[#2A3445]/25'
                                                                 }`}
                                                                 aria-hidden="true"
                                                             />
@@ -403,7 +403,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
             </section>
 
             {/* ── SECTION 3: ACADEMIC ACHIEVEMENTS ── */}
-            <section id="achievements" className="py-16 sm:py-20 bg-[#142B49] text-white scroll-mt-20">
+            <section id="achievements" className="py-16 sm:py-20 bg-[#2A3445] text-white scroll-mt-20">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
                     <div className="text-center max-w-2xl mx-auto mb-12">
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C5A46D]">
@@ -419,7 +419,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                     </div>
 
                     <div className="space-y-8">
-                        <div className="rounded-2xl p-6 sm:p-8 bg-[#0E2038] border border-[#C5A46D]/35">
+                        <div className="rounded-2xl p-6 sm:p-8 bg-[#2A3445] border border-[#C5A46D]/35">
                             <h3 className="font-serif-editorial text-2xl font-bold text-center mb-6 text-white">
                                 MBSE State Top Rank Holders
                             </h3>
@@ -432,7 +432,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                                             loading="lazy"
                                             decoding="async"
                                             onError={e => { (e.currentTarget as HTMLImageElement).src = '/assets/school/bms-logo-color.png'; }}
-                                            className="rounded-xl w-full h-auto object-cover object-top aspect-[4/5] border border-[#C5A46D]/40 bg-[#142B49]"
+                                            className="rounded-xl w-full h-auto object-cover object-top aspect-[4/5] border border-[#C5A46D]/40 bg-[#2A3445]"
                                         />
                                         <p className="font-serif-editorial mt-3 font-bold text-base text-white">{r.name}</p>
                                         <p className="text-sm font-semibold text-[#D3B683]">{r.rank}</p>
@@ -444,7 +444,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
 
                         {hslcResults.length > 0 && <ResultChart results={hslcResults} />}
 
-                        <div className="rounded-2xl p-6 sm:p-8 bg-[#0E2038] border border-[#C5A46D]/35">
+                        <div className="rounded-2xl p-6 sm:p-8 bg-[#2A3445] border border-[#C5A46D]/35">
                             <h3 className="font-serif-editorial text-2xl font-bold text-center mb-2 text-white">
                                 Distinguished HSLC Graduates
                             </h3>
@@ -456,7 +456,7 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                                     <Link
                                         key={result.year}
                                         to={`/achievements/academic/distinction-holders/${result.year}`}
-                                        className="group flex flex-col items-center justify-center rounded-xl p-3.5 transition-colors bg-[#142B49] border border-white/15 hover:border-[#C5A46D]"
+                                        className="group flex flex-col items-center justify-center rounded-xl p-3.5 transition-colors bg-[#2A3445] border border-white/15 hover:border-[#C5A46D]"
                                     >
                                         <span className="font-tabular text-lg font-bold text-white">{result.year}</span>
                                         <span className="mt-1 text-xs font-semibold text-[#D3B683] font-tabular">{result.distinction} dist.</span>
@@ -468,13 +468,13 @@ const AcademicsPage: React.FC<AcademicsPageProps> = ({ user, syllabus, gradeDefi
                             </div>
                         </div>
 
-                        <div className="rounded-2xl p-6 sm:p-8 bg-[#0E2038] border border-[#C5A46D]/35">
+                        <div className="rounded-2xl p-6 sm:p-8 bg-[#2A3445] border border-[#C5A46D]/35">
                             <h3 className="font-serif-editorial text-2xl font-bold text-center mb-6 text-white">
                                 Detailed HSLC Results by Year
                             </h3>
                             <div className="overflow-x-auto rounded-xl border border-white/15">
                                 <table className="min-w-full">
-                                    <thead className="bg-[#142B49]">
+                                    <thead className="bg-[#2A3445]">
                                         <tr>
                                             {['Year', 'Appeared', 'Passed', 'Pass %', 'Distinction', 'I Div', 'II Div', 'III Div'].map(h => (
                                                 <th

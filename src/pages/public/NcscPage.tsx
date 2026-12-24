@@ -24,7 +24,7 @@ const Lightbox: React.FC<{ images: { src: string; alt: string }[]; index: number
             role="dialog"
             aria-modal="true"
             aria-label={img.alt || 'NCSC photo viewer'}
-            className="fixed inset-0 bg-[#0E2038]/95 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-[#2A3445]/95 z-50 flex items-center justify-center p-4"
             onClick={onClose}
         >
             <div className="relative max-w-5xl w-full flex flex-col items-center" onClick={e => e.stopPropagation()}>
@@ -32,7 +32,7 @@ const Lightbox: React.FC<{ images: { src: string; alt: string }[]; index: number
                     type="button"
                     onClick={onClose}
                     aria-label="Close image viewer"
-                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
+                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
                 >
                     &times;
                 </button>
@@ -47,7 +47,7 @@ const Lightbox: React.FC<{ images: { src: string; alt: string }[]; index: number
                         type="button"
                         onClick={() => onNav(index - 1)}
                         aria-label="Previous image"
-                        className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
+                        className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
                     >
                         &lsaquo;
                     </button>
@@ -57,7 +57,7 @@ const Lightbox: React.FC<{ images: { src: string; alt: string }[]; index: number
                         type="button"
                         onClick={() => onNav(index + 1)}
                         aria-label="Next image"
-                        className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
+                        className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
                     >
                         &rsaquo;
                     </button>
@@ -119,21 +119,21 @@ const NcscPage: React.FC = () => {
             >
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl py-10 sm:py-14 space-y-12">
                     <div>
-                        <Link to="/achievements/science" className="inline-flex items-center gap-2 text-sm font-bold text-[#142B49] hover:text-[#8C6D3B] transition-colors">
+                        <Link to="/achievements/science" className="inline-flex items-center gap-2 text-sm font-bold text-[#2A3445] hover:text-[#8C6D3B] transition-colors">
                             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                             <span>Back to Science &amp; Maths Achievements</span>
                         </Link>
                     </div>
 
-                    <article className="bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 rounded-2xl shadow-sm space-y-6">
+                    <article className="bg-white border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 rounded-2xl shadow-sm space-y-6">
                         <p className="text-[#252A32]/85 leading-relaxed text-base sm:text-lg">
                             The Children&apos;s Science Congress, organized by the Department of Science &amp; Technology, has been another platform where our students consistently shine.
                         </p>
                         <ol className="space-y-3 border-l-2 border-[#C5A46D]/60 pl-5 sm:pl-7">
                             {records.map(r => (
-                                <li key={r.year} className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                                <li key={r.year} className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                     <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                    <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">{r.year}</strong>– {r.text}
+                                    <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">{r.year}</strong>– {r.text}
                                 </li>
                             ))}
                         </ol>
@@ -141,7 +141,7 @@ const NcscPage: React.FC = () => {
 
                     <section className="pt-4">
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">Achievements in Pictures</h2>
+                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">Achievements in Pictures</h2>
                             <span className="font-tabular text-xs font-bold uppercase tracking-wider text-[#8C6D3B]">{ncscImages.length} photos</span>
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
@@ -151,7 +151,7 @@ const NcscPage: React.FC = () => {
                                     type="button"
                                     onClick={() => setLightboxIndex(i)}
                                     aria-label={`View ${img.alt}`}
-                                    className="aspect-square cursor-pointer group bg-white rounded-xl overflow-hidden border border-[#142B49]/12 hover:border-[#C5A46D] shadow-sm transition-all focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
+                                    className="aspect-square cursor-pointer group bg-white rounded-xl overflow-hidden border border-[#2A3445]/12 hover:border-[#C5A46D] shadow-sm transition-all focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
                                 >
                                     <img
                                         src={img.src}

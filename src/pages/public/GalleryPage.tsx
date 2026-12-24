@@ -4,6 +4,7 @@ import { ChevronRight, Folder, Play } from 'lucide-react';
 import { FolderIcon, SpinnerIcon } from '@/components/Icons';
 import PublicPageShell from '@/components/PublicPageShell';
 import { User } from '@/types';
+import { shouldHideTitle } from '@/utils';
 import { db } from '@/firebaseConfig';
 
 const { useNavigate, useParams } = ReactRouterDOM as any;
@@ -37,7 +38,7 @@ const VideoModal: React.FC<{ videoId: string; title: string; onClose: () => void
             role="dialog"
             aria-modal="true"
             aria-label={title || 'Video player'}
-            className="fixed inset-0 bg-[#0E2038]/95 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-[#2A3445]/95 z-50 flex items-center justify-center p-4"
             onClick={onClose}
         >
             <div className="relative w-full max-w-4xl" onClick={e => e.stopPropagation()}>
@@ -45,7 +46,7 @@ const VideoModal: React.FC<{ videoId: string; title: string; onClose: () => void
                     type="button"
                     onClick={onClose}
                     aria-label="Close video"
-                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
                 >
                     &times;
                 </button>
@@ -81,7 +82,7 @@ const ImageLightbox: React.FC<{ images: GalleryItem[]; index: number; onClose: (
             role="dialog"
             aria-modal="true"
             aria-label={img.title || 'Photo archive viewer'}
-            className="fixed inset-0 bg-[#0E2038]/95 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-[#2A3445]/95 z-50 flex items-center justify-center p-4"
             onClick={onClose}
         >
             <div className="relative max-w-5xl w-full flex flex-col items-center" onClick={e => e.stopPropagation()}>
@@ -89,7 +90,7 @@ const ImageLightbox: React.FC<{ images: GalleryItem[]; index: number; onClose: (
                     type="button"
                     onClick={onClose}
                     aria-label="Close image"
-                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
                 >
                     &times;
                 </button>
@@ -100,9 +101,9 @@ const ImageLightbox: React.FC<{ images: GalleryItem[]; index: number; onClose: (
                     className="max-h-[78vh] max-w-full object-contain rounded-xl shadow-2xl border border-[#C5A46D]/40"
                     referrerPolicy="no-referrer"
                 />
-                {(img.title || img.caption) && (
+                {((img.title && !shouldHideTitle(img.title)) || img.caption) && (
                     <div className="mt-4 text-center max-w-2xl">
-                        {img.title && <p className="font-serif-editorial text-white font-bold text-lg">{img.title}</p>}
+                        {img.title && !shouldHideTitle(img.title) && <p className="font-serif-editorial text-white font-bold text-lg">{img.title}</p>}
                         {img.caption && <p className="text-[#F8F6F0]/80 text-sm mt-1">{img.caption}</p>}
                     </div>
                 )}
@@ -111,7 +112,7 @@ const ImageLightbox: React.FC<{ images: GalleryItem[]; index: number; onClose: (
                         type="button"
                         onClick={() => onNav(index - 1)}
                         aria-label="Previous image"
-                        className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                        className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
                     >
                         &lsaquo;
                     </button>
@@ -121,7 +122,7 @@ const ImageLightbox: React.FC<{ images: GalleryItem[]; index: number; onClose: (
                         type="button"
                         onClick={() => onNav(index + 1)}
                         aria-label="Next image"
-                        className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                        className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
                     >
                         &rsaquo;
                     </button>
@@ -247,12 +248,12 @@ const GalleryPage: React.FC<GalleryPageProps> = () => {
                     {/* Interactive Archive Path Breadcrumbs */}
                     <nav
                         aria-label="Gallery folder path"
-                        className="mb-8 px-4 py-3 bg-white rounded-xl border border-[#142B49]/12 shadow-sm flex items-center flex-wrap gap-1.5 text-sm font-semibold text-[#252A32]/75"
+                        className="mb-8 px-4 py-3 bg-white rounded-xl border border-[#2A3445]/12 shadow-sm flex items-center flex-wrap gap-1.5 text-sm font-semibold text-[#252A32]/75"
                     >
                         <button
                             type="button"
                             onClick={() => navigateToBreadcrumb(-1)}
-                            className={`hover:text-[#8C6D3B] transition-colors ${currentPath.length === 0 ? 'text-[#142B49]' : ''}`}
+                            className={`hover:text-[#8C6D3B] transition-colors ${currentPath.length === 0 ? 'text-[#2A3445]' : ''}`}
                         >
                             All Albums
                         </button>
@@ -282,9 +283,9 @@ const GalleryPage: React.FC<GalleryPageProps> = () => {
                                         key={folder.name}
                                         type="button"
                                         onClick={() => navigateTo(folder.name)}
-                                        className="text-left bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-[#142B49]/12 hover:border-[#C5A46D] transition-all group flex flex-col focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
+                                        className="text-left bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-[#2A3445]/12 hover:border-[#C5A46D] transition-all group flex flex-col focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
                                     >
-                                        <div className="aspect-[4/3] w-full relative overflow-hidden bg-[#142B49]">
+                                        <div className="aspect-[4/3] w-full relative overflow-hidden bg-[#2A3445]">
                                             {thumb ? (
                                                 <img
                                                     src={thumb}
@@ -295,15 +296,15 @@ const GalleryPage: React.FC<GalleryPageProps> = () => {
                                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                                 />
                                             ) : (
-                                                <div className="w-full h-full bg-gradient-to-br from-[#142B49] to-[#1C3B63] flex items-center justify-center">
+                                                <div className="w-full h-full bg-gradient-to-br from-[#2A3445] to-[#2A3445] flex items-center justify-center">
                                                     <Folder className="w-12 h-12 text-[#C5A46D]/60" aria-hidden="true" />
                                                 </div>
                                             )}
-                                            <div className="absolute inset-0 bg-gradient-to-t from-[#0E2038]/45 via-transparent to-transparent pointer-events-none" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-[#2A3445]/45 via-transparent to-transparent pointer-events-none" />
                                         </div>
                                         <div className="p-4 sm:p-5 flex items-center justify-between gap-3 border-t-2 border-t-[#C5A46D]/70 w-full">
                                             <div className="min-w-0">
-                                                <h2 className="font-serif-editorial font-bold text-lg text-[#142B49] group-hover:text-[#8C6D3B] transition-colors truncate">
+                                                <h2 className="font-serif-editorial font-bold text-lg text-[#2A3445] group-hover:text-[#8C6D3B] transition-colors truncate">
                                                     {folder.name}
                                                 </h2>
                                                 <p className="text-xs text-[#252A32]/60 mt-0.5 font-tabular">
@@ -324,7 +325,7 @@ const GalleryPage: React.FC<GalleryPageProps> = () => {
                         ) : items.length === 0 ? (
                             <div className="text-center py-24 border border-dashed border-[#C5A46D]/60 rounded-xl bg-white">
                                 <FolderIcon className="w-12 h-12 text-[#C5A46D]/70 mx-auto mb-3" />
-                                <p className="font-serif-editorial text-xl text-[#142B49] font-bold">No photos or videos in this folder yet.</p>
+                                <p className="font-serif-editorial text-xl text-[#2A3445] font-bold">No photos or videos in this folder yet.</p>
                                 <p className="text-[#252A32]/65 text-sm mt-1.5">Check back soon!</p>
                             </div>
                         ) : (
@@ -341,7 +342,7 @@ const GalleryPage: React.FC<GalleryPageProps> = () => {
                                             type="button"
                                             onClick={() => handleItemClick(item)}
                                             aria-label={item.title || (item.type === 'video' ? 'Play video' : 'View photo')}
-                                            className="aspect-square relative rounded-xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer group border border-[#142B49]/12 hover:border-[#C5A46D] transition-all bg-[#142B49] text-left focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
+                                            className="aspect-square relative rounded-xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer group border border-[#2A3445]/12 hover:border-[#C5A46D] transition-all bg-[#2A3445] text-left focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
                                         >
                                             <img
                                                 src={item.imageSrc}
@@ -352,17 +353,17 @@ const GalleryPage: React.FC<GalleryPageProps> = () => {
                                                 referrerPolicy="no-referrer"
                                             />
                                             {item.type === 'video' ? (
-                                                <div className="absolute inset-0 flex items-center justify-center bg-[#0E2038]/40 group-hover:bg-[#0E2038]/55 transition-colors duration-300">
-                                                    <div className="w-14 h-14 rounded-full bg-[#C5A46D] text-[#142B49] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                                <div className="absolute inset-0 flex items-center justify-center bg-[#2A3445]/40 group-hover:bg-[#2A3445]/55 transition-colors duration-300">
+                                                    <div className="w-14 h-14 rounded-full bg-[#C5A46D] text-[#2A3445] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
                                                         <Play className="w-6 h-6 fill-current ml-0.5" aria-hidden="true" />
                                                     </div>
                                                 </div>
                                             ) : (
-                                                <div className="absolute inset-0 bg-[#0E2038]/0 group-hover:bg-[#0E2038]/30 transition-colors duration-300" />
+                                                <div className="absolute inset-0 bg-[#2A3445]/0 group-hover:bg-[#2A3445]/30 transition-colors duration-300" />
                                             )}
-                                            {(item.title || item.caption) && (
-                                                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-[#0E2038]/92 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                                                    {item.title && <p className="text-white text-sm font-semibold truncate">{item.title}</p>}
+                                            {((item.title && !shouldHideTitle(item.title)) || item.caption) && (
+                                                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-[#2A3445]/92 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                                    {item.title && !shouldHideTitle(item.title) && <p className="text-white text-sm font-semibold truncate">{item.title}</p>}
                                                     {item.caption && <p className="text-[#F8F6F0]/80 text-xs truncate">{item.caption}</p>}
                                                 </div>
                                             )}

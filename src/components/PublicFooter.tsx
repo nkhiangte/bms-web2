@@ -12,7 +12,7 @@ const WHATSAPP_URL = 'https://wa.me/919862148342';
 
 const PublicFooter: React.FC = () => {
     return (
-        <footer className="bg-[#142B49] text-[#F8F6F0] border-t-2 border-[#C5A46D]">
+        <footer className="bg-[#2A3445] text-[#F8F6F0] border-t-2 border-[#C5A46D]">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-14 sm:py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
                     {/* School Brand, Motto & Timings */}
@@ -38,7 +38,7 @@ const PublicFooter: React.FC = () => {
                         </p>
 
                         {/* School Timings */}
-                        <div className="p-4 rounded-md bg-[#0E2038] border border-[#C5A46D]/30 text-xs sm:text-sm space-y-1.5">
+                        <div className="p-4 rounded-md bg-[#2A3445] border border-[#C5A46D]/30 text-xs sm:text-sm space-y-1.5">
                             <div className="flex items-center gap-2 font-bold text-[#C5A46D]">
                                 <Clock className="w-4 h-4 flex-shrink-0" />
                                 <span>School Timings</span>
@@ -91,7 +91,7 @@ const PublicFooter: React.FC = () => {
                                 href="https://www.facebook.com/bethel.ms"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-9 h-9 rounded-md bg-[#0E2038] border border-[#C5A46D]/35 flex items-center justify-center text-white hover:text-[#C5A46D] hover:border-[#C5A46D] transition-colors"
+                                className="w-9 h-9 rounded-md bg-[#2A3445] border border-[#C5A46D]/35 flex items-center justify-center text-white hover:text-[#C5A46D] hover:border-[#C5A46D] transition-colors"
                                 title="Facebook"
                             >
                                 <span className="sr-only">Facebook</span>
@@ -101,7 +101,7 @@ const PublicFooter: React.FC = () => {
                                 href="https://www.instagram.com/bms_champhai/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-9 h-9 rounded-md bg-[#0E2038] border border-[#C5A46D]/35 flex items-center justify-center text-white hover:text-[#C5A46D] hover:border-[#C5A46D] transition-colors"
+                                className="w-9 h-9 rounded-md bg-[#2A3445] border border-[#C5A46D]/35 flex items-center justify-center text-white hover:text-[#C5A46D] hover:border-[#C5A46D] transition-colors"
                                 title="Instagram"
                             >
                                 <span className="sr-only">Instagram</span>
@@ -111,7 +111,7 @@ const PublicFooter: React.FC = () => {
                                 href="https://www.youtube.com/@BethelMissionSchoolChamphai"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-9 h-9 rounded-md bg-[#0E2038] border border-[#C5A46D]/35 flex items-center justify-center text-white hover:text-[#C5A46D] hover:border-[#C5A46D] transition-colors"
+                                className="w-9 h-9 rounded-md bg-[#2A3445] border border-[#C5A46D]/35 flex items-center justify-center text-white hover:text-[#C5A46D] hover:border-[#C5A46D] transition-colors"
                                 title="YouTube"
                             >
                                 <span className="sr-only">YouTube</span>
@@ -142,7 +142,7 @@ const PublicFooter: React.FC = () => {
                         <h4 className="font-bold text-[#C5A46D] text-xs uppercase tracking-[0.16em] mb-4">
                             Campus Location
                         </h4>
-                        <div className="rounded-md overflow-hidden border border-[#C5A46D]/35 bg-[#0E2038]">
+                        <div className="rounded-md overflow-hidden border border-[#C5A46D]/35 bg-[#2A3445]">
                             <iframe
                                 title="Bethel Mission School Champhai Map"
                                 src={GOOGLE_MAPS_EMBED}

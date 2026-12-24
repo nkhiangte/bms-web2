@@ -29,7 +29,7 @@ const EcoClubPage: React.FC<EcoClubPageProps> = ({ user }) => {
             }
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16 space-y-12">
-                <article className="bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] rounded-2xl p-7 sm:p-10 md:p-12 shadow-sm max-w-4xl">
+                <article className="bg-white border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] rounded-2xl p-7 sm:p-10 md:p-12 shadow-sm max-w-4xl">
                     <div className="space-y-5 text-base sm:text-[17px] text-[#252A32]/85 leading-relaxed">
                         <EditableContent
                             id="eco_intro"
@@ -62,7 +62,7 @@ const EcoClubPage: React.FC<EcoClubPageProps> = ({ user }) => {
                             user={user}
                         />
                     </div>
-                    <div className="mt-7 pt-6 border-t border-[#C5A46D]/40 text-base sm:text-lg font-medium text-[#142B49] leading-relaxed">
+                    <div className="mt-7 pt-6 border-t border-[#C5A46D]/40 text-base sm:text-lg font-medium text-[#2A3445] leading-relaxed">
                         <EditableContent
                             id="eco_conclusion"
                             defaultContent="The Eco Club of Bethel Mission School is more than just a club — it is a family of young caretakers of the earth. 🌱"
@@ -73,7 +73,7 @@ const EcoClubPage: React.FC<EcoClubPageProps> = ({ user }) => {
                 </article>
 
                 <section className="pt-4">
-                    <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49] mb-8">
+                    <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445] mb-8">
                         <EditableContent id="eco_gallery_title" defaultContent="Club Activities in Pictures" type="text" user={user} />
                     </h2>
                     <DynamicImageGrid id="eco_club_gallery" user={user} displayType="grid" />

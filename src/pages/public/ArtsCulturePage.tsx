@@ -40,9 +40,9 @@ const ArtsCulturePage: React.FC<ArtsCulturePageProps> = ({ user }) => {
                 </section>
 
                 <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <article className="lg:col-span-7 p-7 sm:p-9 bg-white border border-[#142B49]/12 border-l-4 border-l-[#C5A46D] rounded-r-xl shadow-sm">
+                    <article className="lg:col-span-7 p-7 sm:p-9 bg-white border border-[#2A3445]/12 border-l-4 border-l-[#C5A46D] rounded-r-xl shadow-sm">
                         <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8C6D3B] mb-2">Featured Group</p>
-                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49] mb-4">
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445] mb-4">
                             <EditableContent id="arts_dance_title" defaultContent="The Dance Club: A Legacy of Excellence" type="text" user={user} />
                         </h2>
                         <div className="text-[#252A32]/85 leading-relaxed">
@@ -53,7 +53,7 @@ const ArtsCulturePage: React.FC<ArtsCulturePageProps> = ({ user }) => {
                                 user={user}
                             />
                         </div>
-                        <div className="mt-5 pt-5 border-t border-[#142B49]/10 text-[#252A32]/85 leading-relaxed whitespace-pre-line">
+                        <div className="mt-5 pt-5 border-t border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed whitespace-pre-line">
                             <EditableContent
                                 id="arts_achievements_list"
                                 defaultContent="Notable achievements include:
@@ -67,7 +67,7 @@ const ArtsCulturePage: React.FC<ArtsCulturePageProps> = ({ user }) => {
                         </div>
                     </article>
 
-                    <article className="lg:col-span-5 p-7 sm:p-9 bg-[#142B49] text-white rounded-xl border border-[#C5A46D]/40 shadow-sm">
+                    <article className="lg:col-span-5 p-7 sm:p-9 bg-[#2A3445] text-white rounded-xl border border-[#C5A46D]/40 shadow-sm">
                         <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#C5A46D] mb-2">Yearly Celebration</p>
                         <h2 className="font-serif-editorial text-2xl font-bold text-white mb-4">
                             <EditableContent id="arts_event_title" defaultContent="Annual Cultural Event" type="text" user={user} />
@@ -84,7 +84,7 @@ const ArtsCulturePage: React.FC<ArtsCulturePageProps> = ({ user }) => {
                 </section>
 
                 <section className="pt-10 border-t border-[#C5A46D]/40">
-                    <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49] mb-8">
+                    <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445] mb-8">
                         <EditableContent id="arts_gallery_title" defaultContent="Glimpses of Our Culture" type="text" user={user} />
                     </h2>
                     <DynamicImageGrid id="arts_culture_gallery" user={user} displayType="grid" />

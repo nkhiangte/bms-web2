@@ -36,7 +36,7 @@ const NewsPage: React.FC<NewsPageProps> = ({ news, user }) => {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-10 sm:mb-12">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">School Bulletins</p>
-                    <h1 className="font-serif-editorial mt-1.5 text-3xl sm:text-4xl font-bold text-[#142B49]">
+                    <h1 className="font-serif-editorial mt-1.5 text-3xl sm:text-4xl font-bold text-[#2A3445]">
                         <EditableContent id="news_page_title" defaultContent="Latest News & Announcements" type="text" user={user} />
                     </h1>
                     <div className="mt-3 text-base sm:text-lg text-[#252A32]/75">
@@ -53,7 +53,7 @@ const NewsPage: React.FC<NewsPageProps> = ({ news, user }) => {
                             >
                                 <div className="flex flex-col md:flex-row gap-5">
                                     {item.imageUrls && item.imageUrls.length > 0 && (
-                                        <div className="w-full md:w-48 h-36 flex-shrink-0 overflow-hidden rounded-lg bg-[#142B49]">
+                                        <div className="w-full md:w-48 h-36 flex-shrink-0 overflow-hidden rounded-lg bg-[#2A3445]">
                                             <img
                                                 src={item.imageUrls[0]}
                                                 alt={item.title}
@@ -67,9 +67,9 @@ const NewsPage: React.FC<NewsPageProps> = ({ news, user }) => {
                                     )}
                                     <div className="flex-grow min-w-0">
                                         <p className="font-tabular text-xs font-bold uppercase tracking-wider text-[#8C6D3B]">{formatDateForNews(item.date)}</p>
-                                        <h2 className="font-serif-editorial mt-1 text-xl font-bold text-[#142B49] group-hover:text-[#8C6D3B] transition-colors break-words">{item.title}</h2>
+                                        <h2 className="font-serif-editorial mt-1 text-xl font-bold text-[#2A3445] group-hover:text-[#8C6D3B] transition-colors break-words">{item.title}</h2>
                                         {renderContent(item.content)}
-                                        <div className="mt-4 inline-flex items-center text-[#142B49] font-bold text-sm group-hover:text-[#8C6D3B]">
+                                        <div className="mt-4 inline-flex items-center text-[#2A3445] font-bold text-sm group-hover:text-[#8C6D3B]">
                                             Read More
                                             <svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -81,7 +81,7 @@ const NewsPage: React.FC<NewsPageProps> = ({ news, user }) => {
                         ))
                     ) : (
                         <div className="text-center py-16 border border-dashed border-[#C5A46D]/60 rounded-xl bg-white">
-                            <p className="font-serif-editorial text-[#142B49] text-xl font-bold">No news articles found.</p>
+                            <p className="font-serif-editorial text-[#2A3445] text-xl font-bold">No news articles found.</p>
                             <p className="text-[#252A32]/70 mt-2 text-sm">Please check back later for updates.</p>
                         </div>
                     )}

@@ -71,24 +71,24 @@ const TextbooksPage: React.FC = () => {
                         <button
                             type="button"
                             onClick={() => navigate(-1)}
-                            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#142B49] hover:text-[#8C6D3B] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#2A3445] hover:text-[#8C6D3B] transition-colors cursor-pointer"
                         >
                             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                             <span>Back</span>
                         </button>
-                        <Link to="/" className="text-sm font-medium text-[#252A32]/75 hover:text-[#142B49] transition-colors">
+                        <Link to="/" className="text-sm font-medium text-[#252A32]/75 hover:text-[#2A3445] transition-colors">
                             Home
                         </Link>
                     </div>
 
                     {loading ? (
                         <div className="flex justify-center py-20">
-                            <div className="w-8 h-8 border-2 border-[#142B49] border-t-[#C5A46D] rounded-full animate-spin" />
+                            <div className="w-8 h-8 border-2 border-[#2A3445] border-t-[#C5A46D] rounded-full animate-spin" />
                         </div>
                     ) : folders.length === 0 ? (
                         <div className="text-center py-16 px-6 border border-dashed border-[#C5A46D]/60 rounded-2xl bg-white">
                             <BookOpen className="w-10 h-10 text-[#8C6D3B]/60 mx-auto mb-3" aria-hidden="true" />
-                            <p className="font-serif-editorial text-[#142B49] font-bold text-2xl">No textbook lists available yet.</p>
+                            <p className="font-serif-editorial text-[#2A3445] font-bold text-2xl">No textbook lists available yet.</p>
                             <p className="text-[#252A32]/70 text-sm mt-1">Please check back later.</p>
                         </div>
                     ) : (
@@ -102,7 +102,7 @@ const TextbooksPage: React.FC = () => {
                                 return (
                                     <div
                                         key={folder.id}
-                                        className="bg-white rounded-xl border border-[#142B49]/12 overflow-hidden shadow-sm transition-colors hover:border-[#C5A46D]/70"
+                                        className="bg-white rounded-xl border border-[#2A3445]/12 overflow-hidden shadow-sm transition-colors hover:border-[#C5A46D]/70"
                                     >
                                         <button
                                             type="button"
@@ -112,7 +112,7 @@ const TextbooksPage: React.FC = () => {
                                         >
                                             <div className="flex items-center gap-3.5 min-w-0">
                                                 <Folder className="w-5 h-5 text-[#C5A46D] flex-shrink-0" aria-hidden="true" />
-                                                <span className="font-serif-editorial font-bold text-[#142B49] text-lg group-hover:text-[#8C6D3B] transition-colors truncate">
+                                                <span className="font-serif-editorial font-bold text-[#2A3445] text-lg group-hover:text-[#8C6D3B] transition-colors truncate">
                                                     {folder.label}
                                                 </span>
                                                 <span className="font-tabular text-xs text-[#252A32]/60 font-medium flex-shrink-0">
@@ -120,7 +120,7 @@ const TextbooksPage: React.FC = () => {
                                                 </span>
                                             </div>
                                             <ChevronDown
-                                                className={`w-5 h-5 text-[#142B49]/50 transition-transform duration-200 flex-shrink-0 ${
+                                                className={`w-5 h-5 text-[#2A3445]/50 transition-transform duration-200 flex-shrink-0 ${
                                                     isOpen ? 'rotate-180 text-[#8C6D3B]' : ''
                                                 }`}
                                                 aria-hidden="true"
@@ -128,13 +128,13 @@ const TextbooksPage: React.FC = () => {
                                         </button>
 
                                         {isOpen && (
-                                            <div className="border-t border-[#142B49]/10 bg-[#F8F6F0]/60">
+                                            <div className="border-t border-[#2A3445]/10 bg-[#F8F6F0]/60">
                                                 {itemCount === 0 ? (
                                                     <p className="px-6 py-4 text-sm text-[#252A32]/60 italic">
                                                         No items in this folder.
                                                     </p>
                                                 ) : hasSubjects ? (
-                                                    <div className="divide-y divide-[#142B49]/10">
+                                                    <div className="divide-y divide-[#2A3445]/10">
                                                         {folder.subjects!.map((item, i) => (
                                                             <div key={i} className="flex items-start gap-4 px-6 py-4">
                                                                 <BookOpen className="w-4 h-4 text-[#8C6D3B] shrink-0 mt-1" aria-hidden="true" />
@@ -142,7 +142,7 @@ const TextbooksPage: React.FC = () => {
                                                                     <span className="text-xs font-bold text-[#8C6D3B] uppercase tracking-[0.14em] block">
                                                                         {item.subject}
                                                                     </span>
-                                                                    <span className="text-sm font-medium text-[#142B49]">
+                                                                    <span className="text-sm font-medium text-[#2A3445]">
                                                                         {item.textbook}
                                                                     </span>
                                                                 </div>
@@ -150,7 +150,7 @@ const TextbooksPage: React.FC = () => {
                                                         ))}
                                                     </div>
                                                 ) : hasLinks ? (
-                                                    <div className="divide-y divide-[#142B49]/10">
+                                                    <div className="divide-y divide-[#2A3445]/10">
                                                         {folder.links!.map((link, i) => (
                                                             <a
                                                                 key={i}
@@ -161,11 +161,11 @@ const TextbooksPage: React.FC = () => {
                                                             >
                                                                 <div className="flex items-center gap-3 min-w-0">
                                                                     <Link2 className="w-4 h-4 text-[#8C6D3B] flex-shrink-0" aria-hidden="true" />
-                                                                    <span className="text-sm font-medium text-[#142B49] group-hover:text-[#8C6D3B] truncate">
+                                                                    <span className="text-sm font-medium text-[#2A3445] group-hover:text-[#8C6D3B] truncate">
                                                                         {link.name}
                                                                     </span>
                                                                 </div>
-                                                                <ExternalLink className="w-4 h-4 text-[#142B49]/40 group-hover:text-[#8C6D3B] flex-shrink-0" aria-hidden="true" />
+                                                                <ExternalLink className="w-4 h-4 text-[#2A3445]/40 group-hover:text-[#8C6D3B] flex-shrink-0" aria-hidden="true" />
                                                             </a>
                                                         ))}
                                                     </div>

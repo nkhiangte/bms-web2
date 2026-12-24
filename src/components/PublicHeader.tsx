@@ -62,15 +62,15 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
     const desktopLinkClass = (active: boolean) =>
         `inline-flex items-center gap-1 lg:px-2 xl:px-3 py-2 rounded-md lg:text-[13px] xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
             active
-                ? 'text-[#142B49] bg-[#F8F6F0] border-b-2 border-[#C5A46D]'
-                : 'text-[#252A32] hover:text-[#142B49] hover:bg-[#F8F6F0]/70 border-b-2 border-transparent'
+                ? 'text-[#2A3445] bg-[#F8F6F0] border-b-2 border-[#C5A46D]'
+                : 'text-[#252A32] hover:text-[#2A3445] hover:bg-[#F8F6F0]/70 border-b-2 border-transparent'
         }`;
 
     const dropdownItemClass = (active: boolean) =>
         `block px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors ${
             active
-                ? 'bg-[#F8F6F0] text-[#142B49] border-b border-[#C5A46D]/60'
-                : 'text-[#252A32] hover:bg-[#F8F6F0]/80 hover:text-[#142B49]'
+                ? 'bg-[#F8F6F0] text-[#2A3445] border-b border-[#C5A46D]/60'
+                : 'text-[#252A32] hover:bg-[#F8F6F0]/80 hover:text-[#2A3445]'
         }`;
 
     useEffect(() => {
@@ -117,7 +117,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
     return (
         <header
             ref={headerRef}
-            className="bg-white/95 backdrop-blur-md sticky top-0 z-30 border-t-2 border-t-[#C5A46D] border-b border-[#142B49]/12 shadow-sm"
+            className="bg-white/95 backdrop-blur-md sticky top-0 z-30 border-t-2 border-t-[#C5A46D] border-b border-[#2A3445]/12 shadow-sm"
         >
             <div className="container mx-auto px-3 sm:px-6 lg:px-8 max-w-7xl">
                 <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
@@ -133,7 +133,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                             className="h-10 sm:h-12 w-auto flex-shrink-0 object-contain"
                         />
                         <div className="min-w-0">
-                            <span className="font-serif-editorial block font-bold text-[#142B49] text-base lg:text-[17px] xl:text-xl leading-tight tracking-tight truncate">
+                            <span className="font-serif-editorial block font-bold text-[#2A3445] text-base lg:text-[17px] xl:text-xl leading-tight tracking-tight truncate">
                                 Bethel Mission School
                             </span>
                             <span className="block text-[11px] sm:text-xs font-medium text-[#8C6D3B] tracking-wide truncate">
@@ -157,8 +157,8 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                             <div
                                 className={`inline-flex items-center rounded-md transition-colors ${
                                     isAboutActive
-                                        ? 'text-[#142B49] bg-[#F8F6F0] border-b-2 border-[#C5A46D]'
-                                        : 'text-[#252A32] hover:text-[#142B49] hover:bg-[#F8F6F0]/70 border-b-2 border-transparent'
+                                        ? 'text-[#2A3445] bg-[#F8F6F0] border-b-2 border-[#C5A46D]'
+                                        : 'text-[#252A32] hover:text-[#2A3445] hover:bg-[#F8F6F0]/70 border-b-2 border-transparent'
                                 }`}
                             >
                                 <Link
@@ -173,7 +173,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                                     onClick={() => setOpenDesktopMenu(prev => (prev === 'about' ? null : 'about'))}
                                     aria-label="Toggle About Us menu"
                                     aria-expanded={openDesktopMenu === 'about'}
-                                    className="inline-flex items-center justify-center pr-1.5 xl:pr-2 py-2 text-[#8C6D3B] hover:text-[#142B49] cursor-pointer"
+                                    className="inline-flex items-center justify-center pr-1.5 xl:pr-2 py-2 text-[#8C6D3B] hover:text-[#2A3445] cursor-pointer"
                                 >
                                     <ChevronDown
                                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
@@ -185,7 +185,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
 
                             {openDesktopMenu === 'about' && (
                                 <div className="absolute left-0 top-full pt-1.5 z-50 min-w-[180px]">
-                                    <div className="bg-white border border-[#142B49]/15 border-t-2 border-t-[#C5A46D] rounded-md shadow-lg py-1 overflow-hidden">
+                                    <div className="bg-white border border-[#2A3445]/15 border-t-2 border-t-[#C5A46D] rounded-md shadow-lg py-1 overflow-hidden">
                                         {ABOUT_SUBMENU.map(sub => (
                                             <Link
                                                 key={sub.id}
@@ -219,16 +219,16 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                         {/* Desktop Solid Admissions Split Button with Fees Dropdown */}
                         <div className="relative hidden lg:block">
                             <div
-                                className={`inline-flex items-stretch rounded-md bg-[#142B49] text-white border transition-colors ${
+                                className={`inline-flex items-stretch rounded-md bg-[#2A3445] text-white border transition-colors ${
                                     isAdmissionsActive
                                         ? 'border-[#C5A46D] ring-1 ring-[#C5A46D]'
-                                        : 'border-[#142B49]'
+                                        : 'border-[#2A3445]'
                                 }`}
                             >
                                 <Link
                                     to="/admissions"
                                     onClick={closeAllMenus}
-                                    className="inline-flex items-center gap-1.5 lg:px-3 xl:px-4 min-h-[38px] xl:min-h-[40px] lg:text-[13px] xl:text-sm font-bold text-white hover:bg-[#1C3B63] rounded-l-md transition-colors whitespace-nowrap shrink-0"
+                                    className="inline-flex items-center gap-1.5 lg:px-3 xl:px-4 min-h-[38px] xl:min-h-[40px] lg:text-[13px] xl:text-sm font-bold text-white hover:bg-[#2A3445] rounded-l-md transition-colors whitespace-nowrap shrink-0"
                                 >
                                     <span>Admissions</span>
                                 </Link>
@@ -240,7 +240,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                                     }
                                     aria-label="Toggle Admissions menu"
                                     aria-expanded={openDesktopMenu === 'admissions'}
-                                    className="inline-flex items-center justify-center px-2 min-h-[38px] xl:min-h-[40px] text-[#C5A46D] hover:bg-[#1C3B63] hover:text-white rounded-r-md transition-colors cursor-pointer"
+                                    className="inline-flex items-center justify-center px-2 min-h-[38px] xl:min-h-[40px] text-[#C5A46D] hover:bg-[#2A3445] hover:text-white rounded-r-md transition-colors cursor-pointer"
                                 >
                                     <ChevronDown
                                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
@@ -252,7 +252,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
 
                             {openDesktopMenu === 'admissions' && (
                                 <div className="absolute right-0 top-full pt-1.5 z-50 min-w-[160px]">
-                                    <div className="bg-white border border-[#142B49]/15 border-t-2 border-t-[#C5A46D] rounded-md shadow-lg py-1 overflow-hidden">
+                                    <div className="bg-white border border-[#2A3445]/15 border-t-2 border-t-[#C5A46D] rounded-md shadow-lg py-1 overflow-hidden">
                                         {ADMISSIONS_SUBMENU.map(sub => (
                                             <Link
                                                 key={sub.id}
@@ -272,7 +272,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                             <Link
                                 to={dashboardLink}
                                 onClick={closeAllMenus}
-                                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 xl:px-4 min-h-[38px] xl:min-h-[40px] bg-white hover:bg-[#142B49] text-[#142B49] hover:text-white font-semibold text-xs sm:text-[13px] xl:text-sm rounded-md border border-[#142B49]/35 transition-colors whitespace-nowrap shrink-0"
+                                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 xl:px-4 min-h-[38px] xl:min-h-[40px] bg-white hover:bg-[#2A3445] text-[#2A3445] hover:text-white font-semibold text-xs sm:text-[13px] xl:text-sm rounded-md border border-[#2A3445]/35 transition-colors whitespace-nowrap shrink-0"
                             >
                                 <LucideUser className="w-4 h-4 flex-shrink-0" />
                                 <span>Dashboard</span>
@@ -281,7 +281,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                             <Link
                                 to="/login"
                                 onClick={closeAllMenus}
-                                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 xl:px-4 min-h-[38px] xl:min-h-[40px] bg-white hover:bg-[#142B49] text-[#142B49] hover:text-white font-semibold text-xs sm:text-[13px] xl:text-sm rounded-md border border-[#142B49]/35 transition-colors whitespace-nowrap shrink-0"
+                                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 xl:px-4 min-h-[38px] xl:min-h-[40px] bg-white hover:bg-[#2A3445] text-[#2A3445] hover:text-white font-semibold text-xs sm:text-[13px] xl:text-sm rounded-md border border-[#2A3445]/35 transition-colors whitespace-nowrap shrink-0"
                             >
                                 <LucideUser className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                                 <span>Student / Staff Login</span>
@@ -293,7 +293,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                             onClick={() => setIsMobileMenuOpen(prev => !prev)}
                             aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                             aria-expanded={isMobileMenuOpen}
-                            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-[#142B49] text-white hover:bg-[#1C3B63] transition-colors flex-shrink-0 cursor-pointer"
+                            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-[#2A3445] text-white hover:bg-[#2A3445] transition-colors flex-shrink-0 cursor-pointer"
                         >
                             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                         </button>
@@ -303,7 +303,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
 
             {/* Mobile Hamburger Drawer */}
             {isMobileMenuOpen && (
-                <div className="lg:hidden bg-[#142B49] text-white border-t border-[#C5A46D]/40">
+                <div className="lg:hidden bg-[#2A3445] text-white border-t border-[#C5A46D]/40">
                     <nav aria-label="Mobile navigation" className="container mx-auto px-3 py-3 space-y-1.5">
                         <Link
                             to="/"
@@ -414,7 +414,7 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                         {/* Mobile Collapsible Admissions */}
                         <div className="pt-1">
                             <div
-                                className={`flex items-stretch rounded-md bg-[#C5A46D] text-[#142B49] transition-colors ${
+                                className={`flex items-stretch rounded-md bg-[#C5A46D] text-[#2A3445] transition-colors ${
                                     isAdmissionsActive ? 'ring-2 ring-white' : ''
                                 }`}
                             >
@@ -423,16 +423,16 @@ const PublicHeader: React.FC<PublicHeaderProps> = ({ user }) => {
                                     onClick={closeAllMenus}
                                     className="flex-1 flex items-center gap-3 min-h-[48px] px-4 py-2.5 text-base font-bold"
                                 >
-                                    <FileText className="w-4 h-4 flex-shrink-0 text-[#142B49]" />
+                                    <FileText className="w-4 h-4 flex-shrink-0 text-[#2A3445]" />
                                     <span>Admissions</span>
                                 </Link>
-                                <span aria-hidden="true" className="w-px bg-[#142B49]/20 my-2.5" />
+                                <span aria-hidden="true" className="w-px bg-[#2A3445]/20 my-2.5" />
                                 <button
                                     type="button"
                                     onClick={() => toggleMobileSubmenu('admissions')}
                                     aria-label="Toggle Admissions submenu"
                                     aria-expanded={openMobileMenus.admissions}
-                                    className="inline-flex items-center justify-center w-12 min-h-[48px] text-[#142B49] hover:bg-[#B8955C] rounded-r-md cursor-pointer"
+                                    className="inline-flex items-center justify-center w-12 min-h-[48px] text-[#2A3445] hover:bg-[#B8955C] rounded-r-md cursor-pointer"
                                 >
                                     <ChevronDown
                                         className={`w-4 h-4 transition-transform duration-150 ${

@@ -47,7 +47,7 @@ const PublicPageShell: React.FC<PublicPageShellProps> = ({
         <div className={`${pageBgClassName} text-[#252A32] min-h-[60vh]`}>
             <section
                 className={`relative overflow-hidden border-b border-[#C5A46D]/40 ${
-                    isNavy ? 'bg-[#142B49] text-white' : 'bg-[#F8F6F0] text-[#142B49]'
+                    isNavy ? 'bg-[#2A3445] text-white' : 'bg-[#F8F6F0] text-[#2A3445]'
                 }`}
             >
                 {heroBackdrop ? (
@@ -57,7 +57,7 @@ const PublicPageShell: React.FC<PublicPageShellProps> = ({
                             aria-hidden="true"
                             className={`absolute inset-0 pointer-events-none ${
                                 isNavy
-                                    ? 'bg-gradient-to-r from-[#142B49]/95 via-[#142B49]/85 to-[#142B49]/75'
+                                    ? 'bg-gradient-to-r from-[#2A3445]/95 via-[#2A3445]/85 to-[#2A3445]/75'
                                     : 'bg-[#F8F6F0]/90'
                             }`}
                         />
@@ -78,7 +78,7 @@ const PublicPageShell: React.FC<PublicPageShellProps> = ({
                             aria-hidden="true"
                             className={`absolute inset-0 pointer-events-none ${
                                 isNavy
-                                    ? 'bg-gradient-to-r from-[#142B49]/95 via-[#142B49]/85 to-[#142B49]/70'
+                                    ? 'bg-gradient-to-r from-[#2A3445]/95 via-[#2A3445]/85 to-[#2A3445]/70'
                                     : 'bg-[#F8F6F0]/92'
                             }`}
                         />
@@ -111,7 +111,7 @@ const PublicPageShell: React.FC<PublicPageShellProps> = ({
                                             <Link
                                                 to={crumb.to}
                                                 className={`transition-colors ${
-                                                    isNavy ? 'hover:text-[#C5A46D]' : 'hover:text-[#142B49]'
+                                                    isNavy ? 'hover:text-[#C5A46D]' : 'hover:text-[#2A3445]'
                                                 }`}
                                             >
                                                 {crumb.label}
@@ -119,7 +119,7 @@ const PublicPageShell: React.FC<PublicPageShellProps> = ({
                                         ) : (
                                             <span
                                                 aria-current={isLast ? 'page' : undefined}
-                                                className={isNavy ? 'text-[#C5A46D]' : 'text-[#142B49]'}
+                                                className={isNavy ? 'text-[#C5A46D]' : 'text-[#2A3445]'}
                                             >
                                                 {crumb.label}
                                             </span>
@@ -142,7 +142,7 @@ const PublicPageShell: React.FC<PublicPageShellProps> = ({
                         )}
                         <h1
                             className={`font-serif-editorial mt-2.5 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.14] tracking-tight ${
-                                isNavy ? 'text-white' : 'text-[#142B49]'
+                                isNavy ? 'text-white' : 'text-[#2A3445]'
                             }`}
                         >
                             {title}

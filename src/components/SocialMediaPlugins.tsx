@@ -23,7 +23,7 @@ const SocialMediaPlugins: React.FC = () => {
     return (
         <section
             aria-label="Follow Bethel Mission School"
-            className="py-10 bg-[#F8F6F0] border-t border-[#142B49]/12"
+            className="py-10 bg-[#F8F6F0] border-t border-[#2A3445]/12"
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
@@ -39,7 +39,7 @@ const SocialMediaPlugins: React.FC = () => {
                             rel="noopener noreferrer"
                             aria-label={name}
                             title={name}
-                            className="w-11 h-11 rounded-md bg-[#142B49] hover:bg-[#1C3B63] text-[#C5A46D] hover:text-white border border-[#142B49] inline-flex items-center justify-center transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F6F0]"
+                            className="w-11 h-11 rounded-md bg-[#2A3445] hover:bg-[#2A3445] text-[#C5A46D] hover:text-white border border-[#2A3445] inline-flex items-center justify-center transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F6F0]"
                         >
                             <span className="sr-only">{name}</span>
                             <Icon className="w-5 h-5" />

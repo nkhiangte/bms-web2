@@ -10,8 +10,8 @@ const { Link } = ReactRouterDOM as any;
 interface StudentLifePageProps { user: User | null; }
 
 const GeneralActivityCard: React.FC<{ id: string; title: string; description: string; link?: string; user: User | null }> = ({ id, title, description, link, user }) => (
-    <article className="p-7 bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col h-full">
-        <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49]">
+    <article className="p-7 bg-white border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+        <h2 className="font-serif-editorial text-2xl font-bold text-[#2A3445]">
             <EditableContent id={`${id}_title`} defaultContent={title} type="text" user={user} />
         </h2>
         <div className="mt-3 text-[#252A32]/82 flex-grow leading-relaxed">
@@ -20,7 +20,7 @@ const GeneralActivityCard: React.FC<{ id: string; title: string; description: st
         {link && (
             <Link
                 to={link}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#8C6D3B] hover:text-[#142B49] transition-colors self-start"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#8C6D3B] hover:text-[#2A3445] transition-colors self-start"
             >
                 <span>Learn More</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -30,12 +30,12 @@ const GeneralActivityCard: React.FC<{ id: string; title: string; description: st
 );
 
 const ClubSection: React.FC<{ id: string; icon: React.ReactNode; title: string; defaultContent: string; link?: string; user: User | null }> = ({ id, icon, title, defaultContent, link, user }) => (
-    <article className="p-6 sm:p-8 bg-white border border-[#142B49]/12 rounded-xl hover:border-[#C5A46D] shadow-sm transition-colors flex flex-col sm:flex-row gap-5 items-start">
-        <div className="w-12 h-12 rounded-lg bg-[#F8F6F0] border border-[#C5A46D]/45 flex items-center justify-center text-[#142B49] flex-shrink-0">
+    <article className="p-6 sm:p-8 bg-white border border-[#2A3445]/12 rounded-xl hover:border-[#C5A46D] shadow-sm transition-colors flex flex-col sm:flex-row gap-5 items-start">
+        <div className="w-12 h-12 rounded-lg bg-[#F8F6F0] border border-[#C5A46D]/45 flex items-center justify-center text-[#2A3445] flex-shrink-0">
             {icon}
         </div>
         <div className="flex-grow min-w-0">
-            <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#142B49]">
+            <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#2A3445]">
                 <EditableContent id={`${id}_title`} defaultContent={title} type="text" user={user} />
             </h3>
             <div className="mt-2.5 text-[#252A32]/82 space-y-3 leading-relaxed">
@@ -44,7 +44,7 @@ const ClubSection: React.FC<{ id: string; icon: React.ReactNode; title: string; 
             {link && (
                 <Link
                     to={link}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#8C6D3B] hover:text-[#142B49] transition-colors"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#8C6D3B] hover:text-[#2A3445] transition-colors"
                 >
                     <span>Explore Program</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -108,7 +108,7 @@ const StudentLifePage: React.FC<StudentLifePageProps> = ({ user }) => {
                             <Compass className="w-4 h-4" aria-hidden="true" />
                             <span>Co-Curricular Programs</span>
                         </div>
-                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">
                             <EditableContent id="sl_clubs_heading" defaultContent="Clubs & Societies" type="text" user={user} />
                         </h2>
                     </div>

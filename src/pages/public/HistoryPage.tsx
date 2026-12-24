@@ -97,7 +97,7 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ user }) => {
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6D3B]">
                             Chronicle
                         </p>
-                        <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#142B49]">
+                        <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#2A3445]">
                             Our Journey Through the Years
                         </h2>
                         <div className="mt-4 h-[2px] w-14 bg-[#C5A46D]" />
@@ -128,8 +128,8 @@ const HistoryPage: React.FC<HistoryPageProps> = ({ user }) => {
                                         }`}
                                     />
 
-                                    <article className="bg-white border border-[#142B49]/10 rounded-xl p-6 sm:p-7 shadow-sm">
-                                        <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#142B49]">
+                                    <article className="bg-white border border-[#2A3445]/10 rounded-xl p-6 sm:p-7 shadow-sm">
+                                        <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#2A3445]">
                                             <EditableContent
                                                 id={milestone.titleId}
                                                 defaultContent={milestone.defaultTitle}

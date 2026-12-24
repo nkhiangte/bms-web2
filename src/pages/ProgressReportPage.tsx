@@ -967,7 +967,7 @@ const ProgressReportPage: React.FC<ProgressReportPageProps> = ({
     padding: 0;
     box-sizing: border-box;
     font-size: 8.5pt;
-    font-family: serif;
+    font-family: Arial, sans-serif;
     page-break-inside: avoid;
     break-inside: avoid;
     max-height: 284mm;
@@ -1078,7 +1078,7 @@ const ProgressReportPage: React.FC<ProgressReportPageProps> = ({
         id="progress-report-printable"
         className="container mx-auto bg-white p-6 my-4 shadow-lg print:w-full print:max-w-none print:my-0 print:shadow-none print:p-0"
       >
-        <div className="font-serif text-xs text-slate-900">
+        <div className="font-sans text-xs text-slate-900">
           {/* Progress report banner */}
           <div className="mb-1 text-center w-full">
             <img

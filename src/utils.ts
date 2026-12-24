@@ -1132,3 +1132,53 @@ export const exportStudentsToExcel = (students: Student[], gradeLabel: string, a
     link.click();
     document.body.removeChild(link);
 };
+
+export const shouldHideTitle = (title?: string): boolean => {
+    if (!title) return true;
+    const trimmed = title.trim();
+    if (!trimmed) return true;
+
+    const lower = trimmed.toLowerCase();
+    if (lower === 'untitled' || lower === 'image' || lower === 'photo' || lower === 'no title' || lower === 'default') {
+        return true;
+    }
+
+    // Has common image/video file extensions (.jpg, .jpeg, .png, .webp, etc.)
+    if (/\.(jpe?g|png|webp|gif|bmp|svg|heic|avif|mov|mp4|avi)$/i.test(trimmed)) {
+        return true;
+    }
+
+    // Camera / phone / messaging app filename patterns (IMG_..., IMG 2023..., DSC_..., WhatsApp Image...)
+    if (/^(img|dsc|vid|pxl|file|screenshot|whatsapp|photo|pic|dcim|frame|snap)[_\-\s\d]/i.test(trimmed)) {
+        return true;
+    }
+
+    // Long number sequences (5 or more digits in a row, like timestamps or camera date-codes: 20231210, 46376991...)
+    if (/\d{5,}/.test(trimmed)) {
+        return true;
+    }
+
+    // Starts with digits followed by symbols/letters/spaces (e.g. "17123456789", "20231210_123456", "46376991...")
+    if (/^\d+[\s\w.-]*$/.test(trimmed) && trimmed.length > 5) {
+        return true;
+    }
+
+    // Facebook / CDN style IDs like "463769912132009286850096 5163845399093444608 n" or "..._n"
+    if (/[_\s]n$/i.test(trimmed) && /\d{4,}/.test(trimmed)) {
+        return true;
+    }
+
+    // High proportion of digits or code-like characters
+    const digitCount = (trimmed.match(/\d/g) || []).length;
+    if (digitCount > 0 && digitCount / trimmed.length > 0.3) {
+        return true;
+    }
+
+    // Long unbroken string with no spaces (e.g., hash, UUID, or raw filename)
+    if (trimmed.length > 18 && !trimmed.includes(' ')) {
+        return true;
+    }
+
+    return false;
+};
+

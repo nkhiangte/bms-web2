@@ -147,7 +147,7 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
     if (variant === 'stats-strip') {
         return (
             <div className={`grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto text-white ${className}`}>
-                <div className="flex items-center justify-center sm:justify-start gap-3 bg-[#132D52] px-4 py-3 rounded-xl border border-[#C9A84C]/30">
+                <div className="flex items-center justify-center sm:justify-start gap-3 bg-[#2A3445] px-4 py-3 rounded-xl border border-[#C9A84C]/30">
                     <Users className="w-5 h-5 text-[#DFC06B] flex-shrink-0" />
                     <div className="text-left">
                         <div className="text-[11px] uppercase tracking-wider text-[#DFC06B] font-bold">
@@ -159,7 +159,7 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
                     </div>
                 </div>
 
-                <div className="flex items-center justify-center sm:justify-start gap-3 bg-[#132D52] px-4 py-3 rounded-xl border border-[#C9A84C]/30">
+                <div className="flex items-center justify-center sm:justify-start gap-3 bg-[#2A3445] px-4 py-3 rounded-xl border border-[#C9A84C]/30">
                     <Eye className="w-5 h-5 text-[#DFC06B] flex-shrink-0" />
                     <div className="text-left">
                         <div className="text-[11px] uppercase tracking-wider text-[#DFC06B] font-bold">
@@ -171,7 +171,7 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
                     </div>
                 </div>
 
-                <div className="flex items-center justify-center sm:justify-start gap-3 bg-[#132D52] px-4 py-3 rounded-xl border border-[#C9A84C]/30">
+                <div className="flex items-center justify-center sm:justify-start gap-3 bg-[#2A3445] px-4 py-3 rounded-xl border border-[#C9A84C]/30">
                     <Calendar className="w-5 h-5 text-[#DFC06B] flex-shrink-0" />
                     <div className="text-left">
                         <div className="text-[11px] uppercase tracking-wider text-[#DFC06B] font-bold">
@@ -189,7 +189,7 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
     // ── Variant: Compact (Footer) ──────────────────────────────────────────────
     if (variant === 'compact') {
         return (
-            <div className={`inline-flex items-center gap-3 px-3.5 py-1.5 rounded-lg bg-[#0B1F3A] border border-[#C9A84C]/40 text-xs text-white/90 ${className}`}>
+            <div className={`inline-flex items-center gap-3 px-3.5 py-1.5 rounded-lg bg-[#2A3445] border border-[#C9A84C]/40 text-xs text-white/90 ${className}`}>
                 <span className="font-semibold text-[#DFC06B] font-tabular">{stats.activeNow} online</span>
                 <span className="text-[#C9A84C]/50">|</span>
                 <div className="flex items-center gap-1.5">
@@ -202,7 +202,7 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
 
     // ── Variant: Banner (Home Page) ───────────────────────────────────────────
     return (
-        <section className={`py-12 sm:py-14 bg-[#0B1F3A] text-white border-y border-[#C9A84C]/30 ${className}`}>
+        <section className={`py-12 sm:py-14 bg-[#2A3445] text-white border-y border-[#C9A84C]/30 ${className}`}>
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="max-w-5xl mx-auto bg-[#07162B] border border-[#C9A84C]/40 rounded-2xl p-5 sm:p-8 shadow-xl">
                     {/* Header bar */}
@@ -219,7 +219,7 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
                             </p>
                         </div>
 
-                        <div className="flex items-center gap-3 bg-[#132D52] border border-[#C9A84C]/40 px-4 py-2.5 rounded-xl self-start sm:self-auto">
+                        <div className="flex items-center gap-3 bg-[#2A3445] border border-[#C9A84C]/40 px-4 py-2.5 rounded-xl self-start sm:self-auto">
                             <Globe className="w-5 h-5 text-[#DFC06B]" />
                             <div>
                                 <div className="text-[11px] uppercase tracking-wider text-[#DFC06B] font-bold">Online Now</div>
@@ -236,11 +236,11 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
                             Total Verified Website Visits
                         </span>
 
-                        <div className="flex items-center gap-1.5 sm:gap-2 p-2.5 sm:p-3.5 bg-[#0B1F3A] border border-[#C9A84C]/50 rounded-xl">
+                        <div className="flex items-center gap-1.5 sm:gap-2 p-2.5 sm:p-3.5 bg-[#2A3445] border border-[#C9A84C]/50 rounded-xl">
                             {formattedDigits.map((digit, idx) => (
                                 <div
                                     key={idx}
-                                    className="w-9 sm:w-12 h-12 sm:h-16 bg-[#132D52] border border-[#C9A84C]/40 rounded-lg flex items-center justify-center text-xl sm:text-3xl font-extrabold font-tabular text-[#DFC06B]"
+                                    className="w-9 sm:w-12 h-12 sm:h-16 bg-[#2A3445] border border-[#C9A84C]/40 rounded-lg flex items-center justify-center text-xl sm:text-3xl font-extrabold font-tabular text-[#DFC06B]"
                                 >
                                     {digit}
                                 </div>
@@ -250,8 +250,8 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
 
                     {/* Breakdown Cards */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-5 border-t border-[#C9A84C]/25">
-                        <div className="bg-[#132D52] border border-[#C9A84C]/25 p-4 rounded-xl flex items-center gap-3.5">
-                            <div className="p-2.5 bg-[#0B1F3A] text-[#DFC06B] rounded-lg border border-[#C9A84C]/35">
+                        <div className="bg-[#2A3445] border border-[#C9A84C]/25 p-4 rounded-xl flex items-center gap-3.5">
+                            <div className="p-2.5 bg-[#2A3445] text-[#DFC06B] rounded-lg border border-[#C9A84C]/35">
                                 <Eye className="w-5 h-5" />
                             </div>
                             <div>
@@ -262,8 +262,8 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
                             </div>
                         </div>
 
-                        <div className="bg-[#132D52] border border-[#C9A84C]/25 p-4 rounded-xl flex items-center gap-3.5">
-                            <div className="p-2.5 bg-[#0B1F3A] text-[#DFC06B] rounded-lg border border-[#C9A84C]/35">
+                        <div className="bg-[#2A3445] border border-[#C9A84C]/25 p-4 rounded-xl flex items-center gap-3.5">
+                            <div className="p-2.5 bg-[#2A3445] text-[#DFC06B] rounded-lg border border-[#C9A84C]/35">
                                 <Calendar className="w-5 h-5" />
                             </div>
                             <div>
@@ -274,8 +274,8 @@ export const SiteVisitorCounter: React.FC<SiteVisitorCounterProps> = ({
                             </div>
                         </div>
 
-                        <div className="bg-[#132D52] border border-[#C9A84C]/25 p-4 rounded-xl flex items-center gap-3.5">
-                            <div className="p-2.5 bg-[#0B1F3A] text-[#DFC06B] rounded-lg border border-[#C9A84C]/35">
+                        <div className="bg-[#2A3445] border border-[#C9A84C]/25 p-4 rounded-xl flex items-center gap-3.5">
+                            <div className="p-2.5 bg-[#2A3445] text-[#DFC06B] rounded-lg border border-[#C9A84C]/35">
                                 <Users className="w-5 h-5" />
                             </div>
                             <div>

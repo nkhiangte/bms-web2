@@ -21,7 +21,7 @@ import LatestNewsBannerSection, {
     FALLBACK_NEWS,
 } from '@/components/LatestNewsBannerSection';
 import SocialMediaPlugins from '@/components/SocialMediaPlugins';
-import { formatDateForNews } from '@/utils';
+import { formatDateForNews, shouldHideTitle } from '@/utils';
 
 const { Link } = ReactRouterDOM as any;
 
@@ -265,10 +265,16 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                     type?: string;
                                 }>).find(item => item.type !== 'video' && item.imageSrc);
                                 if (firstImage?.imageSrc) {
+                                    const fallbackTile = FALLBACK_LIFE_TILES.find(f => f.category === entry.category);
+                                    const rawTitle = firstImage.title?.trim();
+                                    const cleanTitle = rawTitle && !shouldHideTitle(rawTitle)
+                                        ? rawTitle
+                                        : (fallbackTile?.title || entry.category);
+
                                     fetchedByCategory[entry.category] = {
                                         id: firstImage.id || entry.docId,
                                         src: firstImage.imageSrc,
-                                        title: firstImage.title || entry.category,
+                                        title: cleanTitle,
                                         category: entry.category,
                                     };
                                 }
@@ -326,11 +332,11 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
 <meta charset="UTF-8" />
 <title>Bethel Mission School, Champhai - Admission Prospectus 2027</title>
 <style>
-  body { font-family: Arial, sans-serif; color: #142B49; max-width: 780px; margin: 32px auto; padding: 24px; line-height: 1.6; }
-  .header { background: #142B49; color: #FFFFFF; padding: 24px; border-bottom: 4px solid #C5A46D; text-align: center; }
+  body { font-family: Arial, sans-serif; color: #2A3445; max-width: 780px; margin: 32px auto; padding: 24px; line-height: 1.6; }
+  .header { background: #2A3445; color: #FFFFFF; padding: 24px; border-bottom: 4px solid #C5A46D; text-align: center; }
   .header h1 { margin: 0; font-size: 24px; }
   .motto { color: #C5A46D; font-style: italic; margin: 6px 0 0; }
-  h2 { color: #142B49; border-bottom: 2px solid #C5A46D; padding-bottom: 4px; margin-top: 24px; font-size: 18px; }
+  h2 { color: #2A3445; border-bottom: 2px solid #C5A46D; padding-bottom: 4px; margin-top: 24px; font-size: 18px; }
   ul { padding-left: 20px; }
   .box { background: #F8F6F0; border: 1px solid #C5A46D; padding: 14px; border-radius: 6px; margin-top: 12px; }
 </style>
@@ -419,18 +425,18 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
             {/* Lightbox Modal for Campus Gallery */}
             {lightboxPhoto && (
                 <div
-                    className="fixed inset-0 z-50 bg-[#142B49]/95 flex items-center justify-center p-4"
+                    className="fixed inset-0 z-50 bg-[#2A3445]/95 flex items-center justify-center p-4"
                     onClick={() => setLightboxPhoto(null)}
                 >
                     <div
-                        className="relative max-w-4xl w-full bg-[#142B49] border border-[#C5A46D]/60 rounded-lg overflow-hidden shadow-2xl"
+                        className="relative max-w-4xl w-full bg-[#2A3445] border border-[#C5A46D]/60 rounded-lg overflow-hidden shadow-2xl"
                         onClick={e => e.stopPropagation()}
                     >
                         <button
                             type="button"
                             onClick={() => setLightboxPhoto(null)}
                             aria-label="Close photo"
-                            className="absolute top-3 right-3 z-10 w-10 h-10 rounded-md bg-[#142B49]/90 text-white hover:text-[#C5A46D] text-2xl flex items-center justify-center border border-[#C5A46D]/50 cursor-pointer"
+                            className="absolute top-3 right-3 z-10 w-10 h-10 rounded-md bg-[#2A3445]/90 text-white hover:text-[#C5A46D] text-2xl flex items-center justify-center border border-[#C5A46D]/50 cursor-pointer"
                         >
                             &times;
                         </button>
@@ -438,7 +444,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                             src={lightboxPhoto.src}
                             alt={lightboxPhoto.title}
                             referrerPolicy="no-referrer"
-                            className="w-full max-h-[76vh] object-contain bg-[#0E2038]"
+                            className="w-full max-h-[76vh] object-contain bg-[#2A3445]"
                             onError={e => {
                                 (e.currentTarget as HTMLImageElement).src = CAMPUS_PHOTO_LOCAL;
                             }}
@@ -448,7 +454,9 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                 <p className="text-xs font-bold uppercase tracking-widest text-[#C5A46D]">
                                     {lightboxPhoto.category}
                                 </p>
-                                <p className="text-base font-bold text-white mt-0.5">{lightboxPhoto.title}</p>
+                                {lightboxPhoto.title && !shouldHideTitle(lightboxPhoto.title) && (
+                                    <p className="text-base font-bold text-white mt-0.5">{lightboxPhoto.title}</p>
+                                )}
                             </div>
                             <Link
                                 to="/gallery"
@@ -464,7 +472,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
             {/* ── A. HERO SECTION ── */}
             <section
                 aria-label="Bethel Mission School Hero"
-                className="relative bg-[#142B49] text-white overflow-hidden py-8 sm:py-10 border-b border-[#C5A46D]/30"
+                className="relative bg-[#2A3445] text-white overflow-hidden py-8 sm:py-10 border-b border-[#C5A46D]/30"
             >
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fade-in-up">
@@ -488,7 +496,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                             <button
                                 type="button"
                                 onClick={scrollToIntro}
-                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-bold text-xs sm:text-sm rounded-md transition-colors shadow-lg cursor-pointer w-full sm:w-auto"
+                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445] font-bold text-xs sm:text-sm rounded-md transition-colors shadow-lg cursor-pointer w-full sm:w-auto"
                             >
                                 <span>Explore Our School</span>
                                 <ArrowRight className="w-4 h-4" />
@@ -496,7 +504,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
 
                             <Link
                                 to="/admissions"
-                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-white/10 hover:bg-white text-white hover:text-[#142B49] font-bold text-xs sm:text-sm rounded-md border border-[#F8F6F0]/60 transition-colors w-full sm:w-auto text-center"
+                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-white/10 hover:bg-white text-white hover:text-[#2A3445] font-bold text-xs sm:text-sm rounded-md border border-[#F8F6F0]/60 transition-colors w-full sm:w-auto text-center"
                             >
                                 <span>Admissions 2027</span>
                             </Link>
@@ -513,11 +521,11 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
             {/* ── C. SCHOOL HIGHLIGHTS (VERIFIED INSTITUTIONAL FACTS ONLY) ── */}
             <section
                 aria-label="School Highlights"
-                className="bg-white border-y border-[#142B49]/12 py-12 sm:py-16"
+                className="bg-white border-y border-[#2A3445]/12 py-12 sm:py-16"
             >
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                     <RevealSection>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-[#142B49]/12">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-[#2A3445]/12">
                             {schoolHighlights.map(item => (
                                 <div
                                     key={item.label}
@@ -526,7 +534,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                     <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
                                         {item.label}
                                     </p>
-                                    <p className="font-serif-editorial mt-1.5 text-xl sm:text-2xl font-bold text-[#142B49]">
+                                    <p className="font-serif-editorial mt-1.5 text-xl sm:text-2xl font-bold text-[#2A3445]">
                                         {item.value}
                                     </p>
                                 </div>
@@ -546,7 +554,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                             {/* Asymmetrical Framed Photography */}
                             <div className="lg:col-span-6">
-                                <div className="relative overflow-hidden rounded-md shadow-xl border border-[#142B49]/12 bg-[#142B49]">
+                                <div className="relative overflow-hidden rounded-md shadow-xl border border-[#2A3445]/12 bg-[#2A3445]">
                                     <img
                                         src={CAMPUS_PHOTO_LOCAL}
                                         alt="Students and teachers at Bethel Mission School, Bethel Veng, Champhai"
@@ -562,7 +570,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
                                     Bethel Veng, Champhai &middot; Mizoram
                                 </p>
-                                <h2 className="font-serif-editorial mt-3 text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#142B49] leading-[1.18]">
+                                <h2 className="font-serif-editorial mt-3 text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#2A3445] leading-[1.18]">
                                     More Than Education.
                                     <span className="block">A Foundation for Life.</span>
                                 </h2>
@@ -573,21 +581,21 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                         Established in 1996 in Bethel Veng, Champhai, Bethel Mission School has dedicated three decades to shaping young minds through disciplined, value-anchored English-medium education from Nursery to Class X.
                                     </p>
                                     <p>
-                                        Guided by our enduring motto, <strong className="text-[#142B49] font-semibold">&ldquo;Service to God &amp; Men&rdquo;</strong>, we blend rigorous Mizoram Board of School Education (MBSE) academics with Christian character formation, structured hostel care, and vibrant co-curricular life.
+                                        Guided by our enduring motto, <strong className="text-[#2A3445] font-semibold">&ldquo;Service to God &amp; Men&rdquo;</strong>, we blend rigorous Mizoram Board of School Education (MBSE) academics with Christian character formation, structured hostel care, and vibrant co-curricular life.
                                     </p>
                                 </div>
 
-                                <div className="mt-8 pt-6 border-t border-[#142B49]/12 flex flex-wrap items-center gap-6">
+                                <div className="mt-8 pt-6 border-t border-[#2A3445]/12 flex flex-wrap items-center gap-6">
                                     <Link
                                         to="/about"
-                                        className="inline-flex items-center gap-2 text-sm font-bold text-[#142B49] hover:text-[#8C6D3B] transition-colors"
+                                        className="inline-flex items-center gap-2 text-sm font-bold text-[#2A3445] hover:text-[#8C6D3B] transition-colors"
                                     >
                                         <span>Read About Our Heritage</span>
                                         <ArrowRight className="w-4 h-4" />
                                     </Link>
                                     <Link
                                         to="/academics"
-                                        className="inline-flex items-center gap-2 text-sm font-bold text-[#142B49]/75 hover:text-[#142B49] transition-colors"
+                                        className="inline-flex items-center gap-2 text-sm font-bold text-[#2A3445]/75 hover:text-[#2A3445] transition-colors"
                                     >
                                         <span>Explore Academics</span>
                                         <ArrowRight className="w-4 h-4" />
@@ -607,7 +615,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
                                 Core Educational Pillars
                             </p>
-                            <h2 className="font-serif-editorial mt-2.5 text-3xl sm:text-4xl font-bold text-[#142B49] leading-tight">
+                            <h2 className="font-serif-editorial mt-2.5 text-3xl sm:text-4xl font-bold text-[#2A3445] leading-tight">
                                 Why Choose Bethel Mission School?
                             </h2>
                             <div className="mt-4 h-[2px] w-16 bg-[#C5A46D]" />
@@ -619,9 +627,9 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                 return (
                                     <article
                                         key={item.title}
-                                        className="group bg-[#F8F6F0] rounded-md border border-[#142B49]/12 border-t-2 border-t-[#C5A46D] overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
+                                        className="group bg-[#F8F6F0] rounded-md border border-[#2A3445]/12 border-t-2 border-t-[#C5A46D] overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
                                     >
-                                        <div className="aspect-[16/10] w-full overflow-hidden bg-[#142B49]">
+                                        <div className="aspect-[16/10] w-full overflow-hidden bg-[#2A3445]">
                                             <img
                                                 src={item.photo}
                                                 alt={item.photoAlt}
@@ -638,9 +646,9 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                         <div className="p-6 flex-1 flex flex-col">
                                             <div className="flex items-center gap-2.5 mb-3">
                                                 <Icon className="w-4 h-4 text-[#8C6D3B] flex-shrink-0" />
-                                                <span className="h-px flex-1 bg-[#142B49]/12" />
+                                                <span className="h-px flex-1 bg-[#2A3445]/12" />
                                             </div>
-                                            <h3 className="font-serif-editorial text-xl font-bold text-[#142B49]">
+                                            <h3 className="font-serif-editorial text-xl font-bold text-[#2A3445]">
                                                 {item.title}
                                             </h3>
                                             <p className="mt-2.5 text-sm text-[#252A32]/80 leading-relaxed">
@@ -658,7 +666,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
             {/* ── F. ACADEMIC ACHIEVEMENTS — EXCELLENCE THAT INSPIRES ── */}
             <section
                 aria-labelledby="achievements-heading"
-                className="py-20 sm:py-28 bg-[#142B49] text-[#F8F6F0]"
+                className="py-20 sm:py-28 bg-[#2A3445] text-[#F8F6F0]"
             >
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                     <RevealSection>
@@ -682,7 +690,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                             <div className="flex flex-wrap gap-3 flex-shrink-0">
                                 <Link
                                     to="/achievements/academic"
-                                    className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-bold text-sm rounded-md transition-colors whitespace-nowrap"
+                                    className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445] font-bold text-sm rounded-md transition-colors whitespace-nowrap"
                                 >
                                     <span>View MBSE HSLC Records</span>
                                     <ArrowRight className="w-4 h-4" />
@@ -714,7 +722,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                 {RANK_HOLDERS.map(ranker => (
                                     <figure
                                         key={ranker.name}
-                                        className="group bg-[#0E2038] border border-[#C5A46D]/35 hover:border-[#C5A46D] rounded-md overflow-hidden transition-all"
+                                        className="group bg-[#2A3445] border border-[#C5A46D]/35 hover:border-[#C5A46D] rounded-md overflow-hidden transition-all"
                                     >
                                         <div className="aspect-[4/5] w-full overflow-hidden bg-[#0A182B]">
                                             <img
@@ -765,7 +773,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                         className="group bg-[#F8F6F0] text-[#252A32] rounded-md overflow-hidden border border-[#C5A46D]/40 flex flex-col justify-between transition-all hover:-translate-y-1 shadow-md"
                                     >
                                         <div>
-                                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#0E2038]">
+                                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#2A3445]">
                                                 <img
                                                     src={honour.imageSrc}
                                                     alt={honour.title}
@@ -783,7 +791,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#8C6D3B]">
                                                     {honour.subtitle}
                                                 </p>
-                                                <h4 className="font-serif-editorial mt-1.5 text-lg font-bold text-[#142B49] group-hover:text-[#8C6D3B] transition-colors leading-snug">
+                                                <h4 className="font-serif-editorial mt-1.5 text-lg font-bold text-[#2A3445] group-hover:text-[#8C6D3B] transition-colors leading-snug">
                                                     {honour.title}
                                                 </h4>
                                                 <p className="mt-2 text-xs sm:text-sm text-[#252A32]/80 leading-relaxed">
@@ -791,7 +799,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                                 </p>
                                             </div>
                                         </div>
-                                        <div className="px-5 pb-4 pt-2 flex items-center gap-1.5 text-xs font-bold text-[#142B49]">
+                                        <div className="px-5 pb-4 pt-2 flex items-center gap-1.5 text-xs font-bold text-[#2A3445]">
                                             <span>View Program History</span>
                                             <ArrowRight className="w-3.5 h-3.5 text-[#8C6D3B]" />
                                         </div>
@@ -812,7 +820,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
                                     Campus &amp; Co-Curricular Spirit
                                 </p>
-                                <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#142B49]">
+                                <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#2A3445]">
                                     Life at Bethel
                                 </h2>
                                 <div className="mt-4 h-[2px] w-16 bg-[#C5A46D]" />
@@ -823,7 +831,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
 
                             <Link
                                 to="/gallery"
-                                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-white hover:bg-[#142B49] text-[#142B49] hover:text-white font-bold text-sm rounded-md border border-[#142B49]/30 transition-colors whitespace-nowrap self-start sm:self-auto"
+                                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-white hover:bg-[#2A3445] text-[#2A3445] hover:text-white font-bold text-sm rounded-md border border-[#2A3445]/30 transition-colors whitespace-nowrap self-start sm:self-auto"
                             >
                                 <span>View All Gallery</span>
                                 <ArrowRight className="w-4 h-4" />
@@ -849,7 +857,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                         key={tile.id}
                                         type="button"
                                         onClick={() => setLightboxPhoto(tile)}
-                                        className={`group relative overflow-hidden rounded-md border border-[#142B49]/15 bg-[#142B49] text-left cursor-pointer ${gridPlacement}`}
+                                        className={`group relative overflow-hidden rounded-md border border-[#2A3445]/15 bg-[#2A3445] text-left cursor-pointer ${gridPlacement}`}
                                     >
                                         <img
                                             src={tile.src}
@@ -865,15 +873,17 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                         />
                                         <div
                                             aria-hidden="true"
-                                            className="absolute inset-0 bg-gradient-to-t from-[#142B49]/90 via-[#142B49]/20 to-transparent"
+                                            className="absolute inset-0 bg-gradient-to-t from-[#2A3445]/90 via-[#2A3445]/20 to-transparent"
                                         />
                                         <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
                                             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C5A46D]">
                                                 {tile.category}
                                             </p>
-                                            <p className="mt-0.5 text-sm sm:text-base font-bold text-white leading-snug">
-                                                {tile.title}
-                                            </p>
+                                            {tile.title && !shouldHideTitle(tile.title) && (
+                                                <p className="mt-0.5 text-sm sm:text-base font-bold text-white leading-snug">
+                                                    {tile.title}
+                                                </p>
+                                            )}
                                         </div>
                                     </button>
                                 );
@@ -890,7 +900,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
                             {/* Principal Portrait */}
                             <div className="md:col-span-5 lg:col-span-4 flex justify-center md:justify-start">
-                                <div className="w-64 sm:w-72 md:w-full max-w-xs bg-[#F8F6F0] border border-[#142B49]/15 border-b-4 border-b-[#C5A46D] rounded-md overflow-hidden shadow-md">
+                                <div className="w-64 sm:w-72 md:w-full max-w-xs bg-[#F8F6F0] border border-[#2A3445]/15 border-b-4 border-b-[#C5A46D] rounded-md overflow-hidden shadow-md">
                                     {principalMember?.photographUrl && !principalImgError ? (
                                         <img
                                             src={principalMember.photographUrl}
@@ -901,7 +911,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                             className="w-full aspect-[4/5] object-cover object-top"
                                         />
                                     ) : !principalImgError ? (
-                                        <div className="w-full aspect-[4/5] bg-[#142B49] flex flex-col items-center justify-center p-8 text-center">
+                                        <div className="w-full aspect-[4/5] bg-[#2A3445] flex flex-col items-center justify-center p-8 text-center">
                                             <img
                                                 src={CREST_LOGO_LOCAL}
                                                 alt="Principal, Bethel Mission School"
@@ -915,7 +925,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                             </p>
                                         </div>
                                     ) : (
-                                        <div className="w-full aspect-[4/5] bg-[#142B49] flex items-center justify-center">
+                                        <div className="w-full aspect-[4/5] bg-[#2A3445] flex items-center justify-center">
                                             <UserIcon className="w-16 h-16 text-[#C5A46D]" />
                                         </div>
                                     )}
@@ -927,7 +937,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
                                     School Leadership
                                 </p>
-                                <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#142B49]">
+                                <h2 className="font-serif-editorial mt-2 text-3xl sm:text-4xl font-bold text-[#2A3445]">
                                     Principal&apos;s Message
                                 </h2>
                                 <div className="mt-4 h-[2px] w-16 bg-[#C5A46D]" />
@@ -944,8 +954,8 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                     </p>
                                 </blockquote>
 
-                                <div className="mt-7 pt-5 border-t border-[#142B49]/12">
-                                    <p className="font-serif-editorial text-xl font-bold text-[#142B49]">
+                                <div className="mt-7 pt-5 border-t border-[#2A3445]/12">
+                                    <p className="font-serif-editorial text-xl font-bold text-[#2A3445]">
                                         K. Malsawmdawngi
                                     </p>
                                     <p className="text-sm font-semibold text-[#8C6D3B] mt-0.5">
@@ -964,7 +974,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
             {/* ── J. ADMISSIONS 2027 BANNER ── */}
             <section
                 aria-labelledby="admissions-banner-heading"
-                className="py-16 sm:py-24 bg-[#142B49] text-white border-y border-[#C5A46D]/60"
+                className="py-16 sm:py-24 bg-[#2A3445] text-white border-y border-[#C5A46D]/60"
             >
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                     <RevealSection>
@@ -994,7 +1004,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                             <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
                                 <Link
                                     to="/admissions"
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-extrabold text-sm sm:text-base rounded-md transition-colors shadow-lg whitespace-nowrap"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445] font-extrabold text-sm sm:text-base rounded-md transition-colors shadow-lg whitespace-nowrap"
                                 >
                                     <span>Apply for Admission 2027</span>
                                     <ArrowRight className="w-4 h-4" />
@@ -1003,7 +1013,7 @@ const PublicHomePage: React.FC<PublicHomePageProps> = ({ news, user, staff = [] 
                                 <button
                                     type="button"
                                     onClick={handleDownloadProspectus}
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3.5 bg-white hover:bg-[#F8F6F0] text-[#142B49] font-bold text-sm sm:text-base rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3.5 bg-white hover:bg-[#F8F6F0] text-[#2A3445] font-bold text-sm sm:text-base rounded-md transition-colors whitespace-nowrap cursor-pointer"
                                 >
                                     <Download className="w-4 h-4" />
                                     <span>Download Prospectus</span>

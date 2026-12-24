@@ -42,8 +42,8 @@ const ContactPage: React.FC<ContactPageProps> = ({ user }) => {
     };
 
     const inputClasses =
-        'w-full rounded-lg border border-[#142B49]/20 bg-[#F8F6F0]/60 px-4 py-2.5 text-sm text-[#252A32] placeholder:text-[#252A32]/45 focus:border-[#142B49] focus:bg-white focus:outline-none transition-colors';
-    const labelClasses = 'block text-xs font-bold uppercase tracking-[0.14em] text-[#142B49] mb-2';
+        'w-full rounded-lg border border-[#2A3445]/20 bg-[#F8F6F0]/60 px-4 py-2.5 text-sm text-[#252A32] placeholder:text-[#252A32]/45 focus:border-[#2A3445] focus:bg-white focus:outline-none transition-colors';
+    const labelClasses = 'block text-xs font-bold uppercase tracking-[0.14em] text-[#2A3445] mb-2';
 
     return (
         <PublicPageShell
@@ -75,9 +75,9 @@ const ContactPage: React.FC<ContactPageProps> = ({ user }) => {
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                         <div className="lg:col-span-5 space-y-8">
-                            <div className="border-b border-[#142B49]/12 pb-7">
+                            <div className="border-b border-[#2A3445]/12 pb-7">
                                 <div className="flex items-start gap-4">
-                                    <div className="w-10 h-10 rounded-full bg-[#F8F6F0] border border-[#C5A46D]/50 text-[#142B49] flex items-center justify-center flex-shrink-0">
+                                    <div className="w-10 h-10 rounded-full bg-[#F8F6F0] border border-[#C5A46D]/50 text-[#2A3445] flex items-center justify-center flex-shrink-0">
                                         <MapPin className="w-4 h-4" aria-hidden="true" />
                                     </div>
                                     <div>
@@ -96,13 +96,13 @@ const ContactPage: React.FC<ContactPageProps> = ({ user }) => {
                                 </div>
                             </div>
 
-                            <div className="border-b border-[#142B49]/12 pb-7">
+                            <div className="border-b border-[#2A3445]/12 pb-7">
                                 <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-4">
                                     Get in Touch
                                 </h2>
                                 <div className="space-y-4">
                                     <div className="flex items-center gap-4">
-                                        <div className="w-10 h-10 rounded-full bg-[#F8F6F0] border border-[#C5A46D]/50 text-[#142B49] flex items-center justify-center flex-shrink-0">
+                                        <div className="w-10 h-10 rounded-full bg-[#F8F6F0] border border-[#C5A46D]/50 text-[#2A3445] flex items-center justify-center flex-shrink-0">
                                             <Phone className="w-4 h-4" aria-hidden="true" />
                                         </div>
                                         <span className="text-sm sm:text-base font-medium text-[#252A32] font-tabular">
@@ -115,7 +115,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ user }) => {
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-4">
-                                        <div className="w-10 h-10 rounded-full bg-[#F8F6F0] border border-[#C5A46D]/50 text-[#142B49] flex items-center justify-center flex-shrink-0">
+                                        <div className="w-10 h-10 rounded-full bg-[#F8F6F0] border border-[#C5A46D]/50 text-[#2A3445] flex items-center justify-center flex-shrink-0">
                                             <Mail className="w-4 h-4" aria-hidden="true" />
                                         </div>
                                         <span className="text-sm sm:text-base font-medium text-[#252A32]">
@@ -143,7 +143,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ user }) => {
                                             rel="noopener noreferrer"
                                             aria-label={label}
                                             title={label}
-                                            className="w-11 h-11 rounded-full border border-[#142B49]/20 bg-[#F8F6F0] text-[#142B49] flex items-center justify-center hover:border-[#C5A46D] hover:bg-[#142B49] hover:text-[#D3B683] transition-colors"
+                                            className="w-11 h-11 rounded-full border border-[#2A3445]/20 bg-[#F8F6F0] text-[#2A3445] flex items-center justify-center hover:border-[#C5A46D] hover:bg-[#2A3445] hover:text-[#D3B683] transition-colors"
                                         >
                                             <Icon className="w-5 h-5" />
                                         </a>
@@ -152,11 +152,11 @@ const ContactPage: React.FC<ContactPageProps> = ({ user }) => {
                             </div>
                         </div>
 
-                        <div className="lg:col-span-7 bg-[#F8F6F0] border border-[#142B49]/12 rounded-2xl p-6 sm:p-10">
+                        <div className="lg:col-span-7 bg-[#F8F6F0] border border-[#2A3445]/12 rounded-2xl p-6 sm:p-10">
                             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
                                 Inquiry Form
                             </p>
-                            <h2 className="font-serif-editorial mt-2 text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial mt-2 text-2xl sm:text-3xl font-bold text-[#2A3445]">
                                 Send a Message
                             </h2>
                             <div className="mt-4 h-[2px] w-12 bg-[#C5A46D] mb-7" />
@@ -164,7 +164,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ user }) => {
                             {isSubmitted ? (
                                 <div className="text-center py-10 bg-white border border-[#C5A46D]/40 rounded-xl px-6">
                                     <CheckCircle2 className="w-12 h-12 mx-auto text-[#8C6D3B]" aria-hidden="true" />
-                                    <h3 className="font-serif-editorial mt-4 text-2xl font-bold text-[#142B49]">
+                                    <h3 className="font-serif-editorial mt-4 text-2xl font-bold text-[#2A3445]">
                                         Message Sent!
                                     </h3>
                                     <p className="mt-2 text-sm text-[#252A32]/80">
@@ -173,7 +173,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ user }) => {
                                     <button
                                         type="button"
                                         onClick={() => setIsSubmitted(false)}
-                                        className="mt-6 min-h-[44px] px-5 py-2 rounded-lg border border-[#142B49]/25 text-sm font-semibold text-[#142B49] hover:bg-[#142B49] hover:text-white transition-colors"
+                                        className="mt-6 min-h-[44px] px-5 py-2 rounded-lg border border-[#2A3445]/25 text-sm font-semibold text-[#2A3445] hover:bg-[#2A3445] hover:text-white transition-colors"
                                     >
                                         Send another message
                                     </button>
@@ -236,7 +236,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ user }) => {
                                     </div>
                                     <button
                                         type="submit"
-                                        className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#142B49] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1C3B63] transition-colors cursor-pointer"
+                                        className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#2A3445] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2A3445] transition-colors cursor-pointer"
                                     >
                                         <Send className="w-4 h-4 text-[#C5A46D]" aria-hidden="true" />
                                         <span>Send via Email</span>

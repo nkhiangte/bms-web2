@@ -412,7 +412,7 @@ const LetterGeneratorPage: React.FC<{
             <div
               ref={letterRef}
               className="bg-white w-full h-max min-h-[141.4vw] md:min-h-[848px] lg:min-h-[1131px] p-12 shadow-xl print:shadow-none print:p-0 mx-auto"
-              style={{ fontFamily: "serif", color: "#000000" }}
+              style={{ fontFamily: "Arial, sans-serif", color: "#000000" }}
             >
               {/* Header */}
               <div

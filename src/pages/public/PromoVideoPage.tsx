@@ -1209,7 +1209,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
     };
 
     return (
-        <div className="min-h-screen bg-[#0E2038] text-white py-10 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-[#2A3445] text-white py-10 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto space-y-8">
                 {/* Header Banner */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#C5A46D]/30 pb-6">
@@ -1235,8 +1235,8 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                 isRecording 
                                 ? 'bg-[#8C6D3B] text-white animate-pulse' 
                                 : isGeneratingVoice
-                                ? 'bg-[#1C3B63] text-white/50 cursor-not-allowed'
-                                : 'bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49]'
+                                ? 'bg-[#2A3445] text-white/50 cursor-not-allowed'
+                                : 'bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445]'
                             }`}
                         >
                             <Download className="w-4 h-4" />
@@ -1251,7 +1251,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
 
                         <Link
                             to="/portal/dashboard"
-                            className="flex items-center gap-2 px-4 py-2.5 bg-[#1C3B63] hover:bg-[#244A7A] text-white font-medium text-sm rounded-xl border border-[#C5A46D]/40 transition"
+                            className="flex items-center gap-2 px-4 py-2.5 bg-[#2A3445] hover:bg-[#244A7A] text-white font-medium text-sm rounded-xl border border-[#C5A46D]/40 transition"
                         >
                             <LayoutDashboard className="w-4 h-4 text-[#D3B683]" />
                             <span>Open App Portal</span>
@@ -1263,15 +1263,15 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* Left Column: 9:16 Interactive Reel Player Phone Mockup */}
                     <div className="lg:col-span-5 flex flex-col items-center">
-                        <div className="w-full max-w-[360px] bg-[#142B49] border-4 border-[#244A7A] rounded-[44px] p-3.5 shadow-2xl relative overflow-hidden ring-1 ring-[#C5A46D]/30">
+                        <div className="w-full max-w-[360px] bg-[#2A3445] border-4 border-[#244A7A] rounded-[44px] p-3.5 shadow-2xl relative overflow-hidden ring-1 ring-[#C5A46D]/30">
                             {/* Phone Speaker Notch */}
-                            <div className="w-28 h-4 bg-[#1C3B63] rounded-full mx-auto mb-2 flex items-center justify-center">
-                                <div className="w-3 h-3 bg-[#0E2038] rounded-full mr-2"></div>
+                            <div className="w-28 h-4 bg-[#2A3445] rounded-full mx-auto mb-2 flex items-center justify-center">
+                                <div className="w-3 h-3 bg-[#2A3445] rounded-full mr-2"></div>
                                 <div className="w-10 h-1.5 bg-[#244A7A] rounded-full"></div>
                             </div>
 
                             {/* Canvas 9:16 Viewport */}
-                            <div className="relative aspect-[9/16] w-full bg-[#0E2038] rounded-[32px] overflow-hidden shadow-inner group">
+                            <div className="relative aspect-[9/16] w-full bg-[#2A3445] rounded-[32px] overflow-hidden shadow-inner group">
                                 <canvas
                                     ref={canvasRef}
                                     width={720}
@@ -1280,13 +1280,13 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                 />
 
                                 {/* Interactive Overlay Controls */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#0E2038]/60 via-transparent to-[#0E2038]/20 pointer-events-none" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#2A3445]/60 via-transparent to-[#2A3445]/20 pointer-events-none" />
 
                                 {/* Top Right Sound Toggle */}
                                 <button
                                     type="button"
                                     onClick={handleToggleMute}
-                                    className="absolute top-4 right-4 z-20 p-2.5 bg-[#0E2038]/80 hover:bg-[#142B49] text-white rounded-full backdrop-blur-md border border-[#C5A46D]/40 transition cursor-pointer"
+                                    className="absolute top-4 right-4 z-20 p-2.5 bg-[#2A3445]/80 hover:bg-[#2A3445] text-white rounded-full backdrop-blur-md border border-[#C5A46D]/40 transition cursor-pointer"
                                     title={isMuted ? "Unmute Audio" : "Mute Audio"}
                                 >
                                     {isMuted ? <VolumeX className="w-4 h-4 text-white/70" /> : <Volume2 className="w-4 h-4 text-[#D3B683]" />}
@@ -1296,9 +1296,9 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                 <button
                                     type="button"
                                     onClick={handleTogglePlay}
-                                    className="absolute inset-0 flex items-center justify-center bg-[#0E2038]/30 opacity-0 group-hover:opacity-100 transition-opacity z-10 cursor-pointer"
+                                    className="absolute inset-0 flex items-center justify-center bg-[#2A3445]/30 opacity-0 group-hover:opacity-100 transition-opacity z-10 cursor-pointer"
                                 >
-                                    <div className="p-4 bg-[#142B49]/90 rounded-full backdrop-blur-md text-[#D3B683] border border-[#C5A46D]/50 shadow-xl hover:scale-110 transition-transform">
+                                    <div className="p-4 bg-[#2A3445]/90 rounded-full backdrop-blur-md text-[#D3B683] border border-[#C5A46D]/50 shadow-xl hover:scale-110 transition-transform">
                                         {isPlaying ? <Pause className="w-8 h-8" /> : <Play className="w-8 h-8 ml-1" />}
                                     </div>
                                 </button>
@@ -1307,17 +1307,17 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                 <div className="absolute bottom-3 left-4 right-4 z-20 pointer-events-none flex items-end justify-between">
                                     <div className="space-y-1">
                                         <div className="flex items-center gap-1.5">
-                                            <div className="w-6 h-6 rounded-full bg-[#C5A46D] flex items-center justify-center font-bold text-[10px] text-[#142B49]">
+                                            <div className="w-6 h-6 rounded-full bg-[#C5A46D] flex items-center justify-center font-bold text-[10px] text-[#2A3445]">
                                                 BMS
                                             </div>
                                             <span className="font-bold text-xs text-white drop-shadow">bethel.app</span>
-                                            <span className="text-[9px] bg-[#C5A46D] text-[#142B49] px-1.5 py-0.5 rounded font-bold">Exam Results</span>
+                                            <span className="text-[9px] bg-[#C5A46D] text-[#2A3445] px-1.5 py-0.5 rounded font-bold">Exam Results</span>
                                         </div>
                                         <p className="text-[10px] text-white/90 line-clamp-1 drop-shadow">
                                             Bethel Mission School App • Instant exam results, marks &amp; report cards
                                         </p>
                                     </div>
-                                    <div className="text-[10px] font-tabular text-[#D3B683] bg-[#0E2038]/80 px-2 py-0.5 rounded backdrop-blur-sm">
+                                    <div className="text-[10px] font-tabular text-[#D3B683] bg-[#2A3445]/80 px-2 py-0.5 rounded backdrop-blur-sm">
                                         {currentTime.toFixed(1)}s / 30s
                                     </div>
                                 </div>
@@ -1328,7 +1328,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                 <button
                                     type="button"
                                     onClick={handleTogglePlay}
-                                    className="p-2.5 bg-[#1C3B63] hover:bg-[#244A7A] text-white rounded-xl transition cursor-pointer flex items-center gap-1.5 text-xs font-semibold border border-[#C5A46D]/30"
+                                    className="p-2.5 bg-[#2A3445] hover:bg-[#244A7A] text-white rounded-xl transition cursor-pointer flex items-center gap-1.5 text-xs font-semibold border border-[#C5A46D]/30"
                                 >
                                     {isPlaying ? <Pause className="w-4 h-4 text-[#D3B683]" /> : <Play className="w-4 h-4 text-[#D3B683]" />}
                                     <span>{isPlaying ? 'Pause' : 'Play'}</span>
@@ -1337,7 +1337,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                 <button
                                     type="button"
                                     onClick={handleRestart}
-                                    className="p-2.5 bg-[#1C3B63] hover:bg-[#244A7A] text-white rounded-xl transition cursor-pointer border border-[#C5A46D]/30"
+                                    className="p-2.5 bg-[#2A3445] hover:bg-[#244A7A] text-white rounded-xl transition cursor-pointer border border-[#C5A46D]/30"
                                     title="Replay from 00:00"
                                 >
                                     <RotateCcw className="w-4 h-4" />
@@ -1346,7 +1346,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                 <button
                                     type="button"
                                     onClick={handleToggleMute}
-                                    className="p-2.5 bg-[#1C3B63] hover:bg-[#244A7A] text-white rounded-xl transition cursor-pointer flex items-center gap-1.5 text-xs border border-[#C5A46D]/30"
+                                    className="p-2.5 bg-[#2A3445] hover:bg-[#244A7A] text-white rounded-xl transition cursor-pointer flex items-center gap-1.5 text-xs border border-[#C5A46D]/30"
                                 >
                                     {isMuted ? <VolumeX className="w-4 h-4 text-white/70" /> : <Volume2 className="w-4 h-4 text-[#D3B683]" />}
                                     <span>{isMuted ? 'Muted' : 'Audio On'}</span>
@@ -1356,7 +1356,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
 
                         {/* Direct Download Link after export */}
                         {downloadUrl && (
-                            <div className="mt-4 w-full max-w-[360px] p-3.5 bg-[#142B49] border border-[#C5A46D] rounded-2xl text-center space-y-2">
+                            <div className="mt-4 w-full max-w-[360px] p-3.5 bg-[#2A3445] border border-[#C5A46D] rounded-2xl text-center space-y-2">
                                 <p className="text-xs font-bold text-[#D3B683] flex items-center justify-center gap-1.5">
                                     <Check className="w-4 h-4 text-[#D3B683]" />
                                     <span>30s Exam Ad Video File Ready with Voiceover!</span>
@@ -1364,7 +1364,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                 <a
                                     href={downloadUrl}
                                     download={`Bethel_App_Exam_Results_Reel_Ad_${selectedLanguage.toUpperCase()}_${new Date().toISOString().split('T')[0]}.webm`}
-                                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] text-xs font-bold rounded-xl shadow transition"
+                                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445] text-xs font-bold rounded-xl shadow transition"
                                 >
                                     <Download className="w-3.5 h-3.5" />
                                     <span>Download Video File (.webm / .mp4)</span>
@@ -1376,10 +1376,10 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                     {/* Right Column: Scene Breakdown, Voiceover Studio, Controls */}
                     <div className="lg:col-span-7 space-y-6">
                         {/* Voiceover Audio Studio Card */}
-                        <div className="bg-[#142B49] border border-[#C5A46D]/40 rounded-2xl p-5 space-y-4 shadow-xl relative overflow-hidden">
+                        <div className="bg-[#2A3445] border border-[#C5A46D]/40 rounded-2xl p-5 space-y-4 shadow-xl relative overflow-hidden">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#244A7A] pb-3">
                                 <div className="flex items-center gap-2">
-                                    <div className="p-2 bg-[#1C3B63] text-[#D3B683] rounded-xl">
+                                    <div className="p-2 bg-[#2A3445] text-[#D3B683] rounded-xl">
                                         <Mic className="w-5 h-5" />
                                     </div>
                                     <div>
@@ -1389,7 +1389,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                 </div>
 
                                 <div className="flex items-center gap-2">
-                                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#1C3B63] text-[#D3B683] border border-[#C5A46D]/40 flex items-center gap-1.5">
+                                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#2A3445] text-[#D3B683] border border-[#C5A46D]/40 flex items-center gap-1.5">
                                         <span className="w-2 h-2 rounded-full bg-[#D3B683] animate-pulse" />
                                         <span>{voiceoverStatus}</span>
                                     </span>
@@ -1414,8 +1414,8 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                             disabled={isGeneratingVoice}
                                             className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
                                                 selectedLanguage === 'en'
-                                                ? 'bg-[#C5A46D] text-[#142B49] border-[#D3B683] shadow-md'
-                                                : 'bg-[#1C3B63] text-white border-[#244A7A] hover:bg-[#244A7A]'
+                                                ? 'bg-[#C5A46D] text-[#2A3445] border-[#D3B683] shadow-md'
+                                                : 'bg-[#2A3445] text-white border-[#244A7A] hover:bg-[#244A7A]'
                                             }`}
                                         >
                                             English (Exam Focus)
@@ -1429,8 +1429,8 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                             disabled={isGeneratingVoice}
                                             className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
                                                 selectedLanguage === 'mizo'
-                                                ? 'bg-[#C5A46D] text-[#142B49] border-[#D3B683] shadow-md'
-                                                : 'bg-[#1C3B63] text-white border-[#244A7A] hover:bg-[#244A7A]'
+                                                ? 'bg-[#C5A46D] text-[#2A3445] border-[#D3B683] shadow-md'
+                                                : 'bg-[#2A3445] text-white border-[#244A7A] hover:bg-[#244A7A]'
                                             }`}
                                         >
                                             Mizo Tawng (Exam Focus)
@@ -1453,7 +1453,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                         }}
                                         disabled={isGeneratingVoice}
                                         aria-label="Select AI Voice Character"
-                                        className="w-full bg-[#1C3B63] border border-[#C5A46D]/40 text-white text-xs font-semibold rounded-xl py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#C5A46D] cursor-pointer"
+                                        className="w-full bg-[#2A3445] border border-[#C5A46D]/40 text-white text-xs font-semibold rounded-xl py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#C5A46D] cursor-pointer"
                                     >
                                         <option value="Kore">Kore (Clear, Professional Female)</option>
                                         <option value="Fenrir">Fenrir (Deep, Confident Male)</option>
@@ -1480,7 +1480,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                         step="0.05"
                                         value={voiceoverVolume}
                                         onChange={(e) => setVoiceoverVolume(parseFloat(e.target.value))}
-                                        className="w-full h-1.5 bg-[#1C3B63] rounded-lg appearance-none cursor-pointer accent-[#C5A46D]"
+                                        className="w-full h-1.5 bg-[#2A3445] rounded-lg appearance-none cursor-pointer accent-[#C5A46D]"
                                     />
                                 </div>
 
@@ -1499,7 +1499,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                         step="0.02"
                                         value={musicVolume}
                                         onChange={(e) => setMusicVolume(parseFloat(e.target.value))}
-                                        className="w-full h-1.5 bg-[#1C3B63] rounded-lg appearance-none cursor-pointer accent-[#C5A46D]"
+                                        className="w-full h-1.5 bg-[#2A3445] rounded-lg appearance-none cursor-pointer accent-[#C5A46D]"
                                     />
                                 </div>
                             </div>
@@ -1510,7 +1510,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                     <button
                                         type="button"
                                         onClick={handleToggleSoloVoiceover}
-                                        className="px-3 py-1.5 bg-[#1C3B63] hover:bg-[#244A7A] text-white rounded-lg text-xs font-semibold border border-[#C5A46D]/30 flex items-center gap-1.5 transition cursor-pointer"
+                                        className="px-3 py-1.5 bg-[#2A3445] hover:bg-[#244A7A] text-white rounded-lg text-xs font-semibold border border-[#C5A46D]/30 flex items-center gap-1.5 transition cursor-pointer"
                                     >
                                         {isPlayingVoiceoverSolo ? <Pause className="w-3.5 h-3.5 text-[#D3B683]" /> : <Play className="w-3.5 h-3.5 text-[#D3B683]" />}
                                         <span>{isPlayingVoiceoverSolo ? 'Stop VO Solo' : 'Listen VO Solo'}</span>
@@ -1520,7 +1520,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                         type="button"
                                         onClick={() => loadVoiceover(selectedLanguage, selectedVoice)}
                                         disabled={isGeneratingVoice}
-                                        className="px-3 py-1.5 bg-[#1C3B63] hover:bg-[#244A7A] text-white rounded-lg text-xs font-semibold border border-[#C5A46D]/30 flex items-center gap-1.5 transition cursor-pointer"
+                                        className="px-3 py-1.5 bg-[#2A3445] hover:bg-[#244A7A] text-white rounded-lg text-xs font-semibold border border-[#C5A46D]/30 flex items-center gap-1.5 transition cursor-pointer"
                                     >
                                         <RefreshCw className={`w-3.5 h-3.5 text-[#D3B683] ${isGeneratingVoice ? 'animate-spin' : ''}`} />
                                         <span>Re-synthesize Voice</span>
@@ -1538,7 +1538,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                     <button
                                         type="button"
                                         onClick={() => fileInputRef.current?.click()}
-                                        className="px-3 py-1.5 bg-[#1C3B63] hover:bg-[#244A7A] text-white rounded-lg text-xs font-semibold border border-[#C5A46D]/30 flex items-center gap-1.5 transition cursor-pointer"
+                                        className="px-3 py-1.5 bg-[#2A3445] hover:bg-[#244A7A] text-white rounded-lg text-xs font-semibold border border-[#C5A46D]/30 flex items-center gap-1.5 transition cursor-pointer"
                                         title="Upload an MP3 or WAV file recorded by school staff"
                                     >
                                         <Upload className="w-3.5 h-3.5 text-[#D3B683]" />
@@ -1549,13 +1549,13 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                         </div>
 
                         {/* 5-Scene Timeline Selector */}
-                        <div className="bg-[#142B49] border border-[#244A7A] rounded-2xl p-5 space-y-4 shadow-xl">
+                        <div className="bg-[#2A3445] border border-[#244A7A] rounded-2xl p-5 space-y-4 shadow-xl">
                             <div className="flex items-center justify-between">
                                 <h3 className="font-bold text-white text-base flex items-center gap-2">
                                     <Layers className="w-4 h-4 text-[#D3B683]" />
                                     <span>30-Second Exam &amp; Result Ad Timeline</span>
                                 </h3>
-                                <span className="text-xs font-tabular text-[#142B49] bg-[#D3B683] px-2.5 py-0.5 rounded-full font-bold">
+                                <span className="text-xs font-tabular text-[#2A3445] bg-[#D3B683] px-2.5 py-0.5 rounded-full font-bold">
                                     Active: Scene {activeSceneIndex + 1} of 5
                                 </span>
                             </div>
@@ -1571,8 +1571,8 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                             onClick={() => handleSeekToScene(scene)}
                                             className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                                                 isActive
-                                                ? 'bg-[#1C3B63] border-[#C5A46D] ring-2 ring-[#C5A46D]/40'
-                                                : 'bg-[#0E2038] border-[#244A7A] hover:bg-[#1C3B63] text-white/80'
+                                                ? 'bg-[#2A3445] border-[#C5A46D] ring-2 ring-[#C5A46D]/40'
+                                                : 'bg-[#2A3445] border-[#244A7A] hover:bg-[#2A3445] text-white/80'
                                             }`}
                                         >
                                             <div className="flex items-center justify-between w-full text-[10px] font-tabular text-[#D3B683] mb-1">
@@ -1589,13 +1589,13 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                             </div>
 
                             {/* Active Scene Highlights */}
-                            <div className="p-4 bg-[#0E2038] rounded-xl border border-[#244A7A] space-y-3">
+                            <div className="p-4 bg-[#2A3445] rounded-xl border border-[#244A7A] space-y-3">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold uppercase tracking-wider text-white/70">
                                         Scene {activeSceneIndex + 1} Featured Functionality
                                     </span>
                                     <span 
-                                        className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#1C3B63] text-[#D3B683] border border-[#C5A46D]/40"
+                                        className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#2A3445] text-[#D3B683] border border-[#C5A46D]/40"
                                     >
                                         {APP_SCENES[activeSceneIndex].badge}
                                     </span>
@@ -1605,7 +1605,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
 
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[#244A7A]">
                                     {APP_SCENES[activeSceneIndex].appFeatures.map((feat, i) => (
-                                        <div key={i} className="p-2.5 bg-[#142B49] rounded-lg border border-[#244A7A] space-y-1">
+                                        <div key={i} className="p-2.5 bg-[#2A3445] rounded-lg border border-[#244A7A] space-y-1">
                                             <div className="text-xs font-bold text-white flex items-center gap-1.5">
                                                 <span>{feat.icon}</span>
                                                 <span className="line-clamp-1">{feat.label}</span>
@@ -1618,13 +1618,13 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                         </div>
 
                         {/* Script & Meta Ads Resource Tabs */}
-                        <div className="bg-[#142B49] border border-[#244A7A] rounded-2xl overflow-hidden shadow-xl">
-                            <div className="flex border-b border-[#244A7A] bg-[#0E2038] p-1.5 gap-1">
+                        <div className="bg-[#2A3445] border border-[#244A7A] rounded-2xl overflow-hidden shadow-xl">
+                            <div className="flex border-b border-[#244A7A] bg-[#2A3445] p-1.5 gap-1">
                                 <button
                                     type="button"
                                     onClick={() => setActiveTab('preview')}
                                     className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer ${
-                                        activeTab === 'preview' ? 'bg-[#C5A46D] text-[#142B49]' : 'text-white/70 hover:text-white'
+                                        activeTab === 'preview' ? 'bg-[#C5A46D] text-[#2A3445]' : 'text-white/70 hover:text-white'
                                     }`}
                                 >
                                     Shot Breakdown
@@ -1633,7 +1633,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                     type="button"
                                     onClick={() => setActiveTab('script')}
                                     className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer ${
-                                        activeTab === 'script' ? 'bg-[#C5A46D] text-[#142B49]' : 'text-white/70 hover:text-white'
+                                        activeTab === 'script' ? 'bg-[#C5A46D] text-[#2A3445]' : 'text-white/70 hover:text-white'
                                     }`}
                                 >
                                     English Script
@@ -1642,7 +1642,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                     type="button"
                                     onClick={() => setActiveTab('mizo')}
                                     className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer ${
-                                        activeTab === 'mizo' ? 'bg-[#C5A46D] text-[#142B49]' : 'text-white/70 hover:text-white'
+                                        activeTab === 'mizo' ? 'bg-[#C5A46D] text-[#2A3445]' : 'text-white/70 hover:text-white'
                                     }`}
                                 >
                                     Mizo Script
@@ -1651,7 +1651,7 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                     type="button"
                                     onClick={() => setActiveTab('meta-ads')}
                                     className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer ${
-                                        activeTab === 'meta-ads' ? 'bg-[#C5A46D] text-[#142B49]' : 'text-white/70 hover:text-white'
+                                        activeTab === 'meta-ads' ? 'bg-[#C5A46D] text-[#2A3445]' : 'text-white/70 hover:text-white'
                                     }`}
                                 >
                                     Reel Ad Copy &amp; Kit
@@ -1665,27 +1665,27 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                             The 30-second ad sequence strongly showcases examination workflows and instant result transparency:
                                         </div>
                                         <div className="space-y-2 text-xs">
-                                            <div className="p-2.5 bg-[#0E2038] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
+                                            <div className="p-2.5 bg-[#2A3445] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
                                                 <span className="font-tabular text-[#D3B683]">[00:00 - 00:06]</span>
                                                 <span className="text-white font-medium">Sleek Home UI &amp; instant 1-tap navigation dock with Exam badge</span>
                                                 <span className="text-[#D3B683] font-bold">Scene 1</span>
                                             </div>
-                                            <div className="p-2.5 bg-[#0E2038] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
+                                            <div className="p-2.5 bg-[#2A3445] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
                                                 <span className="font-tabular text-[#D3B683]">[00:06 - 00:12]</span>
                                                 <span className="text-white font-medium">Student Marksheet: Math 96, Science 94, Rank #1 &amp; 1-Click PDF Report Card</span>
                                                 <span className="text-[#D3B683] font-bold">Scene 2 (Spotlight)</span>
                                             </div>
-                                            <div className="p-2.5 bg-[#0E2038] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
+                                            <div className="p-2.5 bg-[#2A3445] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
                                                 <span className="font-tabular text-[#D3B683]">[00:12 - 00:18]</span>
                                                 <span className="text-white font-medium">Teacher Exam Portal: Rapid marks entry, auto-grading &amp; 1-click publish</span>
                                                 <span className="text-[#D3B683] font-bold">Scene 3 (Spotlight)</span>
                                             </div>
-                                            <div className="p-2.5 bg-[#0E2038] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
+                                            <div className="p-2.5 bg-[#2A3445] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
                                                 <span className="font-tabular text-[#D3B683]">[00:18 - 00:24]</span>
                                                 <span className="text-white font-medium">10-Second UPI fee payment &amp; daily attendance notifications</span>
                                                 <span className="text-[#D3B683] font-bold">Scene 4</span>
                                             </div>
-                                            <div className="p-2.5 bg-[#0E2038] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
+                                            <div className="p-2.5 bg-[#2A3445] rounded-lg border border-[#244A7A] flex items-center justify-between gap-2">
                                                 <span className="font-tabular text-[#D3B683]">[00:24 - 00:30]</span>
                                                 <span className="text-white font-medium">Open bms04.com and install app on phone home screen</span>
                                                 <span className="text-[#D3B683] font-bold">Scene 5</span>
@@ -1704,14 +1704,14 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                             <button
                                                 type="button"
                                                 onClick={() => handleCopy(ENGLISH_VOICEOVER_TEXT, 'en_script')}
-                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1C3B63] hover:bg-[#244A7A] text-xs font-semibold text-white rounded-lg transition cursor-pointer"
+                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2A3445] hover:bg-[#244A7A] text-xs font-semibold text-white rounded-lg transition cursor-pointer"
                                             >
                                                 {copiedKey === 'en_script' ? <Check className="w-3.5 h-3.5 text-[#D3B683]" /> : <Copy className="w-3.5 h-3.5" />}
                                                 <span>{copiedKey === 'en_script' ? 'Copied' : 'Copy Script'}</span>
                                             </button>
                                         </div>
 
-                                        <div className="p-4 bg-[#0E2038] rounded-xl border border-[#244A7A] space-y-2 text-sm text-white/90 leading-relaxed">
+                                        <div className="p-4 bg-[#2A3445] rounded-xl border border-[#244A7A] space-y-2 text-sm text-white/90 leading-relaxed">
                                             <p><span className="font-tabular font-bold text-[#D3B683]">[00:00 - 00:06]</span> &quot;Managing school exams and results has never been this easy! Meet the all new Bethel Mission School app.&quot;</p>
                                             <p><span className="font-tabular font-bold text-[#D3B683]">[00:06 - 00:12]</span> &quot;Parents and students get instant exam results with subject breakdowns, grades, and official PDF report cards in one click!&quot;</p>
                                             <p><span className="font-tabular font-bold text-[#D3B683]">[00:12 - 00:18]</span> &quot;Teachers can enter marks with automatic tabulation in seconds.&quot;</p>
@@ -1731,14 +1731,14 @@ const PromoVideoPage: React.FC<PromoVideoPageProps> = ({ user }) => {
                                             <button
                                                 type="button"
                                                 onClick={() => handleCopy(MIZO_VOICEOVER_TEXT, 'mizo_script')}
-                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1C3B63] hover:bg-[#244A7A] text-xs font-semibold text-white rounded-lg transition cursor-pointer"
+                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2A3445] hover:bg-[#244A7A] text-xs font-semibold text-white rounded-lg transition cursor-pointer"
                                             >
                                                 {copiedKey === 'mizo_script' ? <Check className="w-3.5 h-3.5 text-[#D3B683]" /> : <Copy className="w-3.5 h-3.5" />}
                                                 <span>{copiedKey === 'mizo_script' ? 'Copied' : 'Copy Script'}</span>
                                             </button>
                                         </div>
 
-                                        <div className="p-4 bg-[#0E2038] rounded-xl border border-[#244A7A] space-y-2 text-sm text-white/90 leading-relaxed">
+                                        <div className="p-4 bg-[#2A3445] rounded-xl border border-[#244A7A] space-y-2 text-sm text-white/90 leading-relaxed">
                                             <p><span className="font-tabular font-bold text-[#D3B683]">[00:00 - 00:06]</span> &quot;Exam marksheet leh result buaipui a hahthlak thin em? Bethel Mission School App hmangin exam leh result management hi a awlsam tawh lutuk!&quot;</p>
                                             <p><span className="font-tabular font-bold text-[#D3B683]">[00:06 - 00:12]</span> &quot;Nu leh pa leh zirlaite&apos;n exam result, subject tin mark, grade, leh report card official an phone atangin 1-click-in an download thei nghal!&quot;</p>
                                             <p><span className="font-tabular font-bold text-[#D3B683]">[00:12 - 00:18]</span> &quot;Zirtirtute tan mark chhut luh leh tabulation a awlsam em em bawk.&quot;</p>
@@ -1775,18 +1775,18 @@ Works seamlessly on any Android, iPhone, or Web browser!
 #BethelMissionSchool #ExamResults #ReportCard #Champhai #Mizoram #SchoolApp #ParentPortal #SmartSchool`,
                                                     'meta_copy'
                                                 )}
-                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1C3B63] hover:bg-[#244A7A] text-xs font-semibold text-white rounded-lg transition cursor-pointer"
+                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2A3445] hover:bg-[#244A7A] text-xs font-semibold text-white rounded-lg transition cursor-pointer"
                                             >
                                                 {copiedKey === 'meta_copy' ? <Check className="w-3.5 h-3.5 text-[#D3B683]" /> : <Copy className="w-3.5 h-3.5" />}
                                                 <span>{copiedKey === 'meta_copy' ? 'Copied' : 'Copy Ad Text'}</span>
                                             </button>
                                         </div>
 
-                                        <div className="p-4 bg-[#0E2038] rounded-xl border border-[#244A7A] text-xs text-white/90 space-y-3 whitespace-pre-line">
+                                        <div className="p-4 bg-[#2A3445] rounded-xl border border-[#244A7A] text-xs text-white/90 space-y-3 whitespace-pre-line">
                                             <p className="font-bold text-white text-sm">🏆 No more waiting for paper marksheets! Get your child&apos;s exam results instantly on your phone.</p>
                                             <p>The official Bethel Mission School App takes the stress out of examinations and result season. Parents, students, and teachers now have complete digital transparency at their fingertips!</p>
                                             
-                                            <div className="bg-[#142B49] p-3 rounded-lg border border-[#244A7A] space-y-1 text-[11px] text-white/90">
+                                            <div className="bg-[#2A3445] p-3 rounded-lg border border-[#244A7A] space-y-1 text-[11px] text-white/90">
                                                 <div>📊 Instant Exam Marksheets – Check subject marks, grades &amp; class rank</div>
                                                 <div>📥 1-Click Official Report Cards – Download stamped PDF progress reports</div>
                                                 <div>📝 Teacher Auto-Tabulation – Fast mark input with automatic totals &amp; ranks</div>
@@ -1804,22 +1804,22 @@ Works seamlessly on any Android, iPhone, or Web browser!
 
                         {/* Quick Feature Summary Tiles */}
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <div className="p-3.5 bg-[#142B49] border border-[#C5A46D]/40 rounded-xl text-center">
+                            <div className="p-3.5 bg-[#2A3445] border border-[#C5A46D]/40 rounded-xl text-center">
                                 <div className="text-xl mb-1">🏆</div>
                                 <div className="font-bold text-xs text-white">Instant Marksheet</div>
                                 <div className="text-[11px] text-[#D3B683]">Class Rank &amp; Grades</div>
                             </div>
-                            <div className="p-3.5 bg-[#142B49] border border-[#C5A46D]/40 rounded-xl text-center">
+                            <div className="p-3.5 bg-[#2A3445] border border-[#C5A46D]/40 rounded-xl text-center">
                                 <div className="text-xl mb-1">📥</div>
                                 <div className="font-bold text-xs text-white">PDF Report Cards</div>
                                 <div className="text-[11px] text-[#D3B683]">1-Click Download</div>
                             </div>
-                            <div className="p-3.5 bg-[#142B49] border border-[#244A7A] rounded-xl text-center">
+                            <div className="p-3.5 bg-[#2A3445] border border-[#244A7A] rounded-xl text-center">
                                 <div className="text-xl mb-1">📝</div>
                                 <div className="font-bold text-xs text-white">Auto Tabulation</div>
                                 <div className="text-[11px] text-white/75">Rapid Teacher Entry</div>
                             </div>
-                            <div className="p-3.5 bg-[#142B49] border border-[#244A7A] rounded-xl text-center">
+                            <div className="p-3.5 bg-[#2A3445] border border-[#244A7A] rounded-xl text-center">
                                 <div className="text-xl mb-1">💳</div>
                                 <div className="font-bold text-xs text-white">UPI Fee Pay</div>
                                 <div className="text-[11px] text-white/75">Instant PDF Receipts</div>

@@ -252,7 +252,7 @@ const TestimonialGeneratorPage: React.FC = () => {
 
             {/* Print Area */}
             {selectedStudent && (
-                <div className="hidden print:block font-serif A4-size" id="printable-testimonial" ref={printRef}>
+                <div className="hidden print:block font-sans A4-size" id="printable-testimonial" ref={printRef}>
                     <style>{`
                         @page { size: A4 portrait; margin: 0; }
                         @media print {

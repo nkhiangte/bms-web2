@@ -6,14 +6,14 @@ import PublicPageShell from '@/components/PublicPageShell';
 const { Link } = ReactRouterDOM as any;
 
 const Section: React.FC<{ title: string; eyebrow: string; children: React.ReactNode }> = ({ title, eyebrow, children }) => (
-    <div className="bg-white border border-[#142B49]/10 rounded-2xl p-6 sm:p-7 shadow-sm h-full">
+    <div className="bg-white border border-[#2A3445]/10 rounded-2xl p-6 sm:p-7 shadow-sm h-full">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B]">
             {eyebrow}
         </p>
-        <h2 className="font-serif-editorial mt-1.5 text-2xl font-bold text-[#142B49] pb-4 border-b border-[#C5A46D]/45">
+        <h2 className="font-serif-editorial mt-1.5 text-2xl font-bold text-[#2A3445] pb-4 border-b border-[#C5A46D]/45">
             {title}
         </h2>
-        <ul className="mt-4 divide-y divide-[#142B49]/8">
+        <ul className="mt-4 divide-y divide-[#2A3445]/8">
             {children}
         </ul>
     </div>
@@ -23,7 +23,7 @@ const SiteLink: React.FC<{ to: string; children: React.ReactNode; sub?: boolean 
     <li>
         <Link
             to={to}
-            className={`group flex items-center justify-between py-2.5 text-sm font-medium text-[#142B49] hover:text-[#8C6D3B] transition-colors ${
+            className={`group flex items-center justify-between py-2.5 text-sm font-medium text-[#2A3445] hover:text-[#8C6D3B] transition-colors ${
                 sub ? 'pl-5 text-[#252A32]/85' : ''
             }`}
         >

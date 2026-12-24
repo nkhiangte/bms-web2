@@ -280,7 +280,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ user, navigation }) => {
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp for Admission"
                 title="WhatsApp Admission"
-                className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center gap-2 w-12 h-12 sm:w-auto sm:h-auto sm:min-h-[44px] sm:px-4 sm:py-2.5 rounded-full bg-[#142B49] hover:bg-[#1C3B63] text-[#F8F6F0] font-bold text-xs sm:text-sm border border-[#C5A46D] shadow-lg transition-transform hover:scale-105"
+                className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center gap-2 w-12 h-12 sm:w-auto sm:h-auto sm:min-h-[44px] sm:px-4 sm:py-2.5 rounded-full bg-[#2A3445] hover:bg-[#2A3445] text-[#F8F6F0] font-bold text-xs sm:text-sm border border-[#C5A46D] shadow-lg transition-transform hover:scale-105"
             >
                 <WhatsappIcon className="w-5 h-5 flex-shrink-0 text-[#C5A46D]" />
                 <span className="hidden sm:inline">WhatsApp Admission</span>

@@ -23,31 +23,31 @@ const QuizPage: React.FC = () => {
                 </section>
 
                 <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <article className="lg:col-span-7 bg-white border border-[#142B49]/12 border-l-4 border-l-[#C5A46D] rounded-r-xl p-7 sm:p-9 shadow-sm">
+                    <article className="lg:col-span-7 bg-white border border-[#2A3445]/12 border-l-4 border-l-[#C5A46D] rounded-r-xl p-7 sm:p-9 shadow-sm">
                         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-2">
                             <HelpCircle className="w-4 h-4" aria-hidden="true" />
                             <span>Program Structure</span>
                         </div>
-                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49] mb-5">
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445] mb-5">
                             Our Activities
                         </h2>
                         <ul className="space-y-4 text-[#252A32]/85 leading-relaxed">
-                            <li className="pb-3.5 border-b border-[#142B49]/10">
-                                <strong className="text-[#142B49]">Weekly Quizzes:</strong> Regular informal quizzes on current affairs, science, history, and literature.
+                            <li className="pb-3.5 border-b border-[#2A3445]/10">
+                                <strong className="text-[#2A3445]">Weekly Quizzes:</strong> Regular informal quizzes on current affairs, science, history, and literature.
                             </li>
-                            <li className="pb-3.5 border-b border-[#142B49]/10">
-                                <strong className="text-[#142B49]">Inter-House Competitions:</strong> Annual quiz competition where students represent their houses.
+                            <li className="pb-3.5 border-b border-[#2A3445]/10">
+                                <strong className="text-[#2A3445]">Inter-House Competitions:</strong> Annual quiz competition where students represent their houses.
                             </li>
-                            <li className="pb-3.5 border-b border-[#142B49]/10">
-                                <strong className="text-[#142B49]">Specialized Workshops:</strong> Sessions on effective quizzing techniques and memory skills.
+                            <li className="pb-3.5 border-b border-[#2A3445]/10">
+                                <strong className="text-[#2A3445]">Specialized Workshops:</strong> Sessions on effective quizzing techniques and memory skills.
                             </li>
                             <li>
-                                <strong className="text-[#142B49]">External Competitions:</strong> We actively train students for inter-school, district, and state-level quiz competitions.
+                                <strong className="text-[#2A3445]">External Competitions:</strong> We actively train students for inter-school, district, and state-level quiz competitions.
                             </li>
                         </ul>
                     </article>
 
-                    <aside className="lg:col-span-5 bg-[#142B49] text-white rounded-xl p-7 sm:p-8 border border-[#C5A46D]/45 shadow-md">
+                    <aside className="lg:col-span-5 bg-[#2A3445] text-white rounded-xl p-7 sm:p-8 border border-[#C5A46D]/45 shadow-md">
                         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#C5A46D] mb-2">
                             <Award className="w-4 h-4" aria-hidden="true" />
                             <span>Honours Roll</span>
@@ -72,13 +72,13 @@ const QuizPage: React.FC = () => {
                 <section className="pt-8 border-t border-[#C5A46D]/40">
                     <div className="mb-8">
                         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-1.5">Photographic Record</p>
-                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">
                             Club Moments
                         </h2>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
                         <figure>
-                            <div className="overflow-hidden rounded-xl shadow-sm border border-[#142B49]/15 bg-[#142B49]">
+                            <div className="overflow-hidden rounded-xl shadow-sm border border-[#2A3445]/15 bg-[#2A3445]">
                                 <img
                                     src="https://i.ibb.co/3zd8xXQ/quiz-1.jpg"
                                     alt="A student concentrating during a quiz"
@@ -91,7 +91,7 @@ const QuizPage: React.FC = () => {
                             <figcaption className="mt-2.5 text-center text-sm text-[#252A32]/75 italic">Deep in thought during a challenging round.</figcaption>
                         </figure>
                         <figure>
-                            <div className="overflow-hidden rounded-xl shadow-sm border border-[#142B49]/15 bg-[#142B49]">
+                            <div className="overflow-hidden rounded-xl shadow-sm border border-[#2A3445]/15 bg-[#2A3445]">
                                 <img
                                     src="https://i.ibb.co/N7B2S8M/quiz-2.jpg"
                                     alt="Students celebrating a quiz victory"

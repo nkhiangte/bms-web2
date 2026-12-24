@@ -33,11 +33,11 @@ const CurriculumPage: React.FC<CurriculumPageProps> = ({ gradeDefinitions }) => 
                             return (
                                 <article
                                     key={grade}
-                                    className="bg-white border border-[#142B49]/12 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#C5A46D] transition-colors"
+                                    className="bg-white border border-[#2A3445]/12 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#C5A46D] transition-colors"
                                 >
                                     <div>
                                         <div className="flex items-baseline justify-between pb-3 mb-4 border-b border-[#C5A46D]/45">
-                                            <h2 className="font-serif-editorial text-2xl font-bold text-[#142B49]">
+                                            <h2 className="font-serif-editorial text-2xl font-bold text-[#2A3445]">
                                                 {grade}
                                             </h2>
                                             <span className="font-tabular text-xs font-semibold text-[#8C6D3B]">
@@ -57,10 +57,10 @@ const CurriculumPage: React.FC<CurriculumPageProps> = ({ gradeDefinitions }) => 
                                             <p className="text-[#252A32]/55 italic text-sm">Curriculum details coming soon.</p>
                                         )}
                                     </div>
-                                    <div className="mt-6 pt-3.5 border-t border-[#142B49]/10">
+                                    <div className="mt-6 pt-3.5 border-t border-[#2A3445]/10">
                                         <Link
                                             to={`/syllabus/${encodeURIComponent(grade)}`}
-                                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#142B49] hover:text-[#8C6D3B] transition-colors"
+                                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#2A3445] hover:text-[#8C6D3B] transition-colors"
                                         >
                                             <span>View {grade} Syllabus</span>
                                             <ChevronRight className="w-3.5 h-3.5 text-[#C5A46D]" aria-hidden="true" />

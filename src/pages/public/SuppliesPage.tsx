@@ -49,11 +49,11 @@ const SuppliesPage: React.FC<SuppliesPageProps> = ({ user }) => {
             <section className="py-16 sm:py-20 bg-[#F8F6F0]">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                        <article className="bg-white border border-[#142B49]/12 rounded-2xl p-7 sm:p-9 shadow-sm">
-                            <div className="w-11 h-11 rounded-xl bg-[#142B49] text-[#D3B683] flex items-center justify-center mb-5">
+                        <article className="bg-white border border-[#2A3445]/12 rounded-2xl p-7 sm:p-9 shadow-sm">
+                            <div className="w-11 h-11 rounded-xl bg-[#2A3445] text-[#D3B683] flex items-center justify-center mb-5">
                                 <Shirt className="w-5 h-5" aria-hidden="true" />
                             </div>
-                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">
                                 <EditableContent
                                     id="supplies_uniform_title"
                                     defaultContent="School Uniform"
@@ -72,11 +72,11 @@ const SuppliesPage: React.FC<SuppliesPageProps> = ({ user }) => {
                             </div>
                         </article>
 
-                        <article className="bg-white border border-[#142B49]/12 rounded-2xl p-7 sm:p-9 shadow-sm">
-                            <div className="w-11 h-11 rounded-xl bg-[#142B49] text-[#D3B683] flex items-center justify-center mb-5">
+                        <article className="bg-white border border-[#2A3445]/12 rounded-2xl p-7 sm:p-9 shadow-sm">
+                            <div className="w-11 h-11 rounded-xl bg-[#2A3445] text-[#D3B683] flex items-center justify-center mb-5">
                                 <BookOpen className="w-5 h-5" aria-hidden="true" />
                             </div>
-                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">
                                 <EditableContent
                                     id="supplies_books_title"
                                     defaultContent="Textbooks & Stationery"

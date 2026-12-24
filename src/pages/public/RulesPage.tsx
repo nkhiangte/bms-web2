@@ -12,12 +12,12 @@ interface RuleSectionProps {
 }
 
 const RuleSection: React.FC<RuleSectionProps> = ({ number, title, id, defaultContent, user }) => (
-    <section className="py-7 border-b border-[#142B49]/10 last:border-b-0 grid grid-cols-1 sm:grid-cols-[3rem_1fr] gap-2 sm:gap-5">
+    <section className="py-7 border-b border-[#2A3445]/10 last:border-b-0 grid grid-cols-1 sm:grid-cols-[3rem_1fr] gap-2 sm:gap-5">
         <div className="font-serif-editorial text-2xl font-bold text-[#C5A46D] leading-none pt-1 font-tabular">
             {number}
         </div>
         <div>
-            <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#142B49]">
+            <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#2A3445]">
                 <EditableContent id={`${id}_title`} defaultContent={title} type="text" user={user} />
             </h2>
             <div className="mt-3 space-y-3 text-sm sm:text-base text-[#252A32]/85 leading-relaxed">
@@ -62,7 +62,7 @@ const RulesPage: React.FC<RulesPageProps> = ({ user }) => {
         >
             <section className="py-12 sm:py-16 bg-[#F8F6F0]">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-                    <div className="bg-white border border-[#142B49]/10 rounded-2xl shadow-sm px-6 sm:px-10 md:px-12 py-4 sm:py-6">
+                    <div className="bg-white border border-[#2A3445]/10 rounded-2xl shadow-sm px-6 sm:px-10 md:px-12 py-4 sm:py-6">
                         <RuleSection
                             number="01"
                             title="1. School Uniform & Appearance"
@@ -114,7 +114,7 @@ const RulesPage: React.FC<RulesPageProps> = ({ user }) => {
                         />
                     </div>
 
-                    <div className="mt-8 bg-[#142B49] text-white border border-[#C5A46D]/40 rounded-2xl p-6 sm:p-8">
+                    <div className="mt-8 bg-[#2A3445] text-white border border-[#C5A46D]/40 rounded-2xl p-6 sm:p-8">
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C5A46D] mb-2">
                             Acknowledgment
                         </p>

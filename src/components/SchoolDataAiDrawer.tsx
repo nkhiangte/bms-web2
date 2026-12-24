@@ -39,7 +39,7 @@ const SchoolDataAiDrawer: React.FC<SchoolDataAiDrawerProps> = ({ user, snapshotI
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-5 right-5 z-30 print-hidden inline-flex items-center gap-2 rounded-full bg-[#142B49] hover:bg-[#1d3e69] text-white px-4 py-3 text-sm font-semibold shadow-xl border border-amber-300/40 transition-transform hover:-translate-y-0.5 cursor-pointer"
+        className="fixed bottom-5 right-5 z-30 print-hidden inline-flex items-center gap-2 rounded-full bg-[#2A3445] hover:bg-[#1d3e69] text-white px-4 py-3 text-sm font-semibold shadow-xl border border-amber-300/40 transition-transform hover:-translate-y-0.5 cursor-pointer"
         title="Ask AI about school data (students, PEN, fees, staff, hostel)"
       >
         <Sparkles className="w-4 h-4 text-amber-300" />

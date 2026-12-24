@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         bms: {
-          navy: '#142B49',
-          'navy-dark': '#0E2038',
-          'navy-light': '#1C3B63',
+          navy: '#2A3445',
+          'navy-dark': '#2A3445',
+          'navy-light': '#2A3445',
           ivory: '#F8F6F0',
           gold: '#C5A46D',
           'gold-light': '#D3B683',
@@ -19,8 +19,9 @@ export default {
         },
       },
       fontFamily: {
-        'serif-editorial': ['"Playfair Display"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        'serif-editorial': ['Tahoma', 'Geneva', 'sans-serif'],
+        sans: ['Arial', 'Helvetica', 'sans-serif'],
+        mono: ['Tahoma', 'Geneva', 'sans-serif'],
       },
     },
   },

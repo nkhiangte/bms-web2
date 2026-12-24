@@ -188,7 +188,7 @@ const EditableContent: React.FC<EditableContentProps> = ({
                         href={match[2]} 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="text-[#8E6D1B] hover:text-[#0B1F3A] underline font-semibold break-all"
+                        className="text-[#8E6D1B] hover:text-[#2A3445] underline font-semibold break-all"
                     >
                         {match[1]}
                     </a>
@@ -224,7 +224,7 @@ const EditableContent: React.FC<EditableContentProps> = ({
                 />
                 
                 {isSaving && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-[#0B1F3A]/40 z-[120]">
+                    <div className="absolute inset-0 flex items-center justify-center bg-[#2A3445]/40 z-[120]">
                         <SpinnerIcon className="w-10 h-10 text-white" />
                     </div>
                 )}
@@ -236,7 +236,7 @@ const EditableContent: React.FC<EditableContentProps> = ({
                                 e.stopPropagation();
                                 fileInputRef.current?.click();
                             }}
-                            className="bg-[#0B1F3A] text-[#DFC06B] p-3 rounded-full shadow-2xl border-2 border-[#C9A84C] hover:bg-[#132D52] transition-all hover:scale-110 flex items-center justify-center"
+                            className="bg-[#2A3445] text-[#DFC06B] p-3 rounded-full shadow-2xl border-2 border-[#C9A84C] hover:bg-[#2A3445] transition-all hover:scale-110 flex items-center justify-center"
                             title="Upload Image (Admin Only)"
                         >
                             <EditIcon className="w-5 h-5" />
@@ -264,7 +264,7 @@ const EditableContent: React.FC<EditableContentProps> = ({
                              <button 
                                 type="button" 
                                 onClick={() => textImageInputRef.current?.click()}
-                                className="text-xs flex items-center gap-1 text-[#0B1F3A] hover:text-[#8E6D1B] font-semibold bg-[#FBF6E8] border border-[#C9A84C]/50 px-2.5 py-1 rounded"
+                                className="text-xs flex items-center gap-1 text-[#2A3445] hover:text-[#8E6D1B] font-semibold bg-[#FBF6E8] border border-[#C9A84C]/50 px-2.5 py-1 rounded"
                                 disabled={isSaving}
                             >
                                 <UploadIcon className="w-3 h-3"/> Insert Image
@@ -281,7 +281,7 @@ const EditableContent: React.FC<EditableContentProps> = ({
                             ref={textareaRef}
                             value={tempContent} 
                             onChange={(e) => setTempContent(e.target.value)} 
-                            className="w-full form-textarea text-[#0B1F3A] text-base min-h-[150px]"
+                            className="w-full form-textarea text-[#2A3445] text-base min-h-[150px]"
                             rows={6}
                             autoFocus
                         />
@@ -291,16 +291,16 @@ const EditableContent: React.FC<EditableContentProps> = ({
                         type="text" 
                         value={tempContent} 
                         onChange={(e) => setTempContent(e.target.value)} 
-                        className="w-full form-input text-[#0B1F3A] text-lg font-bold"
+                        className="w-full form-input text-[#2A3445] text-lg font-bold"
                         autoFocus
                     />
                 )}
                 
                 <div className="flex justify-end gap-2 mt-2">
-                    <button onClick={handleCancel} className="p-1.5 text-[#0B1F3A] hover:bg-[#F4F7FB] rounded" title="Cancel">
+                    <button onClick={handleCancel} className="p-1.5 text-[#2A3445] hover:bg-[#F4F7FB] rounded" title="Cancel">
                         <XIcon className="w-5 h-5" />
                     </button>
-                    <button onClick={handleSave} disabled={isSaving} className="p-1.5 text-[#0B1F3A] bg-[#C9A84C] hover:bg-[#DFC06B] rounded" title="Save">
+                    <button onClick={handleSave} disabled={isSaving} className="p-1.5 text-[#2A3445] bg-[#C9A84C] hover:bg-[#DFC06B] rounded" title="Save">
                         {isSaving ? <SpinnerIcon className="w-5 h-5" /> : <SaveIcon className="w-5 h-5" />}
                     </button>
                 </div>
@@ -324,7 +324,7 @@ const EditableContent: React.FC<EditableContentProps> = ({
             {isAdmin && (
                 <button 
                     onClick={handleEditClick}
-                    className="absolute -top-3 -right-3 bg-[#0B1F3A] text-[#DFC06B] border border-[#C9A84C] p-1.5 rounded-full shadow-md z-20 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#132D52] hover:scale-110"
+                    className="absolute -top-3 -right-3 bg-[#2A3445] text-[#DFC06B] border border-[#C9A84C] p-1.5 rounded-full shadow-md z-20 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#2A3445] hover:scale-110"
                     title="Edit Content (Admin)"
                 >
                     <EditIcon className="w-3 h-3" />

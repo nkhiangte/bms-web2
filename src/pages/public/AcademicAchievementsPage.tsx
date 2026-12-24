@@ -38,7 +38,7 @@ const topRankers = [
 const ResultChart: React.FC<{ results: HSLCResultSummary[] }> = ({ results }) => {
     const reversedResults = [...results].reverse();
     return (
-        <section className="rounded-2xl p-6 sm:p-8 bg-[#142B49] border border-[#C5A46D]/45 shadow-md text-white">
+        <section className="rounded-2xl p-6 sm:p-8 bg-[#2A3445] border border-[#C5A46D]/45 shadow-md text-white">
             <div className="text-center mb-6">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C5A46D]">Multi-Year Trend</p>
                 <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold mt-1.5 text-white">
@@ -72,14 +72,14 @@ const ResultChart: React.FC<{ results: HSLCResultSummary[] }> = ({ results }) =>
                     return (
                         <div key={result.year} className="flex flex-col items-center flex-shrink-0 text-center w-12 text-white">
                             <div className="font-tabular font-bold mb-1.5 text-[#D3B683] text-[10px]">{result.passPercentage}</div>
-                            <div className="w-full h-56 rounded-t-md relative group bg-[#0E2038] border border-white/10">
+                            <div className="w-full h-56 rounded-t-md relative group bg-[#2A3445] border border-white/10">
                                 {segments.map((seg, i) => {
                                     const b = offset;
                                     offset += seg.h;
                                     return seg.h > 0 ? <div key={i} style={{ height: `${seg.h}%`, bottom: `${b}%` }} className={`absolute w-full ${seg.color}`} /> : null;
                                 })}
                                 {failed > 0 && <div style={{ height: `${(failed / result.appeared) * 100}%`, bottom: `${offset}%` }} className="absolute w-full bg-[#8C6D3B]" />}
-                                <div className="absolute bottom-full mb-2 w-40 text-xs rounded-lg p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none -translate-x-1/2 left-1/2 z-10 shadow-2xl bg-[#0E2038] border border-[#C5A46D] text-[#F8F6F0]/90">
+                                <div className="absolute bottom-full mb-2 w-40 text-xs rounded-lg p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none -translate-x-1/2 left-1/2 z-10 shadow-2xl bg-[#2A3445] border border-[#C5A46D] text-[#F8F6F0]/90">
                                     <div className="font-bold mb-1 text-white font-tabular">{result.year}</div>
                                     <div className="font-tabular">Appeared: {result.appeared}</div>
                                     <div className="font-tabular">Passed: {result.passed}</div>
@@ -134,21 +134,21 @@ const AcademicAchievementsPage: React.FC = () => {
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16 space-y-14">
                 {/* MBSE Top Ten Rank Holders */}
-                <section className="bg-white rounded-2xl border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 shadow-sm">
+                <section className="bg-white rounded-2xl border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 shadow-sm">
                     <div className="text-center max-w-2xl mx-auto mb-10">
                         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-2">
                             <Award className="w-4 h-4" aria-hidden="true" />
                             <span>State Merit Roll</span>
                         </div>
-                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">
                             MBSE Top Rank Holders
                         </h2>
                         <div className="mt-3 h-[2px] w-14 bg-[#C5A46D] mx-auto" />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {topRankers.map(r => (
-                            <article key={r.name} className="bg-[#F8F6F0] rounded-xl border border-[#142B49]/12 overflow-hidden flex flex-col">
-                                <div className="aspect-[4/5] w-full overflow-hidden bg-[#142B49]">
+                            <article key={r.name} className="bg-[#F8F6F0] rounded-xl border border-[#2A3445]/12 overflow-hidden flex flex-col">
+                                <div className="aspect-[4/5] w-full overflow-hidden bg-[#2A3445]">
                                     <img
                                         src={r.imgSrc}
                                         alt={r.name}
@@ -159,7 +159,7 @@ const AcademicAchievementsPage: React.FC = () => {
                                     />
                                 </div>
                                 <div className="p-4 text-center border-t-2 border-t-[#C5A46D]">
-                                    <p className="font-serif-editorial font-bold text-base text-[#142B49]">{r.name}</p>
+                                    <p className="font-serif-editorial font-bold text-base text-[#2A3445]">{r.name}</p>
                                     <p className="text-sm font-bold text-[#8C6D3B] mt-0.5">{r.rank}</p>
                                     <p className="font-tabular text-xs mt-1 text-[#252A32]/60 font-semibold">{r.year}</p>
                                 </div>
@@ -172,10 +172,10 @@ const AcademicAchievementsPage: React.FC = () => {
                 <ResultChart results={hslcResults} />
 
                 {/* Distinguished HSLC Graduates — Year Index */}
-                <section className="bg-white rounded-2xl border border-[#142B49]/12 border-t-4 border-t-[#142B49] p-6 sm:p-10 shadow-sm">
+                <section className="bg-white rounded-2xl border border-[#2A3445]/12 border-t-4 border-t-[#2A3445] p-6 sm:p-10 shadow-sm">
                     <div className="text-center max-w-2xl mx-auto mb-9">
                         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-2">Roll of Honour by Year</p>
-                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">
                             Distinguished HSLC Graduates
                         </h2>
                         <p className="mt-2 text-sm sm:text-base text-[#252A32]/75">
@@ -187,15 +187,15 @@ const AcademicAchievementsPage: React.FC = () => {
                             <Link
                                 key={result.year}
                                 to={`/achievements/academic/distinction-holders/${result.year}`}
-                                className="group flex flex-col items-center justify-center rounded-xl p-4 bg-[#F8F6F0] hover:bg-[#142B49] border border-[#142B49]/15 hover:border-[#C5A46D] transition-all"
+                                className="group flex flex-col items-center justify-center rounded-xl p-4 bg-[#F8F6F0] hover:bg-[#2A3445] border border-[#2A3445]/15 hover:border-[#C5A46D] transition-all"
                             >
-                                <span className="font-serif-editorial font-tabular text-2xl font-bold text-[#142B49] group-hover:text-white transition-colors">
+                                <span className="font-serif-editorial font-tabular text-2xl font-bold text-[#2A3445] group-hover:text-white transition-colors">
                                     {result.year}
                                 </span>
                                 <span className="mt-1 text-xs font-bold text-[#8C6D3B] group-hover:text-[#D3B683] transition-colors font-tabular">
                                     {result.distinction} student{result.distinction !== 1 ? 's' : ''}
                                 </span>
-                                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#142B49]/65 group-hover:text-white/85 transition-colors">
+                                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#2A3445]/65 group-hover:text-white/85 transition-colors">
                                     View <ArrowRight className="w-3 h-3" aria-hidden="true" />
                                 </span>
                             </Link>
@@ -204,16 +204,16 @@ const AcademicAchievementsPage: React.FC = () => {
                 </section>
 
                 {/* Detailed HSLC Results Table */}
-                <section className="bg-white rounded-2xl border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 shadow-sm">
+                <section className="bg-white rounded-2xl border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 shadow-sm">
                     <div className="mb-7">
                         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8C6D3B] mb-1.5">Official Ledger</p>
-                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                        <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">
                             Detailed HSLC Results by Year
                         </h2>
                     </div>
-                    <div className="overflow-x-auto rounded-xl border border-[#142B49]/15">
+                    <div className="overflow-x-auto rounded-xl border border-[#2A3445]/15">
                         <table className="min-w-full text-sm">
-                            <thead className="bg-[#142B49]">
+                            <thead className="bg-[#2A3445]">
                                 <tr>
                                     {['Year', 'Appeared', 'Passed', 'Pass %', 'Distinction', 'I Div', 'II Div', 'III Div'].map(h => (
                                         <th
@@ -228,19 +228,19 @@ const AcademicAchievementsPage: React.FC = () => {
                                     ))}
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#142B49]/10">
+                            <tbody className="divide-y divide-[#2A3445]/10">
                                 {hslcResults.map((result, i) => (
                                     <tr key={result.year} className={i % 2 === 0 ? 'bg-white hover:bg-[#F8F6F0]' : 'bg-[#F8F6F0]/60 hover:bg-[#F8F6F0]'}>
                                         <td className="px-4 py-3 font-tabular font-bold whitespace-nowrap">
                                             {result.distinction > 0 ? (
                                                 <Link
                                                     to={`/achievements/academic/distinction-holders/${result.year}`}
-                                                    className="text-[#8C6D3B] hover:text-[#142B49] hover:underline"
+                                                    className="text-[#8C6D3B] hover:text-[#2A3445] hover:underline"
                                                 >
                                                     {result.year}
                                                 </Link>
                                             ) : (
-                                                <span className="text-[#142B49]">{result.year}</span>
+                                                <span className="text-[#2A3445]">{result.year}</span>
                                             )}
                                         </td>
                                         {[
@@ -256,7 +256,7 @@ const AcademicAchievementsPage: React.FC = () => {
                                                 key={j}
                                                 className={`px-4 py-3 text-center font-tabular whitespace-nowrap ${
                                                     j === 2
-                                                        ? 'text-[#142B49] font-bold'
+                                                        ? 'text-[#2A3445] font-bold'
                                                         : j === 3
                                                         ? 'text-[#8C6D3B] font-semibold'
                                                         : 'text-[#252A32]/82'

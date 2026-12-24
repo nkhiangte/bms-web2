@@ -97,7 +97,7 @@ const NewsCardImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => 
     if (!src || hidden) return null;
 
     return (
-        <div className="w-full aspect-video overflow-hidden bg-[#10233F]/5 border-b border-[#142B49]/10 flex-shrink-0">
+        <div className="w-full aspect-video overflow-hidden bg-[#10233F]/5 border-b border-[#2A3445]/10 flex-shrink-0">
             <img
                 src={src}
                 alt={alt}
@@ -157,7 +157,7 @@ const LatestNewsBannerSection: React.FC<LatestNewsBannerSectionProps> = ({ news 
     return (
         <section
             aria-labelledby="top-latest-news-heading"
-            className="bg-[#F8F6F0] border-b border-[#142B49]/12 py-12 sm:py-16"
+            className="bg-[#F8F6F0] border-b border-[#2A3445]/12 py-12 sm:py-16"
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -167,7 +167,7 @@ const LatestNewsBannerSection: React.FC<LatestNewsBannerSectionProps> = ({ news 
                         </p>
                         <h2
                             id="top-latest-news-heading"
-                            className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#142B49] tracking-tight"
+                            className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#2A3445] tracking-tight"
                         >
                             Latest News &amp; Announcements
                         </h2>
@@ -176,7 +176,7 @@ const LatestNewsBannerSection: React.FC<LatestNewsBannerSectionProps> = ({ news 
 
                     <Link
                         to="/news"
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#142B49] hover:text-[#8C6D3B] transition-colors whitespace-nowrap shrink-0 py-1.5"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2A3445] hover:text-[#8C6D3B] transition-colors whitespace-nowrap shrink-0 py-1.5"
                     >
                         <span>
                             {totalPublishedCount > 3 ? `View All News (${totalPublishedCount})` : 'View All News'}
@@ -209,7 +209,7 @@ const LatestNewsBannerSection: React.FC<LatestNewsBannerSectionProps> = ({ news 
                         return (
                             <article
                                 key={item.id}
-                                className="bg-white border border-[#142B49]/12 border-t-2 border-t-[#C5A46D] hover:border-[#C5A46D] rounded-md overflow-hidden shadow-sm transition-shadow hover:shadow-md flex flex-col h-full min-w-0"
+                                className="bg-white border border-[#2A3445]/12 border-t-2 border-t-[#C5A46D] hover:border-[#C5A46D] rounded-md overflow-hidden shadow-sm transition-shadow hover:shadow-md flex flex-col h-full min-w-0"
                             >
                                 {thumbUrl && <NewsCardImage src={thumbUrl} alt={item.title} />}
 
@@ -223,7 +223,7 @@ const LatestNewsBannerSection: React.FC<LatestNewsBannerSectionProps> = ({ news 
                                                 {formattedDate}
                                             </time>
                                         )}
-                                        <h3 className="mt-1.5 text-sm sm:text-base font-bold text-[#142B49] leading-snug line-clamp-3 break-words">
+                                        <h3 className="mt-1.5 text-sm sm:text-base font-bold text-[#2A3445] leading-snug line-clamp-3 break-words">
                                             {item.title}
                                         </h3>
                                         {shortExcerpt && (
@@ -236,7 +236,7 @@ const LatestNewsBannerSection: React.FC<LatestNewsBannerSectionProps> = ({ news 
                                     <div className="mt-4 pt-1">
                                         <Link
                                             to={`/news/${item.id}`}
-                                            className="inline-flex items-center gap-1 text-xs font-bold text-[#142B49] hover:text-[#8C6D3B] transition-colors py-1"
+                                            className="inline-flex items-center gap-1 text-xs font-bold text-[#2A3445] hover:text-[#8C6D3B] transition-colors py-1"
                                         >
                                             <span>Read More</span>
                                             <ArrowRight className="w-3.5 h-3.5 text-[#C5A46D]" />

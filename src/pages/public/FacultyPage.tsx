@@ -19,9 +19,9 @@ const PhotoWithFallback: React.FC<{ src?: string; alt: string }> = ({ src, alt }
     useEffect(() => { setHasError(!src); }, [src]);
 
     return (
-        <div className="relative w-full h-full bg-[#142B49]/8 flex items-center justify-center overflow-hidden">
+        <div className="relative w-full h-full bg-[#2A3445]/8 flex items-center justify-center overflow-hidden">
             {hasError ? (
-                <div className="flex items-center justify-center text-[#142B49]/35 w-full h-full">
+                <div className="flex items-center justify-center text-[#2A3445]/35 w-full h-full">
                     <LucideUser className="w-16 h-16 stroke-[1.25]" aria-hidden="true" />
                 </div>
             ) : (
@@ -41,9 +41,9 @@ const PhotoWithFallback: React.FC<{ src?: string; alt: string }> = ({ src, alt }
 const FacultyCard: React.FC<{ member: Staff; assignedClass: Grade | null }> = ({ member, assignedClass }) => (
     <Link
         to={`/staff/${member.id}`}
-        className="group flex flex-col h-full bg-white border border-[#142B49]/10 rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:border-[#C5A46D] transition-all duration-300"
+        className="group flex flex-col h-full bg-white border border-[#2A3445]/10 rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:border-[#C5A46D] transition-all duration-300"
     >
-        <div className="aspect-[4/4.2] w-full overflow-hidden border-b border-[#142B49]/8">
+        <div className="aspect-[4/4.2] w-full overflow-hidden border-b border-[#2A3445]/8">
             <PhotoWithFallback
                 src={member.photographUrl}
                 alt={`${member.firstName} ${member.lastName}`}
@@ -51,7 +51,7 @@ const FacultyCard: React.FC<{ member: Staff; assignedClass: Grade | null }> = ({
         </div>
         <div className="p-5 flex flex-col flex-grow">
             <div className="flex items-start justify-between gap-2">
-                <h2 className="font-serif-editorial text-xl font-bold text-[#142B49] group-hover:text-[#8C6D3B] transition-colors leading-snug">
+                <h2 className="font-serif-editorial text-xl font-bold text-[#2A3445] group-hover:text-[#8C6D3B] transition-colors leading-snug">
                     {member.firstName} {member.lastName}
                 </h2>
                 <ArrowUpRight
@@ -64,8 +64,8 @@ const FacultyCard: React.FC<{ member: Staff; assignedClass: Grade | null }> = ({
             </p>
             {assignedClass && (
                 <div className="mt-auto pt-4">
-                    <p className="pt-3 border-t border-[#142B49]/10 text-xs font-medium text-[#252A32]/75">
-                        Class Teacher of <strong className="text-[#142B49] font-semibold">{assignedClass}</strong>
+                    <p className="pt-3 border-t border-[#2A3445]/10 text-xs font-medium text-[#252A32]/75">
+                        Class Teacher of <strong className="text-[#2A3445] font-semibold">{assignedClass}</strong>
                     </p>
                 </div>
             )}
@@ -183,7 +183,7 @@ const FacultyPage: React.FC<FacultyPageProps> = ({ staff, gradeDefinitions, user
                     <button
                         type="button"
                         onClick={handleDownloadFacultyXlsx}
-                        className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#142B49] font-semibold text-sm rounded-lg transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#C5A46D] hover:bg-[#D3B683] text-[#2A3445] font-semibold text-sm rounded-lg transition-colors cursor-pointer"
                         title="Download Faculty directory as Excel spreadsheet (.xlsx)"
                     >
                         <FileSpreadsheet className="w-4 h-4" aria-hidden="true" />
@@ -195,7 +195,7 @@ const FacultyPage: React.FC<FacultyPageProps> = ({ staff, gradeDefinitions, user
             <section className="py-16 sm:py-20 bg-[#F8F6F0]">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                     {exportNotice && (
-                        <p role="status" className="mb-6 rounded-lg border border-[#C5A46D] bg-white px-4 py-3 text-sm text-[#142B49]">
+                        <p role="status" className="mb-6 rounded-lg border border-[#C5A46D] bg-white px-4 py-3 text-sm text-[#2A3445]">
                             {exportNotice}
                         </p>
                     )}
@@ -216,7 +216,7 @@ const FacultyPage: React.FC<FacultyPageProps> = ({ staff, gradeDefinitions, user
                     ) : (
                         <div className="bg-white border border-dashed border-[#C5A46D]/60 rounded-2xl py-16 px-6 text-center max-w-2xl mx-auto">
                             <LucideUser className="w-10 h-10 mx-auto text-[#8C6D3B]/60" aria-hidden="true" />
-                            <h2 className="font-serif-editorial mt-4 text-2xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial mt-4 text-2xl font-bold text-[#2A3445]">
                                 Faculty Information Not Available
                             </h2>
                             <p className="mt-2 text-sm sm:text-base text-[#252A32]/75">

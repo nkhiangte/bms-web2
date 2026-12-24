@@ -24,7 +24,7 @@ const Lightbox: React.FC<{ images: { src: string; alt: string }[]; index: number
             role="dialog"
             aria-modal="true"
             aria-label={img.alt || 'SLSMEE photo viewer'}
-            className="fixed inset-0 bg-[#0E2038]/95 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-[#2A3445]/95 z-50 flex items-center justify-center p-4"
             onClick={onClose}
         >
             <div className="relative max-w-5xl w-full flex flex-col items-center" onClick={e => e.stopPropagation()}>
@@ -32,7 +32,7 @@ const Lightbox: React.FC<{ images: { src: string; alt: string }[]; index: number
                     type="button"
                     onClick={onClose}
                     aria-label="Close image viewer"
-                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
+                    className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
                 >
                     &times;
                 </button>
@@ -47,7 +47,7 @@ const Lightbox: React.FC<{ images: { src: string; alt: string }[]; index: number
                         type="button"
                         onClick={() => onNav(index - 1)}
                         aria-label="Previous image"
-                        className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
+                        className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
                     >
                         &lsaquo;
                     </button>
@@ -57,7 +57,7 @@ const Lightbox: React.FC<{ images: { src: string; alt: string }[]; index: number
                         type="button"
                         onClick={() => onNav(index + 1)}
                         aria-label="Next image"
-                        className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
+                        className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white text-2xl flex items-center justify-center hover:text-[#D3B683] transition-colors"
                     >
                         &rsaquo;
                     </button>
@@ -118,67 +118,67 @@ const SlsmeePage: React.FC = () => {
             >
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl py-10 sm:py-14 space-y-12">
                     <div>
-                        <Link to="/achievements/science" className="inline-flex items-center gap-2 text-sm font-bold text-[#142B49] hover:text-[#8C6D3B] transition-colors">
+                        <Link to="/achievements/science" className="inline-flex items-center gap-2 text-sm font-bold text-[#2A3445] hover:text-[#8C6D3B] transition-colors">
                             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                             <span>Back to Science &amp; Maths Achievements</span>
                         </Link>
                     </div>
 
-                    <article className="bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 rounded-2xl shadow-sm space-y-6">
+                    <article className="bg-white border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] p-6 sm:p-10 rounded-2xl shadow-sm space-y-6">
                         <p className="text-[#252A32]/85 leading-relaxed text-base sm:text-lg">
                             Participation in the SLSMEE organized by SCERT began in <span className="font-tabular font-semibold">2006</span>, and since then, our students have created an inspiring legacy.
                         </p>
                         <ol className="space-y-3 border-l-2 border-[#C5A46D]/60 pl-5 sm:pl-7">
-                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                 <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">2006</strong>– First participation.
+                                <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">2006</strong>– First participation.
                             </li>
-                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                 <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">2014</strong>– Lalrinchhani (Class IX) won 3rd Prize, and showcased her project at the{' '}
-                                <a href="https://bitm.gov.in/science-fair/" target="_blank" rel="noopener noreferrer" className="text-[#8C6D3B] hover:text-[#142B49] underline font-semibold inline-flex items-center gap-0.5">
+                                <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">2014</strong>– Lalrinchhani (Class IX) won 3rd Prize, and showcased her project at the{' '}
+                                <a href="https://bitm.gov.in/science-fair/" target="_blank" rel="noopener noreferrer" className="text-[#8C6D3B] hover:text-[#2A3445] underline font-semibold inline-flex items-center gap-0.5">
                                     Eastern India Science Fair <ExternalLink className="w-3.5 h-3.5 inline" aria-hidden="true" />
                                 </a>{' '}
                                 2015 at BITM, Kolkata.
                             </li>
-                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                 <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">2015</strong>– Runrempuia and Vanlalfeli (both Class IX) won 1st Prizes; all three represented Mizoram at BITM, Kolkata.
+                                <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">2015</strong>– Runrempuia and Vanlalfeli (both Class IX) won 1st Prizes; all three represented Mizoram at BITM, Kolkata.
                             </li>
-                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                 <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">2016</strong>– Joar Vanlalchhanhimi won 1st Prize, earning a place at{' '}
-                                <a href="https://ncert.nic.in/jn-national-science-exhibition.php?ln=en" target="_blank" rel="noopener noreferrer" className="text-[#8C6D3B] hover:text-[#142B49] underline font-semibold inline-flex items-center gap-0.5">
+                                <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">2016</strong>– Joar Vanlalchhanhimi won 1st Prize, earning a place at{' '}
+                                <a href="https://ncert.nic.in/jn-national-science-exhibition.php?ln=en" target="_blank" rel="noopener noreferrer" className="text-[#8C6D3B] hover:text-[#2A3445] underline font-semibold inline-flex items-center gap-0.5">
                                     JNSMEE 2017 <ExternalLink className="w-3.5 h-3.5 inline" aria-hidden="true" />
                                 </a>{' '}
                                 in Bhopal.
                             </li>
-                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                 <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">2017</strong>– C.L. Kimteii and R. Lalrinmawii won prizes and presented at BITM, Kolkata 2018.
+                                <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">2017</strong>– C.L. Kimteii and R. Lalrinmawii won prizes and presented at BITM, Kolkata 2018.
                             </li>
-                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                 <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">2018</strong>– Zenngoluni won 1st Prize and Dosiamliana won 2nd Prize, both advancing to BITM, Kolkata 2019.
+                                <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">2018</strong>– Zenngoluni won 1st Prize and Dosiamliana won 2nd Prize, both advancing to BITM, Kolkata 2019.
                             </li>
-                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                 <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">2019</strong>– Four students represented the state at the Eastern India Science Fair 2020, BITM, Kolkata.
+                                <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">2019</strong>– Four students represented the state at the Eastern India Science Fair 2020, BITM, Kolkata.
                             </li>
-                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                 <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">2022</strong>– Laldinpuii won 1st Prize in the Mathematics category.
+                                <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">2022</strong>– Laldinpuii won 1st Prize in the Mathematics category.
                             </li>
-                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#142B49]/10 text-[#252A32]/85 leading-relaxed">
+                            <li className="relative bg-[#F8F6F0] rounded-lg p-4 border border-[#2A3445]/10 text-[#252A32]/85 leading-relaxed">
                                 <span className="absolute -left-[29px] sm:-left-[37px] top-5 w-3 h-3 rounded-full bg-[#C5A46D] border-2 border-white" aria-hidden="true" />
-                                <strong className="font-serif-editorial text-[#142B49] font-tabular text-lg mr-2">2024</strong>– Lawmgsangzuali Hmar and Lalruatkima represented the state at the NE India Science Fair, National Science Centre, Guwahati.
+                                <strong className="font-serif-editorial text-[#2A3445] font-tabular text-lg mr-2">2024</strong>– Lawmgsangzuali Hmar and Lalruatkima represented the state at the NE India Science Fair, National Science Centre, Guwahati.
                             </li>
                         </ol>
                     </article>
 
                     <section className="pt-4">
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">Achievements in Pictures</h2>
+                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">Achievements in Pictures</h2>
                             <span className="font-tabular text-xs font-bold uppercase tracking-wider text-[#8C6D3B]">{slsmeeImages.length} photos</span>
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
@@ -188,7 +188,7 @@ const SlsmeePage: React.FC = () => {
                                     type="button"
                                     onClick={() => setLightboxIndex(i)}
                                     aria-label={`View ${img.alt}`}
-                                    className="aspect-square cursor-pointer group bg-white rounded-xl overflow-hidden border border-[#142B49]/12 hover:border-[#C5A46D] shadow-sm transition-all focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
+                                    className="aspect-square cursor-pointer group bg-white rounded-xl overflow-hidden border border-[#2A3445]/12 hover:border-[#C5A46D] shadow-sm transition-all focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
                                 >
                                     <img
                                         src={img.src}

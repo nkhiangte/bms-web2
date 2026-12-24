@@ -3,7 +3,7 @@ import EditableContent from '@/components/EditableContent';
 import PublicPageShell from '@/components/PublicPageShell';
 import { User } from '@/types';
 import { db } from '@/firebaseConfig';
-import { uploadToImgBB, resizeImage } from '@/utils';
+import { uploadToImgBB, resizeImage, shouldHideTitle } from '@/utils';
 import { SpinnerIcon, TrashIcon, CheckIcon, XIcon, PlusIcon } from '@/components/Icons';
 
 interface NccPageProps { user: User | null; }
@@ -97,7 +97,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                     role="dialog"
                     aria-modal="true"
                     aria-label={images[lightboxIndex].title || 'NCC gallery viewer'}
-                    className="fixed inset-0 bg-[#0E2038]/95 z-50 flex items-center justify-center p-4"
+                    className="fixed inset-0 bg-[#2A3445]/95 z-50 flex items-center justify-center p-4"
                     onClick={() => setLightboxIndex(null)}
                 >
                     <div className="relative max-w-5xl w-full flex flex-col items-center" onClick={e => e.stopPropagation()}>
@@ -105,7 +105,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                             type="button"
                             onClick={() => setLightboxIndex(null)}
                             aria-label="Close image viewer"
-                            className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                            className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
                         >
                             &times;
                         </button>
@@ -117,9 +117,9 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                             onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/campus.jpg'; }}
                             className="max-h-[80vh] max-w-full object-contain rounded-xl shadow-2xl border border-[#C5A46D]/45"
                         />
-                        {(images[lightboxIndex].title || images[lightboxIndex].caption) && (
+                        {((images[lightboxIndex].title && !shouldHideTitle(images[lightboxIndex].title)) || images[lightboxIndex].caption) && (
                             <div className="mt-4 text-center">
-                                {images[lightboxIndex].title && <p className="font-serif-editorial text-white font-bold text-lg">{images[lightboxIndex].title}</p>}
+                                {images[lightboxIndex].title && !shouldHideTitle(images[lightboxIndex].title) && <p className="font-serif-editorial text-white font-bold text-lg">{images[lightboxIndex].title}</p>}
                                 {images[lightboxIndex].caption && <p className="text-[#F8F6F0]/80 text-sm mt-1">{images[lightboxIndex].caption}</p>}
                             </div>
                         )}
@@ -128,7 +128,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                                 type="button"
                                 aria-label="Previous image"
                                 onClick={() => setLightboxIndex(i => i! - 1)}
-                                className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                                className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
                             >
                                 &lsaquo;
                             </button>
@@ -138,7 +138,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                                 type="button"
                                 aria-label="Next image"
                                 onClick={() => setLightboxIndex(i => i! + 1)}
-                                className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#142B49]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
+                                className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2A3445]/90 border border-[#C5A46D]/50 text-white hover:text-[#D3B683] text-2xl flex items-center justify-center transition-colors"
                             >
                                 &rsaquo;
                             </button>
@@ -157,31 +157,31 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                         role="dialog"
                         aria-modal="true"
                         aria-label="Edit image details"
-                        className="fixed inset-0 bg-[#0E2038]/90 z-50 flex items-center justify-center p-4"
+                        className="fixed inset-0 bg-[#2A3445]/90 z-50 flex items-center justify-center p-4"
                         onClick={() => setEditingId(null)}
                     >
-                        <div className="bg-white border border-[#142B49]/15 border-t-4 border-t-[#C5A46D] rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden" onClick={e => e.stopPropagation()}>
-                            <div className="bg-[#142B49] flex items-center justify-center" style={{ maxHeight: '40vh' }}>
+                        <div className="bg-white border border-[#2A3445]/15 border-t-4 border-t-[#C5A46D] rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden" onClick={e => e.stopPropagation()}>
+                            <div className="bg-[#2A3445] flex items-center justify-center" style={{ maxHeight: '40vh' }}>
                                 <img src={img.imageSrc} alt={img.title} className="max-h-64 max-w-full object-contain" />
                             </div>
                             <div className="p-6 space-y-4">
-                                <h3 className="font-serif-editorial text-xl font-bold text-[#142B49]">Edit Image Details</h3>
+                                <h3 className="font-serif-editorial text-xl font-bold text-[#2A3445]">Edit Image Details</h3>
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#142B49] mb-1">Title</label>
+                                    <label className="block text-sm font-semibold text-[#2A3445] mb-1">Title</label>
                                     <input
                                         type="text"
                                         value={editTitle}
                                         onChange={e => setEditTitle(e.target.value)}
-                                        className="w-full bg-[#F8F6F0] border border-[#142B49]/20 rounded-lg px-3 py-2 text-sm text-[#252A32] focus:outline-none focus:border-[#C5A46D]"
+                                        className="w-full bg-[#F8F6F0] border border-[#2A3445]/20 rounded-lg px-3 py-2 text-sm text-[#252A32] focus:outline-none focus:border-[#C5A46D]"
                                         autoFocus
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#142B49] mb-1">Caption</label>
+                                    <label className="block text-sm font-semibold text-[#2A3445] mb-1">Caption</label>
                                     <textarea
                                         value={editCaption}
                                         onChange={e => setEditCaption(e.target.value)}
-                                        className="w-full bg-[#F8F6F0] border border-[#142B49]/20 rounded-lg px-3 py-2 text-sm text-[#252A32] focus:outline-none focus:border-[#C5A46D] resize-none"
+                                        className="w-full bg-[#F8F6F0] border border-[#2A3445]/20 rounded-lg px-3 py-2 text-sm text-[#252A32] focus:outline-none focus:border-[#C5A46D] resize-none"
                                         rows={3}
                                     />
                                 </div>
@@ -189,7 +189,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                                     <button
                                         type="button"
                                         onClick={() => setEditingId(null)}
-                                        className="px-4 py-2 text-sm font-semibold border border-[#142B49]/25 text-[#142B49] rounded-lg hover:bg-[#F8F6F0]"
+                                        className="px-4 py-2 text-sm font-semibold border border-[#2A3445]/25 text-[#2A3445] rounded-lg hover:bg-[#F8F6F0]"
                                     >
                                         Cancel
                                     </button>
@@ -197,7 +197,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                                         type="button"
                                         onClick={handleSaveEdit}
                                         disabled={isSavingEdit}
-                                        className="flex items-center gap-2 bg-[#C5A46D] text-[#142B49] px-5 py-2 rounded-lg text-sm font-bold hover:bg-[#D3B683] disabled:opacity-50"
+                                        className="flex items-center gap-2 bg-[#C5A46D] text-[#2A3445] px-5 py-2 rounded-lg text-sm font-bold hover:bg-[#D3B683] disabled:opacity-50"
                                     >
                                         {isSavingEdit ? <SpinnerIcon className="w-4 h-4" /> : <CheckIcon className="w-4 h-4" />} Save
                                     </button>
@@ -229,7 +229,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                 }
             >
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16 space-y-12">
-                    <article className="bg-white border border-[#142B49]/12 border-t-4 border-t-[#C5A46D] rounded-2xl p-7 sm:p-10 md:p-12 shadow-sm max-w-4xl">
+                    <article className="bg-white border border-[#2A3445]/12 border-t-4 border-t-[#C5A46D] rounded-2xl p-7 sm:p-10 md:p-12 shadow-sm max-w-4xl">
                         <div className="space-y-5 text-base sm:text-[17px] text-[#252A32]/85 leading-relaxed">
                             <EditableContent
                                 id="ncc_content_p1"
@@ -261,14 +261,14 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                     {/* Gallery Section */}
                     <section className="pt-8 border-t border-[#C5A46D]/40">
                         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#142B49]">
+                            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2A3445]">
                                 <EditableContent id="ncc_gallery_title" defaultContent="NCC in Pictures" type="text" user={user} />
                             </h2>
                             {isAdmin && (
                                 <button
                                     type="button"
                                     onClick={() => { setIsAdding(!isAdding); setUploadItems([]); }}
-                                    className="flex items-center gap-2 bg-[#142B49] text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#1C3B63] transition-colors shadow-sm"
+                                    className="flex items-center gap-2 bg-[#2A3445] text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#2A3445] transition-colors shadow-sm"
                                 >
                                     <PlusIcon className="w-4 h-4 text-[#C5A46D]" /> Add Images
                                 </button>
@@ -278,29 +278,29 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                         {/* Upload Panel */}
                         {isAdmin && isAdding && (
                             <div className="bg-white border border-[#C5A46D]/60 rounded-xl p-5 mb-6 shadow-sm">
-                                <h3 className="font-serif-editorial font-bold text-[#142B49] mb-3 text-lg">Upload Images</h3>
+                                <h3 className="font-serif-editorial font-bold text-[#2A3445] mb-3 text-lg">Upload Images</h3>
                                 <div
-                                    className="border-2 border-dashed border-[#142B49]/25 rounded-lg p-5 text-center cursor-pointer hover:bg-[#F8F6F0] transition-colors mb-4"
+                                    className="border-2 border-dashed border-[#2A3445]/25 rounded-lg p-5 text-center cursor-pointer hover:bg-[#F8F6F0] transition-colors mb-4"
                                     onClick={() => fileInputRef.current?.click()}
                                 >
-                                    <p className="text-[#142B49] font-semibold text-sm">Click to select images</p>
+                                    <p className="text-[#2A3445] font-semibold text-sm">Click to select images</p>
                                     <p className="text-[#252A32]/65 text-xs mt-1">Hold Ctrl/Shift to select multiple</p>
                                     <input type="file" ref={fileInputRef} accept="image/*" multiple onChange={handleFilesChange} className="hidden" />
                                 </div>
                                 {uploadItems.length > 0 && (
                                     <div className="space-y-2 mb-4 max-h-56 overflow-y-auto">
                                         {uploadItems.map((item, i) => (
-                                            <div key={i} className={`flex items-center gap-3 p-2 rounded-lg border text-sm ${item.status === 'done' ? 'bg-[#F8F6F0] border-[#C5A46D]' : item.status === 'error' ? 'bg-white border-[#8C6D3B]' : item.status === 'uploading' ? 'bg-[#F8F6F0] border-[#142B49]' : 'bg-white border-[#142B49]/15'}`}>
+                                            <div key={i} className={`flex items-center gap-3 p-2 rounded-lg border text-sm ${item.status === 'done' ? 'bg-[#F8F6F0] border-[#C5A46D]' : item.status === 'error' ? 'bg-white border-[#8C6D3B]' : item.status === 'uploading' ? 'bg-[#F8F6F0] border-[#2A3445]' : 'bg-white border-[#2A3445]/15'}`}>
                                                 <img src={item.preview} alt="" className="w-10 h-10 object-cover rounded flex-shrink-0" />
                                                 <div className="flex-1 flex flex-col gap-1 min-w-0">
-                                                    <input type="text" value={item.title} onChange={e => setUploadItems(prev => prev.map((it, idx) => idx === i ? { ...it, title: e.target.value } : it))} className="w-full bg-[#F8F6F0] border border-[#142B49]/20 rounded px-2 py-1 text-xs text-[#142B49] focus:outline-none" disabled={item.status !== 'pending'} placeholder="Title" />
-                                                    <input type="text" value={item.caption} onChange={e => setUploadItems(prev => prev.map((it, idx) => idx === i ? { ...it, caption: e.target.value } : it))} className="w-full bg-[#F8F6F0] border border-[#142B49]/20 rounded px-2 py-1 text-xs text-[#142B49] focus:outline-none" disabled={item.status !== 'pending'} placeholder="Caption (optional)" />
+                                                    <input type="text" value={item.title} onChange={e => setUploadItems(prev => prev.map((it, idx) => idx === i ? { ...it, title: e.target.value } : it))} className="w-full bg-[#F8F6F0] border border-[#2A3445]/20 rounded px-2 py-1 text-xs text-[#2A3445] focus:outline-none" disabled={item.status !== 'pending'} placeholder="Title" />
+                                                    <input type="text" value={item.caption} onChange={e => setUploadItems(prev => prev.map((it, idx) => idx === i ? { ...it, caption: e.target.value } : it))} className="w-full bg-[#F8F6F0] border border-[#2A3445]/20 rounded px-2 py-1 text-xs text-[#2A3445] focus:outline-none" disabled={item.status !== 'pending'} placeholder="Caption (optional)" />
                                                 </div>
                                                 <div className="w-16 text-center flex-shrink-0 text-xs font-semibold">
-                                                    {item.status === 'pending' && <span className="text-[#142B49]">Ready</span>}
-                                                    {item.status === 'uploading' && <SpinnerIcon className="w-4 h-4 text-[#142B49] mx-auto" />}
+                                                    {item.status === 'pending' && <span className="text-[#2A3445]">Ready</span>}
+                                                    {item.status === 'uploading' && <SpinnerIcon className="w-4 h-4 text-[#2A3445] mx-auto" />}
                                                     {item.status === 'done' && <span className="text-[#8C6D3B]">Done</span>}
-                                                    {item.status === 'error' && <span className="text-[#142B49]">Failed</span>}
+                                                    {item.status === 'error' && <span className="text-[#2A3445]">Failed</span>}
                                                 </div>
                                                 {item.status === 'pending' && (
                                                     <button type="button" aria-label="Remove pending upload" onClick={() => setUploadItems(prev => prev.filter((_, idx) => idx !== i))} className="text-[#252A32]/70 hover:text-[#8C6D3B] flex-shrink-0">
@@ -314,8 +314,8 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                                 <div className="flex justify-between items-center">
                                     <span className="text-xs text-[#252A32]/70 font-tabular">{pendingCount} image(s) ready</span>
                                     <div className="flex gap-2">
-                                        <button type="button" onClick={() => { setIsAdding(false); setUploadItems([]); }} className="px-3 py-1.5 text-sm font-semibold border border-[#142B49]/25 text-[#142B49] rounded-lg hover:bg-[#F8F6F0]" disabled={isUploading}>Cancel</button>
-                                        <button type="button" onClick={handleUploadAll} className="flex items-center gap-2 bg-[#C5A46D] text-[#142B49] px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-[#D3B683] disabled:opacity-50" disabled={isUploading || pendingCount === 0}>
+                                        <button type="button" onClick={() => { setIsAdding(false); setUploadItems([]); }} className="px-3 py-1.5 text-sm font-semibold border border-[#2A3445]/25 text-[#2A3445] rounded-lg hover:bg-[#F8F6F0]" disabled={isUploading}>Cancel</button>
+                                        <button type="button" onClick={handleUploadAll} className="flex items-center gap-2 bg-[#C5A46D] text-[#2A3445] px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-[#D3B683] disabled:opacity-50" disabled={isUploading || pendingCount === 0}>
                                             {isUploading ? <SpinnerIcon className="w-4 h-4" /> : <CheckIcon className="w-4 h-4" />}
                                             {isUploading ? uploadProgress : `Upload ${pendingCount} image(s)`}
                                         </button>
@@ -329,7 +329,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                             <div className="flex justify-center py-12"><SpinnerIcon className="w-8 h-8 text-[#C5A46D]" /></div>
                         ) : images.length === 0 ? (
                             <div className="text-center py-14 border border-dashed border-[#C5A46D]/60 bg-white rounded-xl text-[#252A32]/75">
-                                <p className="font-semibold text-[#142B49]">No photos yet.</p>
+                                <p className="font-semibold text-[#2A3445]">No photos yet.</p>
                                 {isAdmin && <p className="text-sm mt-1">Click &quot;Add Images&quot; above to upload.</p>}
                             </div>
                         ) : (
@@ -342,7 +342,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                                             role="button"
                                             tabIndex={0}
                                             onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightboxIndex(idx); } }}
-                                            className="relative aspect-square rounded-xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer group border border-[#142B49]/12 bg-white transition-all"
+                                            className="relative aspect-square rounded-xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer group border border-[#2A3445]/12 bg-white transition-all"
                                             onClick={() => setLightboxIndex(idx)}
                                         >
                                             <img
@@ -353,9 +353,9 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                                                 onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/assets/school/campus.jpg'; }}
                                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                             />
-                                            {(img.title || img.caption) && (
-                                                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-[#0E2038]/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                                                    {img.title && <p className="text-white text-sm font-semibold truncate">{img.title}</p>}
+                                            {((img.title && !shouldHideTitle(img.title)) || img.caption) && (
+                                                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-[#2A3445]/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                                    {img.title && !shouldHideTitle(img.title) && <p className="text-white text-sm font-semibold truncate">{img.title}</p>}
                                                     {img.caption && <p className="text-[#F8F6F0]/80 text-xs truncate">{img.caption}</p>}
                                                 </div>
                                             )}
@@ -365,7 +365,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                                                         type="button"
                                                         aria-label="Edit image details"
                                                         onClick={() => handleStartEdit(img)}
-                                                        className="bg-[#142B49] border border-[#C5A46D] text-[#D3B683] p-1.5 rounded-full hover:bg-[#1C3B63] shadow"
+                                                        className="bg-[#2A3445] border border-[#C5A46D] text-[#D3B683] p-1.5 rounded-full hover:bg-[#2A3445] shadow"
                                                     >
                                                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                                                     </button>
@@ -373,7 +373,7 @@ const NccPage: React.FC<NccPageProps> = ({ user }) => {
                                                         type="button"
                                                         aria-label="Delete image"
                                                         onClick={() => handleDelete(img.id)}
-                                                        className="bg-[#8C6D3B] text-white p-1.5 rounded-full hover:bg-[#142B49] shadow"
+                                                        className="bg-[#8C6D3B] text-white p-1.5 rounded-full hover:bg-[#2A3445] shadow"
                                                     >
                                                         <TrashIcon className="w-3.5 h-3.5" />
                                                     </button>
